@@ -733,10 +733,19 @@ a:hover { color: var(--color-accent-hover); }
   filter: contrast(1.02) saturate(0.95);
 }
 
+/* Stage photograph in the hero: landscape, and wide enough to read as a
+   stage rather than a headshot. Full column width on phones. */
+.hero__image--stage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
 @media (min-width: 768px) {
   .hero__inner {
     grid-template-columns: 1fr auto;
   }
+  .hero__image--stage { width: clamp(20rem, 42vw, 34rem); }
 }
 
 /* ========== SECTION BACKGROUNDS ========== */

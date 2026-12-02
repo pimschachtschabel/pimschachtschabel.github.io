@@ -1,7 +1,9 @@
 # pimschachtschabel.github.io
 
-Personal site for Pim Schachtschabel, positioning him as a speaker and author on
-curiosity and creative practice. Static multi-page site on GitHub Pages, branch
+Personal site for Pim Schachtschabel: architect first, then keynote speaker and
+author on curiosity and creative practice. Goal order for the site is get booked
+to speak, then sell the book, while reading as credible to Tellart clients who
+vet the team online. Static multi-page site on GitHub Pages, branch
 `master`. No build step. Edit the HTML and CSS directly and push.
 
 Pim pushes through GitHub Desktop. Commit when asked; do not push.
@@ -10,7 +12,13 @@ Pim pushes through GitHub Desktop. Commit when asked; do not push.
 
 ## Positioning
 
-**The spine:** *Everyone is curious. Not every room lets them be.*
+**The headline:** *Architecting Curiosity.* It is the H1 on home, the book title
+and the battle cry. Label above it: Architect, Keynote Speaker, Author.
+Directly under it the site must say what Pim speaks about, in the first person
+("I speak about how to design for curiosity").
+
+**The underlying idea** (body copy and talk content, no longer a headline):
+everyone is curious, not every room lets them be.
 
 Curiosity is not a trait some people have. It is a capacity everyone has and
 most rooms suppress. Pim designs the conditions that let it out, at the scale of
@@ -34,8 +42,24 @@ reached for something true and denied it. The flaw was never the question form.
 It was the binary. A question with no binary in it is fine, and may be better,
 because the form matches the subject.
 
-The spine works precisely because it has no binary. It affirms, then names the
-obstacle.
+### December 2026 peer review (Experience House group)
+
+"Everyone is curious. Not every room lets you be." and "Telling people to be
+curious doesn't work. Building the room does." were both pulled from the heroes.
+Reviewers read them as AI-sounding reversals: a setup line, then a highlighted
+punchline that means nothing on its own. What came out of it:
+
+- **The highlight test.** Anything set in accent or as a headline must say what
+  Pim does when read alone, with no setup line before it.
+- **No reversal constructions in copy:** "not X, but Y", "doesn't just X, it Y",
+  "isn't X, it's Y", "Nothing about A changed. Everything about B did."
+- **Architect first.** Pim is a practising designer who also speaks. Do not lead
+  with "speaker", and do not use "experience designer" as the lead title.
+- **Image forward for speaking.** A stage photo sits in the home hero.
+- **One signature talk** (Designing Wonder). The other two are "Also available".
+- The home page no longer carries the thesis section, the three pillar cards or
+  a standalone 6 Principles band. Their CSS (`.thesis__*`, `.pillar-card`) is
+  unused but still in `styles.css`.
 
 ### Voice
 
@@ -50,8 +74,8 @@ obstacle.
 
 | File | Contents |
 |---|---|
-| `index.html` | Hero, thesis, credentials, three pillars, 6 Principles + Bain endorsement, Selected Work, Elsewhere |
-| `speaking.html` | Stage hero, intro, formats, signature talks, photos, testimonials, contact |
+| `index.html` | Hero with stage photo, credentials, speaking block, Selected Work, book block (6 Principles + Bain endorsement), Elsewhere |
+| `speaking.html` | Stage hero, first-person intro, one signature talk, two more talks, formats, photos, testimonials, contact |
 | `work.html` | Three case studies with "The condition designed" callouts, clients, CTA |
 | `about.html` | ~360 words plus the full narrative inside `<details class="about-more">` |
 | `book.html` | Cover, 6 Principles, full Barnet Bain endorsement |
@@ -174,13 +198,20 @@ structurally, and be explicit about what you could not check.
 
 ## Open items
 
-- **Hero tagline undecided.** Home and Speaking both run "Everyone is curious.
-  Not every room lets you be." An alternative is on the table for home only:
-  "When did you stop raising your hand?" Nothing applied.
+- **"Architect" as a title.** It is a protected title in the Netherlands
+  (Architectenregister). The hero label uses it; body copy says "trained as an
+  architect". Pim to confirm registration, or the label changes.
+- **Copy still needs Pim's own voice.** The December pass removed the AI tells
+  but was still written by an AI. Next round goes to Adam for review.
+- **Phase 2, waiting on assets:** full-bleed work page (current project images
+  are 500px wide), a newer portrait, more thread, client logos.
+- **Book lead quote on `book.html`** is in quotation marks with no attribution
+  and still has an em-dash and a reversal. Source unknown, so left untouched.
+- **MindPark Shenzhen** not yet listed on the speaking page.
 - **Barnet Bain's credit line unverified.** Shown as "Producer, *What Dreams May
   Come*", but barnetbain.com only says "film credits include" without naming the
   role. Confirm before leaning on it.
-- **16 em-dashes in body copy**: speaking 8, book 5, about 2, press 1. The ones
+- Em-dashes in body copy are cleared except the book lead quote above. The ones
   in `<title>` tags are a separate device and should stay.
 - **Lynn Borton's role** is bare; **Victor van Doorn's title** never confirmed.
 - **No 1200x630 social share image.** `og:image` currently points at content
