@@ -79,7 +79,7 @@ punchline that means nothing on its own. What came out of it:
 | `work.html` | Three case studies with "The condition designed" callouts, clients, CTA |
 | `about.html` | ~360 words plus the full narrative inside `<details class="about-more">` |
 | `book.html` | Cover, 6 Principles, full Barnet Bain endorsement |
-| `press.html` | 12 static press entries |
+| `press.html` | 16 static podcast and press entries |
 | `styles.css` | The whole design system. Single file. |
 | `main.js` | Two independent IIFEs: reveal fallback, pointer-lit grid |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
