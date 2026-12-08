@@ -76,10 +76,10 @@ punchline that means nothing on its own. What came out of it:
 |---|---|
 | `index.html` | Hero with stage photo, credentials, speaking block, Selected Work, book block (6 Principles + Bain endorsement), Elsewhere |
 | `speaking.html` | Stage hero, first-person intro, one signature talk, two more talks, formats, photos, testimonials, contact |
-| `work.html` | Three case studies with "The condition designed" callouts, clients, CTA |
+| `work.html` | Full-bleed photo hero, then four `.scene` sequences: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion and Dinner in 2050. Sherlocked and Wild Dining still in the old `.case` rows, then Also, clients, CTA |
 | `about.html` | ~360 words plus the full narrative inside `<details class="about-more">` |
 | `book.html` | Cover, 6 Principles, full Barnet Bain endorsement |
-| `press.html` | 16 static podcast and press entries |
+| `press.html` | 18 entries in two grids, newest first: 3 Podcasts, then 15 under Press. The reveal delays cycle `reveal` / `--d1` / `--d2` across the 3-column grid, so inserting a card means re-staggering every card after it |
 | `styles.css` | The whole design system. Single file. |
 | `main.js` | Two independent IIFEs: reveal fallback, pointer-lit grid |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
@@ -123,6 +123,19 @@ of dead space.
   content column, not the viewport.
 - `.frame` puts registration corners at -5px on figures.
 - `.anno` is the drafting-annotation label style.
+- `.scene` is the full-bleed panel on the work page: the photograph is the
+  section, not an illustration beside it. Scenes sit **outside** `.container`
+  and declare no `padding-inline`; that is what makes them reach both edges.
+  Do not reach for `100vw`, which overflows by the width of the scrollbar.
+  `.scene__caption` is a layout wrapper only, and the `.anno` goes on a `<p>`
+  inside it. Both on one element silently eats the leader mark's space.
+- `.scene__media--top` anchors a cover crop to the top. A full-bleed slot is
+  wider than the 3:2 photographs, so a centred crop shaves top and bottom.
+  Needed where the subject sits high, as the glowing sphere does on
+  `work_nl_night`, which was being decapitated.
+- A page whose first element is a `.scene--hero` must also carry
+  `.nav--over-media` on its `<nav>`, or the default dark nav text lands on the
+  photograph. Over a bright sky it measured 3.18:1.
 - `.heading-display--split em` drops the second clause of a two-part headline to
   its own line in accent. Same device as `.thesis__statement em`.
 
@@ -185,8 +198,27 @@ This matters more than usual here, because the site quotes real people.
 
 ## Before you call anything done
 
-Pim reviews visually; past sessions could not render pages locally. So validate
-structurally, and be explicit about what you could not check.
+Pim reviews visually. **You can render locally**, which earlier sessions could
+not, so do it rather than guessing:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=6000 \
+  --window-size=1440,6600 --screenshot=out.png file://ABSOLUTE/PATH/page.html
+```
+
+Three things to know. `preview_start` and `file://` in the browser pane both
+fail with EPERM on this folder, a macOS privacy restriction, so Chrome is the
+only route; copy the page plus `styles.css`, `main.js` and `images/` to a temp
+folder outside `Documents` first. Chrome headless on macOS clamps the window
+to a ~500px minimum, so a `--window-size=390` render is a cropped 500px
+layout, not real overflow; verify by checking whether 400 and 500 come back
+pixel-identical. And a tall static capture catches the focus pull mid-blur, so
+append `.reveal, .reveal--media { opacity:1 !important; filter:none
+!important; animation:none !important; }` to the **copy** before capturing.
+
+Then validate structurally as well, and be explicit about what you could not
+check.
 
 - Well-formed markup, exactly one `<h1>` per page, no duplicate `id`s
 - Every `<img>` resolves and carries `alt`, `width`, `height`
@@ -203,8 +235,29 @@ structurally, and be explicit about what you could not check.
   architect". Pim to confirm registration, or the label changes.
 - **Copy still needs Pim's own voice.** The December pass removed the AI tells
   but was still written by an AI. Next round goes to Adam for review.
-- **Phase 2, waiting on assets:** full-bleed work page (current project images
-  are 500px wide), a newer portrait, more thread, client logos.
+- **Sherlocked and Wild Dining have no full-bleed assets.** Their images are
+  still 500px wide, so those two cases stay in the old `.case` rows after
+  thirty-one full-bleed photographs. That seam is now the worst thing on the
+  page and gets worse with every image added above it. The page stays mixed
+  until photographs of those two arrive at 2000px or wider on the long edge.
+- **The UAE photographs are Expo 2020, not COP28.** Pim asked for "the UAE
+  pavilion in Dubai for COP28", which is two Tellart projects run together.
+  The six `TW-UAE-*` files in `~/Downloads/UAE_pavilion` show the Calatrava
+  falcon-wing pavilion at World Expo 2020 Dubai: every visitor in them is
+  wearing a COVID mask, which dates them to the Expo run and rules out COP28
+  in late 2023. The seventh file is `Dinner in 2050 at COP28`, a separate
+  project at the UAE House of Sustainability in the Green Zone, client Salama
+  bint Hamdan Al Nahyan Foundation, verified on tellart.com. Both now ship as
+  their own sections. Pim to confirm.
+- **Pim's role on the UAE Pavilion is unrecorded.** Its meta line reads
+  "Tellart &middot; Dubai, World Expo 2020" with no title, unlike the other
+  cases. The Calatrava attribution and the "Ministry of Presidential Affairs
+  with the Salama bint Hamdan Al Nahyan Foundation" client line come from
+  Tellart's own project index, not from Pim.
+- **`work.html` now carries 5.2MB of images** across 32 `.scene__media` tags.
+  Everything below the hero is `loading="lazy"`, so it streams, but this is
+  the page to watch if anything else gets added.
+- **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.
 - **Book lead quote on `book.html`** is in quotation marks with no attribution
   and still has an em-dash and a reversal. Source unknown, so left untouched.
 - **MindPark Shenzhen** not yet listed on the speaking page.

@@ -1265,6 +1265,180 @@ a.press-card:focus-visible .press-card__arrow {
   color: var(--color-fg-default);
 }
 
+/* The single paper-ground pause on the work page. Sitting between two
+   near-full-screen images it has to read as a deliberate breath rather than
+   the gap the images left over, so it takes roughly three times the usual
+   section padding and the lead sits up near display size. Scenes carry no
+   padding, so unlike .section this value does not double at the seam. */
+.section--breath { padding-block: clamp(4rem, 16vh, 9rem); }
+.lead {
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.55;
+  color: var(--color-fg-default);
+  max-width: var(--max-width-prose);
+}
+
+/* ========== SCENES: FULL-BLEED MEDIA (WORK PAGE) ==========
+   The review note was "be in the space", so on this page the photograph is
+   the section rather than an illustration beside it.
+
+   Scenes sit OUTSIDE .container and declare no padding-inline. That is what
+   makes them reach both edges; `width: 100vw` would instead overflow by the
+   width of the scrollbar and add a horizontal scroll.
+
+   There is deliberately no `overflow: hidden` in this block. It creates a
+   scroll container, and every `animation-timeline: view()` inside one then
+   resolves against a box that never scrolls, freezing content mid-blur. That
+   bug has already cost this project once, on .band--grid. */
+.scene { position: relative; }
+.scene__media {
+  display: block;              /* removes the inline-image baseline gap */
+  width: 100%;
+  /* Near full-viewport. The reference runs these at a true 100vh; 82vh
+     keeps a sliver of the next section showing, which is what invites the
+     scroll rather than hiding it. */
+  height: clamp(26rem, 82vh, 54rem);
+  object-fit: cover;
+  object-position: center;
+}
+.scene--hero .scene__media { height: clamp(30rem, 88vh, 58rem); }
+
+/* Per-image crop anchor. A full-bleed slot is wider than 3:2, so a centred
+   cover crop shaves the top and bottom. Use this where the subject sits high
+   in the frame (the pavilion sphere), so the crop eats the foreground instead. */
+.scene__media--top { object-position: center top; }
+/* The hero sits under the fixed nav, so its top scrim has to carry the nav's
+   text, not just the headline. The base scrim's 0.55 is not enough: over a
+   bright sky the nav measured 3.18:1. At the 0.74 stop, worst case (pure
+   white beneath the scrim) the nav's rgb(--rgb-fg-on-emphasis / 0.92)
+   measures 5.32:1. A page using this hero must also carry .nav--over-media,
+   or the default dark nav text lands straight on the photograph. */
+.scene--hero .scene__overlay {
+  background:
+    linear-gradient(to bottom,
+      rgba(22, 36, 29, 0.82) 0%,
+      rgba(22, 36, 29, 0.74) 12%,
+      rgba(22, 36, 29, 0) 32%),
+    linear-gradient(to top,
+      rgba(22, 36, 29, 0.94) 0%,
+      rgba(22, 36, 29, 0.88) 40%,
+      rgba(22, 36, 29, 0.42) 66%,
+      rgba(22, 36, 29, 0) 88%);
+}
+
+/* Default treatment: the caption sits under the image on the paper ground,
+   so the photograph itself is never covered. The scrim below is the
+   exception, used only where a line has to land inside the space.
+
+   This is a wrapper, and the .anno goes on a <p> inside it. Putting both on
+   one element looks fine on desktop and breaks on a phone: this rule's
+   padding shorthand replaces .anno's `padding-left: 1.75rem`, which is the
+   room its leader mark occupies, so at the mobile --padding-page of 16px the
+   18px mark lands on top of the first word. */
+.scene__caption {
+  max-width: var(--max-width-content);
+  margin-inline: auto;
+  padding: var(--space-3) var(--padding-page) 0;
+}
+
+/* --- Overlaid text ---------------------------------------------------
+   Only for scenes whose lower third is already dark. The scrim makes the
+   contrast deterministic instead of dependent on the photograph. Measured
+   at the 0.88 stop against the worst case, pure white beneath the scrim:
+     --color-fg-on-emphasis         9.63:1
+     --color-accent-on-dark         5.70:1
+     --color-fg-on-emphasis-muted   5.30:1
+   All clear AA. Keep overlaid text inside the bottom 40% of the frame, or
+   recompute these three before moving the stops. */
+.scene__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-block: var(--space-7);
+  padding-inline: var(--padding-page);
+  background:
+    linear-gradient(to bottom, rgba(22, 36, 29, 0.55) 0%, rgba(22, 36, 29, 0) 18%),
+    linear-gradient(to top,
+      rgba(22, 36, 29, 0.94) 0%,
+      rgba(22, 36, 29, 0.88) 40%,
+      rgba(22, 36, 29, 0.42) 66%,
+      rgba(22, 36, 29, 0) 88%);
+}
+.scene__inner {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin-inline: auto;
+}
+.scene__text { max-width: 40rem; }
+.scene__text .heading-display { color: var(--color-fg-on-emphasis); }
+.scene__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: var(--line-height-snug);
+  color: var(--color-fg-on-emphasis);
+}
+/* The one highlighted line in a scene. Reads on its own, per the highlight
+   test, so it is never a punchline to a setup line above it. */
+.scene__statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: var(--line-height-snug);
+  color: var(--color-accent-on-dark);
+}
+/* Varies only the colour. Declaring a type stack here would beat .anno on
+   source order and strip its leader marks, which has broken four classes. */
+.scene__overlay .anno { color: var(--color-fg-on-emphasis-muted); }
+/* Colour for the same reason as the .anno rule above. The size is the other
+   change: 16px body copy reads as a footnote against a near-full-screen
+   photograph, where it has no surrounding page to give it scale. The measured
+   5.30:1 above is the small-text figure, so going larger only adds margin. */
+.scene__text .text-body {
+  color: var(--color-fg-on-emphasis-muted);
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.65;
+  max-width: 36rem;
+}
+.scene__text .text-body + .text-body { margin-top: var(--space-4); }
+
+/* A scene carrying a paragraph needs a taller safe zone than a one-line
+   statement. Same 0.88 stop, so the three measured ratios above still hold;
+   only the area the stop covers changes. */
+.scene--copy .scene__overlay {
+  background:
+    linear-gradient(to bottom, rgba(22, 36, 29, 0.55) 0%, rgba(22, 36, 29, 0) 18%),
+    linear-gradient(to top,
+      rgba(22, 36, 29, 0.95) 0%,
+      rgba(22, 36, 29, 0.88) 54%,
+      rgba(22, 36, 29, 0.42) 76%,
+      rgba(22, 36, 29, 0) 94%);
+}
+
+/* Bands of more than one image, still edge to edge. The 2px seam is the paper
+   ground showing through, not a border.
+
+   .scene-strip stays three across at every width on purpose. A texture band
+   reads as a row of material samples, so it survives being small in a way a
+   single photograph would not; collapsing it to one column would turn it back
+   into three more full-bleed scenes and lose the change of rhythm. */
+.scene-pair,
+.scene-strip { display: grid; gap: 2px; }
+.scene-pair .scene__media { height: clamp(20rem, 54vh, 36rem); }
+.scene-strip { grid-template-columns: repeat(3, 1fr); }
+/* Proportional, not a fixed height. Three columns of a fixed 44vh on a phone
+   would be 130px wide by 371px tall, a sliver. The ratio keeps the crop sane
+   at any width; max-height stops the band dominating a wide screen. */
+.scene-strip .scene__media {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  max-height: clamp(14rem, 44vh, 32rem);
+}
+@media (min-width: 760px) {
+  .scene-pair { grid-template-columns: 1fr 1fr; }
+}
+
 /* Smaller work entries (no image yet) */
 .workitem {
   border-top: 1px solid var(--color-border-default);
