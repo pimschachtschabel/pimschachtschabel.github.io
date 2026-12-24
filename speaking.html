@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,209 +21,125 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..600;1,400..600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <a href="#content" class="skip-link">Skip to content</a>
+  <a href="#content" class="skip">Skip to content</a>
 
-  <!-- ========== NAV ========== -->
-  <nav class="nav nav--over-media" aria-label="Main">
-    <div class="nav__inner">
-      <a class="nav__logo" href="index.html"><svg class="thread--mark" viewBox="0 0 60 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 26 C10 26 11 6 20 6 C29 6 29 26 38 26 C47 26 48 7 57 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pim Schachtschabel</span></a>
-      <ul class="nav__links">
-        <li><a class="nav__link nav__link--active" href="speaking.html" aria-current="page">Speaking</a></li>
-        <li><a class="nav__link" href="work.html">Work</a></li>
-        <li><a class="nav__link" href="book.html">Book</a></li>
-        <li><a class="nav__link" href="about.html">About</a></li>
-        <li><a class="nav__link" href="press.html">Press</a></li>
-        <li><a class="btn btn--primary nav__cta" href="speaking.html#get-in-touch">Book Pim</a></li>
-      </ul>
-      <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-      </button>
+  <header class="top">
+    <div class="top__inner wrap">
+      <a class="top__name" href="index.html">Pim Schachtschabel</a>
+      <nav aria-label="Main">
+        <ul class="top__links">
+          <li><a href="speaking.html" aria-current="page">Speaking</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="press.html">Press</a></li>
+          <li><a class="top__book" href="speaking.html#get-in-touch">Book Pim</a></li>
+        </ul>
+      </nav>
     </div>
-    <ul class="nav__mobile-menu" id="mobile-menu">
-      <li><a class="nav__mobile-link" href="index.html">Home</a></li>
-      <li><a class="nav__mobile-link nav__mobile-link--active" href="speaking.html" aria-current="page">Speaking</a></li>
-      <li><a class="nav__mobile-link" href="work.html">Work</a></li>
-      <li><a class="nav__mobile-link" href="book.html">Book</a></li>
-      <li><a class="nav__mobile-link" href="about.html">About</a></li>
-      <li><a class="nav__mobile-link" href="press.html">Press</a></li>
-    </ul>
-  </nav>
+  </header>
 
   <main id="content">
 
-    <!-- Hero -->
-    <section class="speaking-hero">
-      <img src="images/speaking_itw.jpg" alt="Pim Schachtschabel speaking on stage at Immersive Tech Week" class="speaking-hero__image" width="2000" height="1335" loading="eager" fetchpriority="high">
-      <div class="speaking-hero__overlay">
-        <div class="scene__inner">
-          <div class="speaking-hero__text">
-            <h1 class="heading-display">I speak about designing for curiosity.</h1>
-          </div>
-        </div>
+    <section class="opening wrap">
+      <span class="bloom bloom--pink" aria-hidden="true"><img src="images/cover/pink.webp" alt="" width="512" height="573"></span>
+      <h1>I speak about designing for curiosity</h1>
+    </section>
+
+    <div class="scene scene--stage">
+      <img src="images/speaking_itw.jpg" alt="Pim Schachtschabel speaking on stage at Immersive Tech Week" class="scene__media" width="2000" height="1335" fetchpriority="high">
+    </div>
+
+    <section class="section duo duo--even wrap">
+      <p class="lede">I trained as an architect. For twelve years I have designed immersive experiences: escape rooms where strangers end up working together, and World Expo pavilions that millions of people walked through. On stage I show how that work is done, and how to use it in a team, at an event or in an ordinary working day.</p>
+      <p class="prose">The talks draw on my book <a href="book.html"><em>Architecting Curiosity</em></a>, my work as Design Director at Tellart, and research conversations with more than 75 people across cultures. Most talks include a short exercise, so the audience leaves having tried it once.</p>
+    </section>
+
+    <section class="section duo wrap">
+        <article>
+          <p class="soft">Signature keynote</p>
+          <h2>Designing Wonder</h2>
+          <p class="talk__sub">The 6 Principles That Make People Come Alive</p>
+          <p>Most organisations are built for efficiency, certainty and fast answers. Curiosity needs other things: time, a good question, and permission to not know yet.</p>
+          <p>In this talk I show how those conditions get designed, using rooms I have built: an escape room, a World Expo pavilion, a dinner on a moving train. Then I walk through the six practices from the book, which do the same job for a team or a single day. Everyone in the audience is already curious. They leave knowing how to make room for it.</p>
+          <p class="talk__for">Ideal for: conferences, design festivals, company all-hands</p>
+        </article>
+        <img src="images/speaking_obsession_stage.webp" alt="Pim Schachtschabel in conversation on stage at Obsession Dialogues" width="1080" height="720" loading="lazy">
+    </section>
+
+    <section class="section wrap">
+      <h2>Also available</h2>
+      <div class="duo duo--even section--list">
+        <article class="talk">
+          <h3>Beyond Certainty</h3>
+          <p class="talk__sub">Leading Through Uncertainty with the Architect&rsquo;s Mindset</p>
+          <p>When things get uncertain, leaders reach for answers faster. An architect starts with questions about the site, the people and the constraints, and stays with them longer. I show leaders how to work the same way, with the six practices as tools for a team going through change.</p>
+          <p class="talk__for">Ideal for: leadership offsites, innovation summits, executive retreats</p>
+        </article>
+        <article class="talk">
+          <h3>Re-Enchanting the Mundane</h3>
+          <p class="talk__sub">How to Make Magic in Everyday Experiences</p>
+          <p>How does a train toilet become somewhere you want to have dinner? It took almost no budget and no technology. It took moving a familiar ritual to a place it did not belong. I open the design toolkit behind Wild Dining and Sherlocked, and the audience tries one of the tools in a live exercise.</p>
+          <p class="talk__for">Ideal for: Creative Mornings, design meetups, hospitality and events, educators</p>
+        </article>
       </div>
     </section>
 
-    <!-- Intro -->
-    <section class="section band--grid">
-      <div class="thread" aria-hidden="true"><svg viewBox="0 0 100 900" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M58 0 C58 22 80 30 82 50 C84 68 64 76 56 64 C50 54 66 44 82 56 C96 66 92 104 88 134 C82 184 34 198 32 250 C30 302 88 316 86 370 C84 420 36 438 38 490 C40 546 94 558 88 612 C83 660 34 674 36 728 C38 782 90 792 86 848 C84 876 72 888 70 900"/></svg></div>
-      <div class="container container--narrow">
-        <div class="reveal">
-          <p class="text-body mb-4">I trained as an architect. For twelve years I have designed immersive experiences: escape rooms where strangers end up working together, and World Expo pavilions that millions of people walked through. On stage I show how that work is done, and how to use it in a team, at an event or in an ordinary working day.</p>
-        </div>
-        <div class="reveal reveal--d1">
-          <p class="text-body">The talks draw on my book <a href="book.html"><em>Architecting Curiosity</em></a>, my work as Design Director at Tellart, and research conversations with more than 75 people across cultures. Most talks include a short exercise, so the audience leaves having tried it once.</p>
-        </div>
+    <section class="section wrap">
+      <h2>Three ways to work together</h2>
+      <div class="trio section--list">
+        <div class="talk"><h3>Keynotes</h3><p class="soft">30–60 min</p><p>Talks built on real projects, usually with a short exercise for the audience. For conferences, company events and creative gatherings.</p></div>
+        <div class="talk"><h3>Interactive Workshops</h3><p class="soft">90 min – full day</p><p>Hands-on sessions where a group practises the six principles through design exercises, sensory experiments and shared rituals.</p></div>
+        <div class="talk"><h3>Facilitation &amp; Experience Design</h3><p class="soft">Custom</p><p>Experiences designed for one specific event, retreat or gathering, from an opening ritual to a full day.</p></div>
       </div>
     </section>
 
-    <!-- Signature talk -->
-    <section class="section pt-0">
-      <div class="container container--medium">
-        <div class="reveal">
-          <article class="talk">
-            <p class="anno talk__num">Signature keynote</p>
-            <h2 class="talk__title">Designing Wonder</h2>
-            <p class="talk__subtitle">The 6 Principles That Make People Come Alive</p>
-            <p class="text-body mb-4">Most organisations are built for efficiency, certainty and fast answers. Curiosity needs other things: time, a good question, and permission to not know yet.</p>
-            <p class="text-body">In this talk I show how those conditions get designed, using rooms I have built: an escape room, a World Expo pavilion, a dinner on a moving train. Then I walk through the six practices from the book, which do the same job for a team or a single day. Everyone in the audience is already curious. They leave knowing how to make room for it.</p>
-            <p class="talk__audience">Ideal for: conferences, design festivals, company all-hands</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stage image -->
-    <section style="padding:0 var(--padding-page) var(--space-8);">
-      <div class="container" style="max-width:56.25rem;">
-        <figure class="frame reveal reveal--media"><img src="images/speaking_obsession_stage.webp" alt="Pim Schachtschabel in conversation on stage at Obsession Dialogues" width="1080" height="720" loading="lazy"></figure>
-      </div>
-    </section>
-
-    <!-- Other talks -->
-    <section class="section pt-0">
-      <div class="container container--medium">
-        <div class="reveal">
-          <h2 class="heading-section mb-6">Also available</h2>
-        </div>
-        <div class="reveal">
-          <article class="talk">
-            <h3 class="talk__title">Beyond Certainty</h3>
-            <p class="talk__subtitle">Leading Through Uncertainty with the Architect's Mindset</p>
-            <p class="text-body">When things get uncertain, leaders reach for answers faster. An architect starts with questions about the site, the people and the constraints, and stays with them longer. I show leaders how to work the same way, with the six practices as tools for a team going through change.</p>
-            <p class="talk__audience">Ideal for: leadership offsites, innovation summits, executive retreats</p>
-          </article>
-        </div>
-        <div class="reveal">
-          <article class="talk">
-            <h3 class="talk__title">Re-Enchanting the Mundane</h3>
-            <p class="talk__subtitle">How to Make Magic in Everyday Experiences</p>
-            <p class="text-body">How does a train toilet become somewhere you want to have dinner? It took almost no budget and no technology. It took moving a familiar ritual to a place it did not belong. I open the design toolkit behind Wild Dining and Sherlocked, and the audience tries one of the tools in a live exercise.</p>
-            <p class="talk__audience">Ideal for: Creative Mornings, design meetups, hospitality and events, educators</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Formats -->
-    <section class="section bg-subtle">
-      <div class="container card-grid card-grid--3">
-        <div class="reveal">
-          <div><p class="text-label--small">30–60 min</p><h2 class="heading-subsection mt-2 mb-3">Keynotes</h2><p class="text-body">Talks built on real projects, usually with a short exercise for the audience. For conferences, company events and creative gatherings.</p></div>
-        </div>
-        <div class="reveal reveal--d1">
-          <div><p class="text-label--small">90 min – full day</p><h2 class="heading-subsection mt-2 mb-3">Interactive Workshops</h2><p class="text-body">Hands-on sessions where a group practises the six principles through design exercises, sensory experiments and shared rituals.</p></div>
-        </div>
-        <div class="reveal reveal--d2">
-          <div><p class="text-label--small">Custom</p><h2 class="heading-subsection mt-2 mb-3">Facilitation &amp; Experience Design</h2><p class="text-body">Experiences designed for one specific event, retreat or gathering, from an opening ritual to a full day.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Panel image -->
-    <section style="padding:var(--space-8) var(--padding-page);">
-      <!-- The file is 600px wide. The frame takes the same width, so its corners sit on the photograph. -->
-      <div class="container" style="max-width:37.5rem;">
-        <figure class="frame reveal reveal--media"><img src="images/panel_itw.jpg" alt="Pim Schachtschabel on a panel at Immersive Tech Week" width="600" height="400" loading="lazy"></figure>
-      </div>
-    </section>
-
-    <div class="divider"><span class="thread thread--inline" aria-hidden="true"><svg viewBox="0 0 90 50" focusable="false"><path pathLength="1" d="M2 40 C14 40 16 10 30 10 C44 10 44 40 58 40 C72 40 74 12 88 14"/></svg></span></div>
-
-    <!-- Testimonials -->
-    <section class="section bg-emphasis">
-      <div class="container container--medium">
-        <div class="reveal">
-          <h2 class="heading-section text-center mb-8">What People Say</h2>
-        </div>
-        <div class="reveal">
-          <figure class="testimonial">
-            <blockquote class="testimonial__quote">"Pim holds a number of powerful opposites together... a surprisingly experienced, delightfully playful and, perhaps most important, ever-curious leader."</blockquote>
-            <figcaption>
-              <p class="testimonial__author">Victor van Doorn</p>
-              <p class="testimonial__role">Co-Founder, Sherlocked</p>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="reveal reveal--d1">
-          <figure class="testimonial">
-            <blockquote class="testimonial__quote">"One of the best experience designers I know. Intentional and thoughtful... and also wonderfully engaging in the classroom."</blockquote>
-            <figcaption>
-              <p class="testimonial__author">Andrew Lacanienta</p>
-              <p class="testimonial__role">Professor, Department of Experience Industry Management<br>California Polytechnic State University, San Luis Obispo</p>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="reveal reveal--d2">
-          <figure class="testimonial">
-            <blockquote class="testimonial__quote">"Architecting Curiosity founders were my most marvelous teachers and guides."</blockquote>
-            <figcaption>
-              <p class="testimonial__author">Lynn Borton</p>
-              <p class="testimonial__role">Choose to Be Curious Podcast</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section" id="get-in-touch">
-      <div class="container container--narrow">
-        <div class="reveal">
-          <h2 class="heading-section mb-3">Book me to speak</h2>
-          <p class="text-body">I am based in Amsterdam and speak all over the world. Send me a message with these three things and I can tell you which talk fits.</p>
-          <ul class="brief">
-            <li class="text-body"><strong>When and where</strong> The date, the city, and whether it is on stage or online.</li>
-            <li class="text-body"><strong>Who is in the room</strong> Roughly how many people, what they do, and what you hope they walk away with.</li>
-            <li class="text-body"><strong>What you have in mind</strong> A keynote, a workshop, or an experience designed for the event.</li>
-          </ul>
-          <a class="btn btn--primary" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
-        </div>
+    <section class="section wrap">
+      <h2>What people say</h2>
+      <div class="quotes quotes--3 section--list">
+      <figure class="quote">
+        <blockquote>Pim holds a number of powerful opposites together... a surprisingly experienced, delightfully playful and, perhaps most important, ever-curious leader.</blockquote>
+        <figcaption><strong>Victor van Doorn</strong><br>Co-Founder, Sherlocked</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>One of the best experience designers I know. Intentional and thoughtful... and also wonderfully engaging in the classroom.</blockquote>
+        <figcaption><strong>Andrew Lacanienta</strong><br>Professor, Department of Experience Industry Management<br>California Polytechnic State University, San Luis Obispo</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>Architecting Curiosity founders were my most marvelous teachers and guides.</blockquote>
+        <figcaption><strong>Lynn Borton</strong><br>Choose to Be Curious Podcast</figcaption>
+      </figure>
       </div>
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="site-footer">
-    <p class="site-footer__name">Pim Schachtschabel</p>
-    <p class="site-footer__tagline">Architect of Curiosity &middot; Amsterdam</p>
-    <ul class="site-footer__links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="work.html">Work</a></li>
-      <li><a href="book.html">Book</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="press.html">Press</a></li>
-      <li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      <li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li>
-    </ul>
-  </footer>
+  <!-- The last call and the footer share the bloom from the foot of the back cover -->
+  <div class="close close--wide">
+    <section class="wrap" id="get-in-touch">
+      <h2>Book me to speak</h2>
+      <p>I am based in Amsterdam and speak all over the world. Send me a message with these three things and I can tell you which talk fits.</p>
+      <ul class="brief">
+        <li><strong>When and where</strong> The date, the city, and whether it is on stage or online.</li>
+        <li><strong>Who is in the room</strong> Roughly how many people, what they do, and what you hope they walk away with.</li>
+        <li><strong>What you have in mind</strong> A keynote, a workshop, or an experience designed for the event.</li>
+      </ul>
+      <p class="actions"><a class="btn" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a></p>
+    </section>
+    <footer class="foot wrap">
+      <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li>
+        <li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </footer>
+  </div>
 
-  <script src="main.js" defer></script>
+  <script src="main.js?v=2" defer></script>
 </body>
 </html>

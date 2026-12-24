@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,216 +21,141 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..600;1,400..600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&amp;display=swap&amp;text=%26" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <a href="#content" class="skip-link">Skip to content</a>
+  <a href="#content" class="skip">Skip to content</a>
 
-  <!-- ========== NAV ========== -->
-  <nav class="nav" aria-label="Main">
-    <div class="nav__inner">
-      <a class="nav__logo" href="index.html"><svg class="thread--mark" viewBox="0 0 60 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 26 C10 26 11 6 20 6 C29 6 29 26 38 26 C47 26 48 7 57 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pim Schachtschabel</span></a>
-      <ul class="nav__links">
-        <li><a class="nav__link" href="speaking.html">Speaking</a></li>
-        <li><a class="nav__link" href="work.html">Work</a></li>
-        <li><a class="nav__link" href="book.html">Book</a></li>
-        <li><a class="nav__link" href="about.html">About</a></li>
-        <li><a class="nav__link nav__link--active" href="press.html" aria-current="page">Press</a></li>
-        <li><a class="btn btn--primary nav__cta" href="speaking.html#get-in-touch">Book Pim</a></li>
-      </ul>
-      <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-      </button>
+  <header class="top">
+    <div class="top__inner wrap">
+      <a class="top__name" href="index.html">Pim Schachtschabel</a>
+      <nav aria-label="Main">
+        <ul class="top__links">
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="press.html" aria-current="page">Press</a></li>
+          <li><a class="top__book" href="speaking.html#get-in-touch">Book Pim</a></li>
+        </ul>
+      </nav>
     </div>
-    <ul class="nav__mobile-menu" id="mobile-menu">
-      <li><a class="nav__mobile-link" href="index.html">Home</a></li>
-      <li><a class="nav__mobile-link" href="speaking.html">Speaking</a></li>
-      <li><a class="nav__mobile-link" href="work.html">Work</a></li>
-      <li><a class="nav__mobile-link" href="book.html">Book</a></li>
-      <li><a class="nav__mobile-link" href="about.html">About</a></li>
-      <li><a class="nav__mobile-link nav__mobile-link--active" href="press.html" aria-current="page">Press</a></li>
-    </ul>
-  </nav>
+  </header>
 
   <main id="content">
 
-    <!-- Header -->
-    <section class="section section--page-top band--grid">
-      <div class="thread" aria-hidden="true"><svg viewBox="0 0 100 900" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M58 0 C58 22 80 30 82 50 C84 68 64 76 56 64 C50 54 66 44 82 56 C96 66 92 104 88 134 C82 184 34 198 32 250 C30 302 88 316 86 370 C84 420 36 438 38 490 C40 546 94 558 88 612 C83 660 34 674 36 728 C38 782 90 792 86 848 C84 876 72 888 70 900"/></svg></div>
-      <div class="container">
-        <div class="reveal reveal--d1">
-          <h1 class="heading-section">Seen &amp; Heard</h1>
-          <p class="text-caption text-caption--muted mt-3">A small archive of podcasts, press, and conversations over the years.</p>
-        </div>
+    <section class="opening wrap">
+      <span class="bloom bloom--gold" aria-hidden="true"><img src="images/cover/gold.webp" alt="" width="385" height="682"></span>
+      <h1>Seen <span class="amp">&amp;</span> Heard</h1>
+      <p class="lede">A small archive of podcasts, press, and conversations over the years.</p>
+    </section>
+
+    <section class="wrap">
+      <h2>Podcasts</h2>
+      <div class="press">
+        <a class="press__item" href="https://www.experiencexdesign.com/episodes/architecting-curiosity-and-designing-wonder" target="_blank" rel="noopener noreferrer">
+          <h3>Architecting Curiosity and Designing Wonder</h3>
+          <p>Experience by Design &middot; 2022</p>
+        </a>
+        <a class="press__item" href="https://podcasts.apple.com/us/podcast/immersive-and-the-effect-of-corona-ft-pim-schachtschabel/id1480352020?i=1000483502123" target="_blank" rel="noopener noreferrer">
+          <h3>&ldquo;Immersive&rdquo; and the Effect of Corona</h3>
+          <p>The Business of Extraordinary Experiences &middot; 2020</p>
+        </a>
+        <a class="press__item" href="https://podcasts.apple.com/us/podcast/s5-s5-pim-schachtschabel-being-at-awe-with-the-world/id1434396967?i=1000462489387" target="_blank" rel="noopener noreferrer">
+          <h3>Being at Awe With The World</h3>
+          <p>Catching the Next Wave &middot; 2020</p>
+        </a>
       </div>
     </section>
 
-    <!-- Podcasts -->
-    <section class="section pt-0">
-      <div class="container">
-        <div class="reveal">
-          <h2 class="heading-section mb-5">Podcasts</h2>
+    <section class="section wrap">
+      <h2>Press</h2>
+      <div class="press">
+        <a class="press__item" href="https://www.orartswatch.org/designing-a-sense-of-wonder-omsis-journey-of-presence/" target="_blank" rel="noopener noreferrer">
+          <h3>Designing a sense of wonder: OMSI&rsquo;s &lsquo;Journey of Presence&rsquo;</h3>
+          <p>Oregon ArtsWatch &middot; 2026</p>
+        </a>
+        <a class="press__item" href="https://www.bno.nl/blog/artikelen-10/pavilions-with-a-story-2487" target="_blank" rel="noopener noreferrer">
+          <h3>Pavilions with a Story</h3>
+          <p>BNO &middot; 2025</p>
+        </a>
+        <a class="press__item" href="https://kanto.ph/spaces/architecture/philippine-pavilion-expo-osaka-2025/" target="_blank" rel="noopener noreferrer">
+          <h3>Wonder in the Familiar: The Philippine Pavilion Osaka Expo 2025</h3>
+          <p>Kanto &middot; 2025</p>
+        </a>
+        <a class="press__item" href="https://www.fairplanet.org/story/can-immersive-storytelling-at-expo-2025-help-spark-a-more-sustainable-future/" target="_blank" rel="noopener noreferrer">
+          <h3>Can immersive storytelling at Expo 2025 help spark a more sustainable future?</h3>
+          <p>FairPlanet &middot; 2025</p>
+        </a>
+        <a class="press__item" href="https://vogue.sg/tellart-future-of-food-artificial-intelligence/" target="_blank" rel="noopener noreferrer">
+          <h3>In the face of the climate crisis, Tellart reimagines the future of food with artificial intelligence</h3>
+          <p>Vogue Singapore</p>
+        </a>
+        <a class="press__item" href="https://www.metronieuws.nl/in-het-nieuws/2019/07/opgesloten-in-het-rijksmuseum/" target="_blank" rel="noopener noreferrer">
+          <h3>Opgesloten in het Rijksmuseum</h3>
+          <p>Metro, Amsterdam &middot; 2019</p>
+        </a>
+        <div class="press__item press__item--static">
+          <h3>Escape game around Rembrandt</h3>
+          <p>NRC, Amsterdam &middot; 2019</p>
         </div>
-        <div class="press-grid">
-          <a class="press-card reveal" href="https://www.experiencexdesign.com/episodes/architecting-curiosity-and-designing-wonder" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Architecting Curiosity and Designing Wonder</h3>
-            <span class="press-card__meta">
-              <span>Experience by Design &middot; 2022</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d1" href="https://podcasts.apple.com/us/podcast/immersive-and-the-effect-of-corona-ft-pim-schachtschabel/id1480352020?i=1000483502123" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">&ldquo;Immersive&rdquo; and the Effect of Corona</h3>
-            <span class="press-card__meta">
-              <span>The Business of Extraordinary Experiences &middot; 2020</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://podcasts.apple.com/us/podcast/s5-s5-pim-schachtschabel-being-at-awe-with-the-world/id1434396967?i=1000462489387" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Being at Awe With The World</h3>
-            <span class="press-card__meta">
-              <span>Catching the Next Wave &middot; 2020</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-        </div>
+        <a class="press__item" href="https://www.metronieuws.nl/in-het-nieuws/binnenland/2017/02/pim-sluit-dagelijks-mensen-op-in-zijn-escape-room/" target="_blank" rel="noopener noreferrer">
+          <h3>Pim sluit dagelijks mensen op in &lsquo;zijn&rsquo; escape room</h3>
+          <p>Metro, Amsterdam &middot; 2017</p>
+        </a>
+        <a class="press__item" href="https://www.bnnvara.nl/dewerelddraaitdoor/videos/430736" target="_blank" rel="noopener noreferrer">
+          <h3>Na de Escape Room nu de Break-In Room</h3>
+          <p>TV &middot; De Wereld Draait Door &middot; 2016</p>
+        </a>
+        <a class="press__item" href="https://www.parool.nl/nieuws/weer-eens-iets-anders-eten-in-een-culinaire-hoogwerker~b96d982e/" target="_blank" rel="noopener noreferrer">
+          <h3>Weer eens iets anders: eten in een culinaire hoogwerker</h3>
+          <p>Het Parool &middot; 2016</p>
+        </a>
+        <a class="press__item" href="https://web.archive.org/web/20190317005738/https://themakersamsterdam.com/victor-van-doorn-pim-schachtschabel-uncover-lab/index.html" target="_blank" rel="noopener noreferrer">
+          <h3>Victor van Doorn &amp; Pim Schachtschabel | Uncover Lab</h3>
+          <p>The Makers Amsterdam &middot; c. 2015 &middot; Internet Archive</p>
+        </a>
+        <a class="press__item" href="https://www.nrc.nl/nieuws/2016/05/25/de-meeste-escape-rooms-per-vierkante-meter-1622155-a113633" target="_blank" rel="noopener noreferrer">
+          <h3>De meeste escape rooms per vierkante meter</h3>
+          <p>nrc.next start-up column &middot; 2016</p>
+        </a>
+        <a class="press__item" href="https://web.archive.org/web/20260314170733/https://frameweb.com/article/wilddineren-gives-diners-a-one-off-culinary-night-out" target="_blank" rel="noopener noreferrer">
+          <h3>Wilddineren gives diners a one-off culinary night out</h3>
+          <p>Frame Magazine &middot; 2015 &middot; Internet Archive</p>
+        </a>
+        <a class="press__item" href="https://www.architectuur.nl/architect-2/pop-interieur-voor-5-000-euro/" target="_blank" rel="noopener noreferrer">
+          <h3>Pop-up interieur voor 5.000 euro</h3>
+          <p>ArchitectuurNL &middot; 2013</p>
+        </a>
+        <a class="press__item" href="https://www.amsterdamfm.nl/dineren-op-het-toilet/" target="_blank" rel="noopener noreferrer">
+          <h3>Dineren op het toilet</h3>
+          <p>Radio &middot; AmsterdamLight, Amsterdam FM &middot; 2015</p>
+        </a>
       </div>
-    </section>
-
-    <!-- Press -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <h2 class="heading-section mb-5">Press</h2>
-        </div>
-        <div class="press-grid">
-          <a class="press-card reveal" href="https://www.orartswatch.org/designing-a-sense-of-wonder-omsis-journey-of-presence/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Designing a sense of wonder: OMSI&rsquo;s &lsquo;Journey of Presence&rsquo;</h3>
-            <span class="press-card__meta">
-              <span>Oregon ArtsWatch &middot; 2026</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d1" href="https://www.bno.nl/blog/artikelen-10/pavilions-with-a-story-2487" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Pavilions with a Story</h3>
-            <span class="press-card__meta">
-              <span>BNO &middot; 2025</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://kanto.ph/spaces/architecture/philippine-pavilion-expo-osaka-2025/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Wonder in the Familiar: The Philippine Pavilion Osaka Expo 2025</h3>
-            <span class="press-card__meta">
-              <span>Kanto &middot; 2025</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal" href="https://www.fairplanet.org/story/can-immersive-storytelling-at-expo-2025-help-spark-a-more-sustainable-future/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Can immersive storytelling at Expo 2025 help spark a more sustainable future?</h3>
-            <span class="press-card__meta">
-              <span>FairPlanet &middot; 2025</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d1" href="https://vogue.sg/tellart-future-of-food-artificial-intelligence/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">In the face of the climate crisis, Tellart reimagines the future of food with artificial intelligence</h3>
-            <span class="press-card__meta">
-              <span>Vogue Singapore</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://www.metronieuws.nl/in-het-nieuws/2019/07/opgesloten-in-het-rijksmuseum/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Opgesloten in het Rijksmuseum</h3>
-            <span class="press-card__meta">
-              <span>Metro, Amsterdam &middot; 2019</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <div class="press-card press-card--static reveal">
-            <h3 class="press-card__title">Escape game around Rembrandt</h3>
-            <span class="press-card__meta"><span>NRC, Amsterdam &middot; 2019</span></span>
-          </div>
-          <a class="press-card reveal reveal--d1" href="https://www.metronieuws.nl/in-het-nieuws/binnenland/2017/02/pim-sluit-dagelijks-mensen-op-in-zijn-escape-room/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Pim sluit dagelijks mensen op in &lsquo;zijn&rsquo; escape room</h3>
-            <span class="press-card__meta">
-              <span>Metro, Amsterdam &middot; 2017</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://www.bnnvara.nl/dewerelddraaitdoor/videos/430736" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Na de Escape Room nu de Break-In Room</h3>
-            <span class="press-card__meta">
-              <span>TV &middot; De Wereld Draait Door &middot; 2016</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal" href="https://www.parool.nl/nieuws/weer-eens-iets-anders-eten-in-een-culinaire-hoogwerker~b96d982e/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Weer eens iets anders: eten in een culinaire hoogwerker</h3>
-            <span class="press-card__meta">
-              <span>Het Parool &middot; 2016</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d1" href="https://web.archive.org/web/20190317005738/https://themakersamsterdam.com/victor-van-doorn-pim-schachtschabel-uncover-lab/index.html" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Victor van Doorn &amp; Pim Schachtschabel | Uncover Lab</h3>
-            <span class="press-card__meta">
-              <span>The Makers Amsterdam &middot; c. 2015 &middot; Internet Archive</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://www.nrc.nl/nieuws/2016/05/25/de-meeste-escape-rooms-per-vierkante-meter-1622155-a113633" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">De meeste escape rooms per vierkante meter</h3>
-            <span class="press-card__meta">
-              <span>nrc.next start-up column &middot; 2016</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal" href="https://web.archive.org/web/20260314170733/https://frameweb.com/article/wilddineren-gives-diners-a-one-off-culinary-night-out" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Wilddineren gives diners a one-off culinary night out</h3>
-            <span class="press-card__meta">
-              <span>Frame Magazine &middot; 2015 &middot; Internet Archive</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d1" href="https://www.architectuur.nl/architect-2/pop-interieur-voor-5-000-euro/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Pop-up interieur voor 5.000 euro</h3>
-            <span class="press-card__meta">
-              <span>ArchitectuurNL &middot; 2013</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-          <a class="press-card reveal reveal--d2" href="https://www.amsterdamfm.nl/dineren-op-het-toilet/" target="_blank" rel="noopener noreferrer">
-            <h3 class="press-card__title">Dineren op het toilet</h3>
-            <span class="press-card__meta">
-              <span>Radio &middot; AmsterdamLight, Amsterdam FM &middot; 2015</span>
-              <svg class="press-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </span>
-          </a>
-        </div>
-        <p class="text-body mt-7" style="font-size:var(--font-size-sm);">Some older pieces sit behind a publisher's paywall, and two link to an Internet Archive capture where the original page is gone. The dashed card is an entry whose original I haven't been able to trace. Please <a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">reach out</a> if you have it.</p>
-      </div>
+      <p class="prose soft section--note">Some older pieces sit behind a publisher&rsquo;s paywall, and two link to an Internet Archive capture where the original page is gone. The entry under a dashed line is one whose original I haven&rsquo;t been able to trace. Please <a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">reach out</a> if you have it.</p>
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="site-footer">
-    <p class="site-footer__name">Pim Schachtschabel</p>
-    <p class="site-footer__tagline">Architect of Curiosity &middot; Amsterdam</p>
-    <ul class="site-footer__links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="speaking.html">Speaking</a></li>
-      <li><a href="work.html">Work</a></li>
-      <li><a href="book.html">Book</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      <li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li>
-    </ul>
-  </footer>
+  <!-- The last call and the footer share the bloom from the foot of the back cover -->
+  <div class="close">
+    <section class="wrap">
+      <h2>Let&rsquo;s talk</h2>
+      <p>I speak, facilitate, and design experiences. LinkedIn is the best way to reach me.</p>
+      <p class="actions"><a class="btn" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a> <a class="link" href="speaking.html">See the talks</a></p>
+    </section>
+    <footer class="foot wrap">
+      <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li>
+        <li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </footer>
+  </div>
 
-  <script src="main.js" defer></script>
+  <script src="main.js?v=2" defer></script>
 </body>
 </html>

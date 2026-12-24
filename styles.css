@@ -1,1532 +1,325 @@
-/* ========== DESIGN TOKENS ========== */
+/* ==========================================================================
+   The site is set like the book. Paper, black ink, one red, and colour only
+   where ink has separated on the page (the chromatography blooms).
+   Everything here comes from the cover of Architecting Curiosity.
+   ========================================================================== */
+
 :root {
-  /* Colors — semantic naming (Primer pattern). "Blueprint" identity:
-     drafting paper, ink, and a drafting-blue accent, with the green kept
-     as structure rather than decoration. Ratios are measured, not estimated. */
-  --color-bg-default: #EFF0EC;          /* drafting paper */
-  --color-bg-subtle: #E5E7E1;
-  --color-bg-emphasis: #16241D;
-  --color-bg-emphasis-alt: #1F3329;
-  --color-fg-default: #1B2621;          /* 13.63:1 on paper, 12.52:1 on subtle */
-  --color-fg-muted: #566157;            /* 5.66:1 on paper, 5.20:1 on subtle */
-  --color-fg-on-emphasis: #EDEFE9;      /* 13.90:1 on bg-emphasis */
-  --color-fg-on-emphasis-muted: #A9B6AC;/* 7.65:1 on bg-emphasis */
-
-  /* Accent: drafting ink blue. Unlike the previous terracotta it clears AA for
-     small text on BOTH light grounds, so it needs no scoped exceptions. */
-  --color-accent: #1F4ED8;              /* 5.84:1 on paper, 5.37:1 on subtle, 6.69:1 under white */
-  --color-accent-hover: #173CA6;        /* 8.21:1 on paper, 7.54:1 on subtle, 9.40:1 under white */
-  --color-accent-muted: #8FA6DD;        /* rules and non-text marks only */
-  --color-accent-on-dark: #9DB8FF;      /* 8.23:1 on bg-emphasis */
-
-  --color-structure: #2F4A3C;           /* the green — structural, 8.47:1 on paper */
-  --color-border-default: #C9CCC4;
-  --color-border-on-emphasis: #33493C;
-  --color-grid: rgba(31, 78, 216, 0.07);
-  --color-grid-lit: rgba(31, 78, 216, 0.26);
-  /* rgb triples, so translucent variants stay tied to the palette */
-  --rgb-bg-default: 239 240 236;
-  --rgb-fg-on-emphasis: 237 239 233;
-  --color-white: #FFFFFF;
-
-  /* Spacing — base-8 scale */
-  --space-0: 0;
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 1rem;      /* 16px */
-  --space-4: 1.5rem;    /* 24px */
-  --space-5: 2rem;      /* 32px */
-  --space-6: 2.5rem;    /* 40px */
-  --space-7: 3rem;      /* 48px */
-  --space-8: 4rem;      /* 64px */
-  --space-9: 6rem;      /* 96px */
-
-  /* Typography */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-size-xs: 0.75rem;     /* 12px */
-  --font-size-sm: 0.8125rem;   /* 13px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-md: 1.0625rem;   /* 17px */
-  --font-size-lg: 1.125rem;    /* 18px */
-  --font-size-xl: 1.375rem;    /* 22px */
-  --font-size-2xl: 1.75rem;    /* 28px */
-  --font-size-3xl: 2rem;       /* 32px */
-  --font-size-4xl: 2.5rem;     /* 40px */
-  /* Space Grotesk carries far more weight per pixel than Cormorant did,
-     so the display sizes come down even though the impact goes up. */
-  --font-size-display: clamp(1.875rem, 4.6vw, 3.25rem);
-  --track-display: -0.03em;
-  --track-heading: -0.025em;
-  --line-height-tight: 1.15;
-  --line-height-snug: 1.3;
-  --line-height-normal: 1.7;
-  --line-height-relaxed: 1.8;
-
-  /* Layout */
-  --max-width-content: 75rem;  /* 1200px */
-  --max-width-narrow: 37rem;   /* 592px, text column */
-  --max-width-medium: 44rem;   /* 704px */
-  --max-width-prose: 45rem;    /* 720px */
-  --padding-page: var(--space-3);  /* 16px default, overridden at breakpoints */
-  /* Both sides of every section pad, so this value lands DOUBLED at each
-     seam. 6rem read as 192px of nothing between blocks. */
-  --section-padding-y: var(--space-7);
-  /* Clears the fixed nav (~76px) plus breathing room. Was a hard 8rem, which
-     ate 19% of a 667px phone screen before any content appeared. */
-  --page-top-offset: 6.5rem;
-
-  /* Transitions */
-  --duration-fast: 0.2s;
-  --duration-normal: 0.3s;
-  --duration-slow: 0.7s;
-  --ease-default: ease;
-}
-
-/* ========== RESPONSIVE TOKENS ========== */
-@media (min-width: 768px) {
-  :root {
-    --padding-page: var(--space-5);  /* 32px */
-    --section-padding-y: 4.5rem;
-    --page-top-offset: 8rem;
-  }
-}
-@media (min-width: 1400px) {
-  :root {
-    --padding-page: var(--space-7);  /* 48px */
-  }
-}
-
-/* ========== RESET & BASE ========== */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-body {
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-normal);
-  color: var(--color-fg-default);
-  background: var(--color-bg-default);
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection { background: var(--color-accent); color: var(--color-white); }
-
-img { max-width: 100%; height: auto; display: block; }
-
-a { color: var(--color-accent); text-decoration: none; transition: color var(--duration-fast); }
-a:hover { color: var(--color-accent-hover); }
-
-/* Focus styles (Primer: visible focus ring) */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* ========== SKIP LINK (Accessibility) ========== */
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-accent);
-  color: var(--color-white);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  z-index: 200;
-  transition: top var(--duration-fast);
-}
-.skip-link:focus {
-  top: var(--space-2);
-  color: var(--color-white);
-}
-
-/* ========== LAYOUT UTILITIES ========== */
-/* No padding here: every .container sits in a section that already carries
-   the page padding. Padding both put the containers 48px inside the hero and
-   the scenes on a wide screen, so no two left edges on the site agreed. */
-.container {
-  max-width: var(--max-width-content);
-  margin-inline: auto;
-}
-.container--narrow { max-width: var(--max-width-narrow); }
-.container--medium { max-width: var(--max-width-medium); }
-.container--prose  { max-width: var(--max-width-prose); }
-
-.section {
-  padding-block: var(--section-padding-y);
-  padding-inline: var(--padding-page);
-}
-
-/* Interior pages start below the fixed nav; matches the hero's opening. */
-.section--page-top { padding-top: var(--page-top-offset); }
-
-/* ========== TYPOGRAPHY ========== */
-.text-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.text-label--light { color: var(--color-accent-on-dark); }
-.text-label--small {
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
-}
-
-.heading-display {
-  font-family: var(--font-display);
-  font-size: var(--font-size-display);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: var(--track-display);
-  color: var(--color-fg-default);
-}
-/* Two-part headline: second clause drops to its own line in accent.
-   Same device as .thesis__statement, so the signature line reads
-   identically wherever it appears. */
-.heading-display--split em {
-  font-style: normal;
-  display: block;
-  color: var(--color-accent);
-}
-
-
-.heading-section {
-  font-family: var(--font-display);
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: var(--track-heading);
-  color: var(--color-fg-default);
-}
-
-.heading-card {
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--track-heading);
-  color: var(--color-fg-default);
-}
-
-.heading-subsection {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  font-weight: 500;
-  line-height: var(--line-height-snug);
-  color: var(--color-fg-default);
-}
-
-.text-lead {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.625rem);
-  line-height: var(--line-height-normal);
-  color: var(--color-fg-default);
-}
-
-.text-body {
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-relaxed);
-  color: var(--color-fg-muted);
-  max-width: 75ch;
-}
-
-.text-body--large {
-  font-size: var(--font-size-md);
-}
-
-.text-quote {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  line-height: 1.6;
-  color: var(--color-fg-default);
-}
-
-.text-caption {
-  font-family: var(--font-display);
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-normal);
-}
-.text-caption--muted { color: var(--color-fg-muted); }
-
-/* Muted text sitting on the dark emphasis background */
-.text-on-emphasis-muted { color: var(--color-fg-on-emphasis-muted); }
-
-/* ========== BUTTONS ========== */
-.btn {
-  display: inline-block;
-  padding: 0.875rem 2rem;
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background var(--duration-normal), color var(--duration-normal), border-color var(--duration-normal);
-  border: none;
-  border-radius: 0;
-  min-height: 2.75rem; /* 44px touch target */
-}
-.btn--primary {
-  background: var(--color-accent);
-  color: var(--color-white);
-}
-.btn--primary:hover {
-  background: var(--color-accent-hover);
-  color: var(--color-white);
-}
-.btn--secondary {
-  background: transparent;
-  color: var(--color-fg-default);
-  border: 1.5px solid var(--color-fg-default);
-}
-.btn--secondary:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-.btn--ghost {
-  background: transparent;
-  color: var(--color-fg-on-emphasis);
-  border: 1px solid rgb(var(--rgb-fg-on-emphasis) / 0.4);
-  padding: 0.875rem 2rem;
-}
-.btn--ghost:hover {
-  border-color: var(--color-accent-on-dark);
-  color: var(--color-accent-on-dark);
-}
-
-/* ========== NAV ========== */
-.nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  border-bottom: 1px solid transparent;
-  transition: background var(--duration-normal), border-color var(--duration-normal), backdrop-filter var(--duration-normal);
-}
-.nav--scrolled {
-  background: rgb(var(--rgb-bg-default) / 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom-color: var(--color-border-default);
-}
-.nav__inner {
-  /* The nav has no section around it, so its padding is added on top of the
-     content width. This is what lines the logo up with every headline. */
-  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
-  margin-inline: auto;
-  padding: var(--space-3) var(--padding-page);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.nav__logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  color: var(--color-fg-default);
-  letter-spacing: var(--track-heading);
-  text-decoration: none;
-}
-.nav__logo .thread--mark { width: 1.875rem; height: 1.125rem; }
-.nav__logo .thread--mark path { stroke: var(--color-accent); }
-.nav--over-media:not(.nav--scrolled) .nav__logo .thread--mark path { stroke: var(--color-accent-on-dark); }
-.nav__logo:hover { color: var(--color-accent); }
-.nav__links {
-  display: flex;
-  gap: var(--space-5);
-  align-items: center;
-  list-style: none;
-}
-.nav__link {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--color-fg-muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  /* Equal top and bottom, or the underline lifts the words above the logo
-     and the button beside them. */
-  border-block: 2px solid transparent;
-  transition: color var(--duration-normal), border-color var(--duration-normal);
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-}
-.nav__link:hover, .nav__link--active {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
-}
-.nav__cta {
-  padding: 0.625rem 1.5rem;
-  font-size: var(--font-size-sm);
-  min-height: 2.75rem;
-}
-
-/* Pages whose hero is a full-bleed image: nav sits on dark media until scrolled.
-   The primary CTA is already white-on-blue, so it needs no override. */
-.nav--over-media:not(.nav--scrolled) .nav__logo,
-.nav--over-media:not(.nav--scrolled) .nav__link {
-  color: rgb(var(--rgb-fg-on-emphasis) / 0.92);
-}
-.nav--over-media:not(.nav--scrolled) .nav__logo:hover,
-.nav--over-media:not(.nav--scrolled) .nav__link:hover,
-.nav--over-media:not(.nav--scrolled) .nav__link--active {
-  color: var(--color-accent-on-dark);
-  border-bottom-color: var(--color-accent-on-dark);
-}
-.nav--over-media:not(.nav--scrolled) .nav__hamburger-line {
-  background: rgb(var(--rgb-fg-on-emphasis) / 0.92);
-}
-
-/* Hamburger */
-.nav__hamburger {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--space-2);
-  min-height: 2.75rem;
-  min-width: 2.75rem;
-  /* column, or the three lines lay out side by side instead of stacking */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.nav__hamburger-line {
-  display: block;
-  width: 1.5rem;
-  height: 2px;
-  background: var(--color-fg-default);
-  transition: all var(--duration-normal);
-}
-.nav__hamburger-line + .nav__hamburger-line { margin-top: 6px; }
-/* Lines are 2px tall with 6px gaps, so each outer line is 8px from the centre. */
-.nav__hamburger[aria-expanded="true"] .nav__hamburger-line:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.nav__hamburger[aria-expanded="true"] .nav__hamburger-line:nth-child(2) {
-  opacity: 0;
-}
-.nav__hamburger[aria-expanded="true"] .nav__hamburger-line:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* Mobile nav */
-.nav__mobile-menu {
-  display: none;
-  background: var(--color-bg-default);
-  padding: var(--space-3) var(--padding-page) var(--space-5);
-  border-bottom: 1px solid var(--color-border-default);
-  list-style: none;
-}
-.nav__mobile-menu.is-open { display: block; }
-.nav__mobile-link {
-  display: block;
-  width: 100%;
-  text-align: left;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-border-default);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  color: var(--color-fg-default);
-  padding: 0.75rem 0;
-  min-height: 2.75rem;
-}
-.nav__mobile-link:hover { color: var(--color-accent); }
-.nav__mobile-link--active { color: var(--color-accent); }
-
-@media (max-width: 767px) {
-  .nav__links { display: none; }
-  .nav__hamburger { display: flex; }
-}
-
-/* Five links plus a CTA are tight on small laptops and tablets; compress
-   the row rather than letting it collide with the logo. */
-@media (min-width: 768px) and (max-width: 1079px) {
-  .nav__links { gap: var(--space-3); }
-  .nav__link { font-size: 0.8125rem; letter-spacing: 0.03em; }
-  .nav__cta { padding: 0.625rem 1rem; }
-}
-
-/* ========== SCROLL REVEAL — FOCUS PULL ==========
-   Content arrives out of focus and resolves as attention reaches it: the
-   "almost knowing" gap, performed by the page rather than described by it.
-
-   The RESTING state is sharp and visible. Blur is applied only by one of the
-   two paths below, so if neither runs — no JS, reduced motion, an old engine —
-   nothing is ever stranded unreadable.
-
-   Path 1: browsers with scroll-driven animation track the element's real
-   position in the viewport, off the main thread, so focus scrubs with scroll.
-   Path 2: everywhere else main.js sets .js-reveal and a one-shot observer
-   transitions each element once. */
-@keyframes focus-pull-text {
-  from { opacity: 0.25; filter: blur(5px); transform: translateY(0.875rem); }
-  to   { opacity: 1;    filter: blur(0);   transform: translateY(0); }
-}
-@keyframes focus-pull-media {
-  from { opacity: 0.35; filter: blur(14px); transform: scale(1.035); }
-  to   { opacity: 1;    filter: blur(0);    transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: focus-pull-text linear both;
-      animation-timeline: view();
-      animation-range: entry 4% cover 26%;
-    }
-    /* Images carry the real depth; heavy blur on type reads as a bug. */
-    .reveal--media {
-      animation-name: focus-pull-media;
-      animation-range: entry 0% cover 32%;
-    }
-  }
-
-  .js-reveal .reveal {
-    opacity: 0.25;
-    filter: blur(5px);
-    transform: translateY(0.875rem);
-    transition: opacity var(--duration-slow) var(--ease-default),
-                filter var(--duration-slow) var(--ease-default),
-                transform var(--duration-slow) var(--ease-default);
-  }
-  .js-reveal .reveal--media {
-    opacity: 0.35;
-    filter: blur(12px);
-    transform: scale(1.03);
-  }
-  .js-reveal .reveal.is-visible {
-    opacity: 1;
-    filter: blur(0);
-    transform: none;
-  }
-  .js-reveal .reveal--d1 { transition-delay: 0.1s; }
-  .js-reveal .reveal--d2 { transition-delay: 0.2s; }
-  .js-reveal .reveal--d3 { transition-delay: 0.3s; }
-  .js-reveal .reveal--d4 { transition-delay: 0.45s; }
-  .js-reveal .reveal--d5 { transition-delay: 0.6s; }
-}
-
-/* ========== THE MARK — THE THREAD ==========
-   Lifted from the Architecting Curiosity cover: one unbroken line that
-   wanders but never breaks. It replaces the door swing, because a mark that
-   already exists on the book ties the two together for nothing. One SVG
-   path, so it scales to any height and recolours per section. */
-.thread {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  /* Stands in the outer margin where there is one. */
-  right: max(var(--space-2), calc((100% - var(--max-width-content)) / 2 - 7rem));
-  width: 6rem;
-  z-index: 1;
-  pointer-events: none;
-}
-.thread svg { width: 100%; height: 100%; display: block; }
-.thread path {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-}
-.bg-emphasis .thread path { stroke: var(--color-accent-on-dark); }
-
-/* Below this there is no margin left for it to stand in, and it ran straight
-   through the opening paragraph on phones. The inline curls still appear. */
-@media (max-width: 64rem) {
-  .thread:not(.thread--inline) { display: none; }
-}
-/* Until there is a margin, a hero with a photograph on the right only shows the
-   thread in fragments around it, and on other opening bands it would start
-   underneath the nav. */
-@media (max-width: 87.9rem) {
-  .hero > .thread { display: none; }
-  .section--page-top > .thread { top: 5.5rem; }
-}
-
-/* Drawn by scrolling: following the page draws the line of inquiry. Same
-   scroll timeline as the focus pull, so it costs nothing on the main thread,
-   and it simply renders complete where that is unavailable. */
-@keyframes thread-draw { to { stroke-dashoffset: 0; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .thread path {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: thread-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 70%;
-    }
-  }
-}
-
-/* Short curl, for a divider or beside a line of type. Always drawn whole. */
-.thread--inline {
-  position: static;
-  width: 4.5rem;
-  height: 2.25rem;
-  flex: none;
-  opacity: 1;
-}
-.thread--inline path {
-  stroke-dasharray: none;
-  stroke-dashoffset: 0;
-  animation: none;
-}
-.thread--mark { width: 2rem; height: 1.25rem; }
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  max-width: var(--max-width-content);
-  margin: 0 auto;
-  padding-inline: var(--padding-page);
-}
-/* The divider carries no margin of its own: the block above already ends in
-   its own padding, and the section below matches it, so the curl sits
-   centred in the gap instead of being pushed against one side. */
-.divider + .section { padding-top: var(--space-7); }
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--color-border-default);
-}
-
-/* ========== THE DEVICE — DRAWING ANNOTATION ==========
-   A mono label on a leader line with a terminal tick, the way a note attaches
-   to a technical drawing. Left-aligned contexts only; centred headers keep
-   the plain .text-label. */
-.anno {
-  position: relative;
-  padding-left: 1.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.anno::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 1.125rem;
-  height: 1px;
-  background: currentColor;
-}
-.anno::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(0.62em - 3px);
-  width: 1px;
-  height: 7px;
-  background: currentColor;
-}
-.bg-emphasis .anno { color: var(--color-accent-on-dark); }
-/* The leader mark is positioned against the element's box. In a centred block
-   that box is full width, which stranded the mark at the far left. */
-.text-center .anno { display: inline-block; }
-
-/* Registration corners, as on a drawing sheet. */
-.frame {
-  position: relative;
-  display: block;
-  margin: 0;
-}
-.frame::before,
-.frame::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  border-color: var(--color-accent);
-  border-style: solid;
-}
-.frame::before { top: -5px;    left: -5px;  border-width: 1px 0 0 1px; }
-.frame::after  { bottom: -5px; right: -5px; border-width: 0 1px 1px 0; }
-.bg-emphasis .frame::before,
-.bg-emphasis .frame::after { border-color: var(--color-accent-on-dark); }
-
-/* Drafting grid, faded at both edges so it never stops on a hard line. */
-/* No overflow:hidden here. It would make the band a scroll container, and
-   every view() timeline inside it would resolve against a box that never
-   scrolls — freezing the focus pull wherever each element happens to sit.
-   The thread is inset top/bottom so it needs no clipping. */
-.band--grid { position: relative; }
-.band--grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-}
-/* Lift real content above the grid layer — but NOT .thread, which must stay
-   absolutely positioned. This selector and .thread have equal specificity, so
-   without the exclusion this one wins and drops the thread into normal flow. */
-.band--grid > *:not(.thread) { position: relative; z-index: 1; }
-
-/* The structure is only visible where you are looking: a second, brighter
-   grid masked to a soft disc under the pointer. Purely additive — without
-   JS, or on touch, the static grid above is all there is. */
-.band--grid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-default);
-  background-image:
-    linear-gradient(var(--color-grid-lit) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-lit) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(11rem circle at var(--px, 50%) var(--py, 50%), #000 0%, rgba(0, 0, 0, 0.45) 38%, transparent 70%);
-  mask-image: radial-gradient(11rem circle at var(--px, 50%) var(--py, 50%), #000 0%, rgba(0, 0, 0, 0.45) 38%, transparent 70%);
-}
-.band--grid.is-lit::after { opacity: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  .band--grid::after { display: none; }
-}
-
-/* ========== HERO ========== */
-.hero {
-  display: flex;
-  align-items: center;
-  padding: var(--page-top-offset) var(--padding-page) var(--space-8);
-}
-.hero__inner {
-  max-width: var(--max-width-content);
-  margin-inline: auto;
-  width: 100%;
-  display: grid;
-  gap: var(--space-8);
-  align-items: center;
-}
-.hero__text { max-width: 33rem; }
-.hero__text > * + * { margin-top: var(--space-4); }
-.hero__text .heading-display { margin-top: var(--space-5); }
-.hero__actions {
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  margin-top: var(--space-6);
-}
-.frame > .hero__image { display: block; }
-.hero__image {
-  width: clamp(16rem, 30vw, 22.5rem);
-  height: clamp(16rem, 30vw, 22.5rem);
-  object-fit: cover;
-  filter: contrast(1.02) saturate(0.95);
-}
-
-/* Stage photograph in the hero: landscape, and wide enough to read as a
-   stage rather than a headshot. Full column width on phones. */
-.hero__image--stage {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-}
-
-@media (min-width: 768px) {
-  .hero__inner {
-    grid-template-columns: 1fr auto;
-  }
-  .hero__image--stage { width: clamp(20rem, 42vw, 34rem); }
-}
-
-/* ========== SECTION BACKGROUNDS ========== */
-.bg-subtle  { background: var(--color-bg-subtle); }
-/* The drafting blue clears AA for small text on bg-subtle too (5.37:1),
-   so the darker-variant exception the terracotta needed is gone. */
-.bg-emphasis { background: var(--color-bg-emphasis); color: var(--color-fg-on-emphasis); }
-.bg-emphasis .text-body { color: var(--color-fg-on-emphasis-muted); }
-.bg-emphasis .heading-section,
-.bg-emphasis .heading-card,
-.bg-emphasis .heading-subsection,
-.bg-emphasis .text-quote { color: var(--color-fg-on-emphasis); }
-
-/* ========== CREDENTIALS BAR ========== */
-.credentials {
-  padding-block: var(--space-7);
-  padding-inline: var(--padding-page);
-  border-bottom: 1px solid var(--color-border-default);
-}
-.credentials__list {
-  max-width: var(--max-width-content);
-  margin-inline: auto;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  list-style: none;
-}
-.credentials__item {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--color-fg-muted);
-  text-transform: uppercase;
-}
-
-/* ========== CARD GRID ========== */
-.card-grid {
-  display: grid;
-  gap: var(--space-7);
-}
-@media (min-width: 768px) {
-  .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
-  .card-grid--3 { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 1024px) {
-  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* ========== PILLAR CARDS ========== */
-.pillar-card {
-  padding: var(--space-6) var(--space-5);
-  border: 1px solid var(--color-border-default);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  transition: border-color var(--duration-normal);
-}
-.pillar-card:hover { border-color: var(--color-accent); }
-.pillar-card > * + * { margin-top: var(--space-3); }
-.pillar-card__body { flex: 1; }
-.pillar-card__cta {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--color-accent);
-  letter-spacing: 0.04em;
-  text-align: left;
-  text-decoration: none;
-  margin-top: var(--space-4);
-}
-.pillar-card__cta:hover { color: var(--color-accent-hover); }
-
-/* ========== PRINCIPLES GRID ========== */
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
-}
-@media (min-width: 768px) {
-  .principles-grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (min-width: 1024px) {
-  .principles-grid { grid-template-columns: repeat(6, 1fr); }
-}
-.principle-item { padding: var(--space-4) var(--space-2); text-align: center; }
-.principle-item__stage {
-  font-family: var(--font-body);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent-on-dark);
-  margin-bottom: var(--space-2);
-}
-.principle-item__name {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  font-weight: 500;
-}
-
-/* ========== PRESS CARDS ========== */
-.press-grid {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 768px) {
-  .press-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
-}
-@media (min-width: 1024px) {
-  .press-grid { grid-template-columns: repeat(3, 1fr); }
-}
-.press-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--color-bg-default);
-  border: 1px solid var(--color-border-default);
-  color: inherit;
-  text-decoration: none;
-  transition: transform var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast);
-  position: relative;
-}
-a.press-card:hover,
-a.press-card:focus-visible {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-  box-shadow: 0 0.75rem 1.5rem rgba(45, 64, 56, 0.08);
-  color: inherit;
-}
-/* Archive entries with no recoverable link — rendered as plain cards, not fake links */
-.press-card--static {
-  border-style: dashed;
-  background: transparent;
-}
-.press-card__title {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--color-fg-default);
-  margin: 0;
-}
-.press-card__meta {
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  color: var(--color-fg-muted);
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.press-card__arrow {
-  width: 0.9rem;
-  height: 0.9rem;
-  flex-shrink: 0;
-  transition: transform var(--duration-fast);
-}
-a.press-card:hover .press-card__arrow,
-a.press-card:focus-visible .press-card__arrow {
-  transform: translate(2px, -2px);
-}
-
-/* ========== WORK CARDS ========== */
-.work-card { overflow: visible; }
-.work-card__image-wrap { overflow: hidden; height: 13.75rem; }
-.work-card__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.work-card:hover .work-card__image { transform: scale(1.05); }
-.work-card__body { padding: var(--space-4) 0; }
-.work-card__title {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--color-fg-default);
-  margin-bottom: var(--space-2);
-}
-
-/* ========== ELSEWHERE / SOCIAL ========== */
-.elsewhere__links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-}
-.social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  color: var(--color-fg-muted);
-  background: transparent;
-  transition: color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
-}
-.social-icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: block;
-}
-.social-icon:hover,
-.social-icon:focus-visible {
-  color: var(--color-accent);
-  background: var(--color-bg-default);
-  transform: translateY(-2px);
-}
-
-/* ========== SPEAKING HERO ========== */
-.speaking-hero { position: relative; overflow: hidden; }
-.speaking-hero__image {
-  width: 100%;
-  /* The face sits in the top fifth of this photograph, so the crop is anchored
-     to the top and the frame is tall enough to clear the nav above it. */
-  height: clamp(28rem, 76vh, 46rem);
-  object-fit: cover;
-  object-position: 68% top; /* on a phone the crop is sideways: keep the speaker in it */
-  filter: brightness(0.82);
-}
-.speaking-hero__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: var(--space-7) var(--padding-page);
-  /* Top scrim keeps the overlaid nav legible; bottom gradient carries the headline. */
-  background:
-    linear-gradient(to bottom, rgba(29, 42, 36, 0.82) 0%, rgba(29, 42, 36, 0.68) 9%, rgba(29, 42, 36, 0) 26%),
-    linear-gradient(to top, rgba(51, 74, 64, 0.9) 0%, rgba(51, 74, 64, 0.15) 60%, transparent 100%);
-}
-.speaking-hero__text { max-width: 43.75rem; }
-.speaking-hero__text .heading-display { color: var(--color-fg-on-emphasis); }
-/* Over the stage photo the paper-ground accent would disappear. */
-.speaking-hero__text .heading-display--split em { color: var(--color-accent-on-dark); }
-
-/* ========== TALK CARDS ========== */
-.talk { border-top: 1px solid var(--color-border-default); padding: var(--space-7) 0; }
-.talk__num {
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  color: var(--color-accent);
-  letter-spacing: 0.1em;
-}
-.talk__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 1.875rem);
-  font-weight: 500;
-  color: var(--color-fg-default);
-  margin: var(--space-2) 0 var(--space-1);
-  line-height: var(--line-height-snug);
-}
-.talk__subtitle {
-  font-family: var(--font-display);
-  font-size: var(--font-size-lg);
-  color: var(--color-fg-muted);
-  margin-bottom: var(--space-4);
-}
-.talk__audience {
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  color: var(--color-accent);
-  font-style: italic;
-  margin-top: var(--space-3);
-}
-
-/* ========== BOOKING ========== */
-.brief {
-  list-style: none;
-  display: grid;
-  gap: var(--space-3);
-  margin-block: var(--space-5) var(--space-6);
-}
-.brief li { border-top: 1px solid var(--color-border-default); padding-top: var(--space-3); }
-.brief strong { display: block; font-weight: 600; color: var(--color-fg-default); }
-
-/* ========== TESTIMONIALS ========== */
-.testimonial {
-  border-left: 2px solid var(--color-accent-on-dark);
-  padding-left: var(--space-5);
-  margin-bottom: var(--space-7);
-}
-.testimonial__quote {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 2vw, 1.25rem);
-  line-height: 1.6;
-  margin-bottom: var(--space-3);
-}
-.testimonial__author {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-accent-on-dark);
-}
-.testimonial__role {
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  line-height: 1.45;
-  color: var(--color-fg-on-emphasis-muted);
-}
-
-/* Attribution on light backgrounds */
-.attribution__name {
-  font-weight: 500;
-  color: var(--color-accent);
-}
-.attribution__role {
-  font-size: var(--font-size-sm);
-  line-height: 1.45;
-  color: var(--color-fg-muted);
-}
-
-/* ========== BOOK PAGE ========== */
-.book-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  font-weight: 500;
-  letter-spacing: var(--track-display);
-  color: var(--color-fg-default);
-  line-height: 1.06;
-}
-.book-byline {
-  font-size: 0.875rem;
-  color: var(--color-fg-muted);
-  letter-spacing: 0.04em;
-}
-/* The cover sits where the portrait used to. It is a product shot on its own
-   warm backdrop, so the registration corners matter here: they read it as a
-   placed photograph rather than as a page background that clashes. */
-.book-cover__image { width: 100%; height: auto; }
-@media (min-width: 768px) {
-  .book-cover__image { width: clamp(22rem, 46vw, 40rem); }
-}
-
-
-/* Principle boxes on book page */
-.principle-box {
-  padding: var(--space-5);
-  border: 1px solid var(--color-border-default);
-}
-.principle-box__name {
-  font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 500;
-  color: var(--color-fg-default);
-  margin-bottom: var(--space-2);
-}
-
-/* A jacket blurb is read, not scanned, so it is set at reading size rather
-   than as a display pull quote. The left rule matches the condition callouts
-   on the work pages, so praise and proof share one device. */
-.endorsement { margin: 0; }
-.endorsement__quote {
-  margin: 0;
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-accent-muted);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-relaxed);
-  color: var(--color-fg-default);
-}
-.endorsement__by {
-  margin-top: var(--space-4);
-  padding-left: calc(var(--space-4) + 2px);
-}
-
-/* The home page carries an excerpt inside the dark book band, where the
-   default ink and the muted role colour would both disappear. */
-.bg-emphasis .endorsement__quote {
-  color: var(--color-fg-on-emphasis);
-  border-left-color: var(--color-accent-on-dark);
-}
-.bg-emphasis .attribution__name { color: var(--color-accent-on-dark); }
-.bg-emphasis .attribution__role { color: var(--color-fg-on-emphasis-muted); }
-
-/* ========== ABOUT PAGE ========== */
-.about-para {
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-relaxed);
-  color: var(--color-fg-muted);
-  margin-bottom: var(--space-4);
-}
-.about-para--lead {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--color-fg-default);
-}
-.about-para--break {
-  font-size: 1.25rem;
-  font-weight: 500;
-  font-style: italic;
-  color: var(--color-fg-default);
-  margin-top: var(--space-2);
-}
-
-/* ========== FOOTER ========== */
-.site-footer {
-  border-top: 1px solid var(--color-border-default);
-  padding: var(--space-7) var(--padding-page);
-  text-align: center;
-}
-.site-footer__name {
-  font-family: var(--font-display);
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  color: var(--color-fg-default);
-  margin-bottom: var(--space-2);
-}
-.site-footer__tagline {
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  color: var(--color-fg-muted);
-  margin-bottom: var(--space-3);
-  letter-spacing: 0.04em;
-}
-.site-footer__links {
-  display: flex;
-  gap: var(--space-4);
-  justify-content: center;
-  flex-wrap: wrap;
-  list-style: none;
-}
-.site-footer__links a {
-  font-size: var(--font-size-sm);
-}
-
-
-/* ========== THESIS ========== */
-.thesis__statement {
-  font-family: var(--font-display);
-  letter-spacing: var(--track-display);
-  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-  font-weight: 400;
-  line-height: var(--line-height-tight);
-  letter-spacing: -0.01em;
-  color: var(--color-fg-default);
-}
-.thesis__statement em {
-  font-style: normal;
-  display: block;
-  color: var(--color-accent);
-}
-.thesis__scales {
-  display: grid;
-  gap: var(--space-5);
-  margin-top: var(--space-7);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border-default);
-}
-@media (min-width: 768px) {
-  .thesis__scales { grid-template-columns: 1fr 1fr; gap: var(--space-7); }
-}
-.thesis__coda {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  letter-spacing: var(--track-heading);
-  color: var(--color-fg-default);
-  margin-top: var(--space-6);
-}
-
-/* ========== CASE STUDIES (WORK PAGE) ========== */
-.case {
-  scroll-margin-top: 4rem;
-  border-top: 1px solid var(--color-border-default);
-  padding: var(--space-8) 0;
-}
-.case__inner {
-  display: grid;
-  gap: var(--space-5);
-  align-items: start;
-}
-@media (min-width: 900px) {
-  .case__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-    align-items: center;
-  }
-  /* Reversed rows put the image second on wide screens; DOM order keeps
-     the text first so the reading order stays correct on narrow ones. */
-  .case--reverse .case__media { order: 2; }
-}
-.case__media img { width: 100%; }
-/* Paired with .anno in the markup; only the colour differs — a project's
-   byline is quieter than a label. */
-.case__meta { color: var(--color-fg-muted); }
-.case__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  font-weight: 500;
-  line-height: var(--line-height-snug);
-  color: var(--color-fg-default);
-  margin: var(--space-2) 0 var(--space-3);
-}
-.case__condition {
-  margin-top: var(--space-4);
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-accent-muted);
-}
-/* Fully covered by .anno apart from the gap beneath it. */
-.case__condition-label { margin-bottom: var(--space-1); }
-.case__condition-text {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-snug);
-  color: var(--color-fg-default);
-}
-
-/* The single paper-ground pause on the work page. Sitting between two
-   near-full-screen images it has to read as a deliberate breath rather than
-   the gap the images left over, so it takes roughly three times the usual
-   section padding and the lead sits up near display size. Scenes carry no
-   padding, so unlike .section this value does not double at the seam. */
-.section--breath { padding-block: clamp(3.5rem, 11vh, 7rem); }
-.lead {
-  font-family: var(--font-body);
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-  line-height: 1.55;
-  color: var(--color-fg-default);
-  max-width: var(--max-width-prose);
-}
-
-/* ========== SCENES: FULL-BLEED MEDIA (WORK PAGE) ==========
-   The review note was "be in the space", so on this page the photograph is
-   the section rather than an illustration beside it.
-
-   Scenes sit OUTSIDE .container and declare no padding-inline. That is what
-   makes them reach both edges; `width: 100vw` would instead overflow by the
-   width of the scrollbar and add a horizontal scroll.
-
-   There is deliberately no `overflow: hidden` in this block. It creates a
-   scroll container, and every `animation-timeline: view()` inside one then
-   resolves against a box that never scrolls, freezing content mid-blur. That
-   bug has already cost this project once, on .band--grid. */
-.scene { position: relative; }
-.scene__media {
-  display: block;              /* removes the inline-image baseline gap */
-  width: 100%;
-  /* Near full-viewport. The reference runs these at a true 100vh; 82vh
-     keeps a sliver of the next section showing, which is what invites the
-     scroll rather than hiding it. */
-  height: clamp(26rem, 82vh, 54rem);
-  object-fit: cover;
-  object-position: center;
-}
-.scene--hero .scene__media { height: clamp(30rem, 88vh, 58rem); }
-
-/* Per-image crop anchor. A full-bleed slot is wider than 3:2, so a centred
-   cover crop shaves the top and bottom. Use this where the subject sits high
-   in the frame (the pavilion sphere), so the crop eats the foreground instead. */
+  --paper: #FBF9F4;        /* sampled from the cover */
+  --ink: #000;             /* the cover prints in black: 19.96:1 on paper */
+  --ink-soft: #4A4843;     /* 8.68:1 on paper */
+  --red: #C72700;          /* the cover's ampersand and quote marks: 5.37:1 on paper */
+  --line: #D8D4CA;         /* hairlines only, never text */
+
+  /* The cover is set in Ivy Presto Headline and Freight Sans, both on Adobe
+     Fonts. They come first, so adding an Adobe Fonts kit to the pages switches
+     the site to the real thing. Until then the free faces nearest to them load
+     from Google Fonts. */
+  --display: 'ivypresto-headline', 'DM Serif Display', Georgia, serif;
+  --text: 'freight-sans-pro', 'Cabin', 'Gill Sans', 'Trebuchet MS', sans-serif;
+
+  --width: 76rem;                         /* 1216px of content */
+  --pad: clamp(1.25rem, 4vw, 3rem);       /* page edge */
+  --gap: clamp(4.5rem, 10vw, 9rem);       /* between sections, applied once */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+/* overflow-x: clip, never hidden. hidden makes a scroll container, and every
+   view() timeline inside it then freezes. */
+body { background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .2s; }
+a:hover { color: var(--red); }
+strong { font-weight: 600; }
+::selection { background: #FFC2D0; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.wrap { width: 100%; max-width: calc(var(--width) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.section { margin-top: var(--gap); }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 20; }
+.skip:focus { top: 1rem; color: var(--paper); }
+
+/* ---------- Type ----------
+   DM Serif Display has one weight. font-synthesis stops the browser faking a
+   bolder one while keeping 600 for Ivy Presto, whose cover weight it is. */
+h1, h2, h3, h4, .serif { font-family: var(--display); font-weight: 600; font-synthesis: none; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 6.6vw, 5.5rem); line-height: .98; }
+h2 { font-size: clamp(2.125rem, 4.2vw, 3.5rem); line-height: 1.04; }
+h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.14; }
+h4 { font-size: 1.5rem; line-height: 1.15; }
+.lede { font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.45; max-width: 36rem; }
+.prose { max-width: 36rem; }
+.prose > * + * { margin-top: 1.25rem; }
+.soft { color: var(--ink-soft); }
+.amp { color: var(--red); font-family: 'Cormorant', var(--display); font-style: italic; font-weight: 500; }
+
+.btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; padding: .8rem 1.6rem; transition: background .2s; }
+.btn:hover { background: var(--red); color: var(--paper); }
+.link { display: inline-block; padding-block: .6rem; font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; }
+
+/* ---------- Top ---------- */
+.top { position: relative; z-index: 10; }
+.top__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1.25rem; }
+.top__name { font: 600 1.375rem/1 var(--display); font-synthesis: none; text-decoration: none; }
+.top__links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.top__links a { display: inline-block; padding-block: .5rem; text-decoration: none; }
+.top__links a:hover, .top__links [aria-current], .top__links .top__book { text-decoration: underline; text-underline-offset: .35em; }
+.top__links [aria-current] { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.top__links .top__book { font-weight: 600; }
+@media (min-width: 48rem) {
+  .top { position: sticky; top: 0; transition: background .3s; }
+  .top.is-stuck { background: var(--paper); }
+  .top.is-stuck .top__inner { padding-block: .75rem; }
+}
+@media (max-width: 47.99rem) {
+  .top nav { width: 100%; }
+  .top__links { gap: 0; justify-content: space-between; }
+  .top__links a { font-size: 1rem; }
+}
+
+/* ---------- Blooms ----------
+   The cover's own artwork, one file per bloom. --cx and --cy mark where the
+   ink was dropped; the colour spreads from there. */
+.bloom { position: absolute; display: block; pointer-events: none; }
+.bloom img { width: 100%; }
+.bloom--pink  { --cx: 62%; --cy: 60%; }
+.bloom--green { --cx: 47%; --cy: 46%; }
+.bloom--gold  { --cx: 50%; --cy: 79%; }
+
+/* ---------- Home: the cover ----------
+   Sized in em of the title, so title, blooms and thread keep the cover's
+   proportions at every width. */
+.hero { display: grid; gap: 2.5rem; }
+.cover { position: relative; font-size: min(17vw, 7.9rem); min-height: 7.55em; padding-top: 1.32em; }
+.cover__title { position: relative; z-index: 2; font-size: 1em; line-height: .9; letter-spacing: -.02em; text-wrap: initial; }
+.cover__role { position: relative; z-index: 2; margin-top: .95rem; font: 500 clamp(.9375rem, 1.45vw, 1.3125rem)/1.42 var(--text); letter-spacing: .08em; text-transform: uppercase; }
+.cover__art { position: absolute; left: 1.9em; top: -.32em; width: 3.63em; aspect-ratio: 940 / 1987; }
+.cover__art .bloom--pink  { left: -.5%; top: 6%; width: 54.5%; }
+.cover__art .bloom--green { left: 1.1%; top: 34.6%; width: 52.1%; }
+.cover__art .bloom--gold  { left: 4.3%; top: 63.1%; width: 41%; }
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero__side p { max-width: 34rem; }
+.hero__photo { width: 100%; }
+.hero__side .hero__photo + p { margin-top: 1.5rem; }
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 2.5rem; }
+  .cover { font-size: min(8.5vw, 7.75rem); }
+  .hero__side { padding-top: 2.5rem; position: relative; z-index: 3; }
+  .hero + .section { margin-top: 4rem; }
+}
+
+/* ---------- Every other page: a title across one bloom ---------- */
+.opening { position: relative; padding-block: clamp(4rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5.5rem); }
+.opening h1, .opening .lede, .opening .prose { position: relative; z-index: 2; }
+.opening h1 { max-width: 12em; }
+.opening .lede { margin-top: 1.5rem; }
+.opening .bloom { width: clamp(13rem, 27vw, 24rem); left: clamp(38%, 34vw, 44%); top: 50%; translate: 0 -52%; }
+.opening .bloom--gold { width: clamp(9rem, 18vw, 16rem); left: 47%; }
+.opening .bloom--small { width: clamp(9rem, 17vw, 15rem); }
+.opening--split { display: grid; gap: 2.5rem; align-items: center; }
+/* Placed against the title, not the whole block, and always behind the
+   photograph: stacked on a phone it otherwise lands on the portrait. */
+.opening--split > * { position: relative; }
+.opening--split > img { z-index: 2; }
+.opening--split .bloom { left: 52%; width: clamp(10rem, 25vw, 22rem); }
+@media (min-width: 60rem) { .opening--split { grid-template-columns: 7fr 5fr; gap: 4rem; } }
+
+/* ---------- Speaking ---------- */
+.duo { display: grid; gap: 2.5rem; }
+.duo > div > * + * { margin-top: 1.25rem; }
+.duo .actions { margin-top: 1.75rem; }
+@media (min-width: 60rem) {
+  .duo { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; }
+  .duo--even { grid-template-columns: 1fr 1fr; align-items: start; }
+  /* Runs off the right-hand edge of the page. */
+  .duo__bleed { width: calc(100% + var(--pad) + max(0px, (100vw - var(--width)) / 2 - var(--pad))); max-width: none; }
+}
+.talk { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+.talk p { max-width: 36rem; }
+.talk__sub { font-size: 1.25rem; line-height: 1.4; margin-top: .4rem; }
+.talk__sub + p { margin-top: 1.25rem; }
+.talk p + p, .talk__sub ~ p + p { margin-top: 1.1rem; }
+.talk__for { color: var(--ink-soft); }
+.trio { display: grid; gap: 2.5rem 3rem; }
+@media (min-width: 60rem) { .trio { grid-template-columns: repeat(3, 1fr); } }
+.trio h3 + p, .trio p + h3 { margin-top: .35rem; }
+.trio > div > p + p, .trio > div > h3 + p { margin-top: .75rem; }
+.brief { margin-top: 2rem; display: grid; gap: 1.5rem 3rem; }
+.brief li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.brief strong { display: block; }
+@media (min-width: 60rem) { .brief { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Clients ---------- */
+.clients { display: flex; flex-wrap: wrap; gap: .4rem 2.5rem; justify-content: space-between; font: 600 clamp(1.25rem, 1.8vw, 1.5rem)/1.25 var(--display); font-synthesis: none; }
+@media (max-width: 60rem) { .clients { justify-content: flex-start; gap: .4rem 1.75rem; } }
+
+/* ---------- Work cards on the home page ---------- */
+.pieces { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+.piece { text-decoration: none; display: block; }
+.piece img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.piece h3 { margin-top: 1rem; }
+.piece:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.piece p { color: var(--ink-soft); margin-top: .3rem; max-width: 34rem; }
+@media (min-width: 60rem) {
+  .pieces { grid-template-columns: 2.05fr 1fr; grid-template-rows: auto auto; gap: 2.5rem 3rem; }
+  .piece--large { grid-row: 1 / 3; }
+  .piece--large img { aspect-ratio: 1.22; }
+}
+
+/* ---------- Quotes ----------
+   As on the back cover: set in the sans, between two red marks. The marks are
+   added here, so the text in the HTML carries none of its own. */
+.quote blockquote { font-size: 1.1875rem; line-height: 1.55; max-width: 38rem; }
+.quote blockquote::before, .quote blockquote::after { font: 600 1.5em/0 var(--display); font-synthesis: none; color: var(--red); vertical-align: -.22em; }
+.quote blockquote::before { content: "\201C"; margin-right: .08em; }
+.quote blockquote::after { content: "\201D"; margin-left: .06em; }
+.quote figcaption { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1.0625rem; line-height: 1.45; }
+.quote figcaption strong { color: var(--ink); }
+.quote--large blockquote { font-size: clamp(1.5rem, 2.9vw, 2.375rem); line-height: 1.32; max-width: 25em; text-wrap: pretty; }
+.quotes { display: grid; gap: 3rem 4rem; }
+@media (min-width: 60rem) { .quotes { grid-template-columns: 1fr 1fr; } .quotes--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Book ---------- */
+/* Same paper as the page, so the edge is drawn by the shadow it would cast. */
+.book-cover { width: min(100%, 25rem); margin-inline: auto; box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 2px 5px rgb(60 45 20 / .1), 0 24px 48px -12px rgb(60 45 20 / .28); }
+.book-sub { font: 500 1.125rem/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; margin-top: 1rem; }
+.book-by { margin-top: 1rem; }
+
+.stages { display: grid; gap: 3rem; margin-top: 3rem; }
+.stage { display: grid; gap: 1.5rem 1.25rem; grid-template-columns: 1fr 1fr; align-content: start; }
+.stage > h3 { grid-column: 1 / -1; padding-bottom: .75rem; border-bottom: 1px solid var(--ink); }
+.principle { max-width: 20rem; }
+.principle p { color: var(--ink-soft); line-height: 1.45; margin-top: .3rem; font-size: 1.0625rem; }
+.mark { display: block; margin: 0 0 .25rem -1.25rem; width: min(100% + 1.25rem, 18rem); mix-blend-mode: multiply; }
+.mark img { width: 100%; }
+@media (min-width: 60rem) {
+  .stages { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; row-gap: 2.5rem; }
+  .stage { grid-template-columns: 1fr; grid-row: span 3; grid-template-rows: subgrid; }
+}
+
+/* ---------- Work: full-bleed photographs ----------
+   A .scene sits outside .wrap, which is what lets it reach both edges. Not
+   100vw: that overflows by the width of the scrollbar. No text on top. */
+/* Photographs always cover the blooms, so no colour ever tints the work. */
+.scene { position: relative; z-index: 3; }
+.scene__media { display: block; width: 100%; height: clamp(26rem, 82vh, 54rem); object-fit: cover; }
+/* A full-bleed slot is wider than 3:2, so a centred crop shaves top and
+   bottom. For subjects that sit high in the frame. */
 .scene__media--top { object-position: center top; }
-/* The hero is the only scene with text on the photograph, so it is the only one
-   with a scrim. The top half carries the nav: at the 0.74 stop, worst case
-   (pure white beneath) the nav's rgb(--rgb-fg-on-emphasis / 0.92) measures
-   5.32:1. The bottom half carries the headline: at the 0.72 stop, same worst
-   case, --color-fg-on-emphasis measures 5.52:1. A page using this hero must
-   also carry .nav--over-media. */
-.scene__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding-block: var(--space-7);
-  padding-inline: var(--padding-page);
-  background:
-    linear-gradient(to bottom,
-      rgba(22, 36, 29, 0.82) 0%,
-      rgba(22, 36, 29, 0.74) 12%,
-      rgba(22, 36, 29, 0) 32%),
-    linear-gradient(to top,
-      rgba(22, 36, 29, 0.82) 0%,
-      rgba(22, 36, 29, 0.72) 34%,
-      rgba(22, 36, 29, 0.28) 56%,
-      rgba(22, 36, 29, 0) 76%);
-}
-/* One line of headline needs a shorter scrim. */
-.scene--short .scene__overlay {
-  background:
-    linear-gradient(to bottom,
-      rgba(22, 36, 29, 0.82) 0%,
-      rgba(22, 36, 29, 0.74) 12%,
-      rgba(22, 36, 29, 0) 26%),
-    linear-gradient(to top,
-      rgba(22, 36, 29, 0.82) 0%,
-      rgba(22, 36, 29, 0.72) 18%,
-      rgba(22, 36, 29, 0) 42%);
-}
-/* Default treatment: the caption sits under the image on the paper ground,
-   so the photograph itself is never covered.
-
-   This is a wrapper, and the .anno goes on a <p> inside it. Putting both on
-   one element looks fine on desktop and breaks on a phone: this rule's
-   padding shorthand replaces .anno's `padding-left: 1.75rem`, which is the
-   room its leader mark occupies, so at the mobile --padding-page of 16px the
-   18px mark lands on top of the first word. */
-.scene__caption {
-  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
-  margin-inline: auto;
-  padding: var(--space-3) var(--padding-page) var(--space-5);
-}
-
-.scene__inner {
-  width: 100%;
-  max-width: var(--max-width-content);
-  margin-inline: auto;
-}
-.scene__text { max-width: 40rem; }
-.scene__text .heading-display { color: var(--color-fg-on-emphasis); }
-/* ========== PROJECTS (WORK PAGES) ==========
-   One project is a .project wrapping its scenes. The copy sits on the paper
-   below the photograph. It used to sit on top, under a scrim that was 88%
-   opaque over half the frame, which hid the work it was describing. */
-.project { scroll-margin-top: 4.75rem; }
-.project__text {
-  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
-  margin-inline: auto;
-  padding: var(--space-6) var(--padding-page) var(--space-8);
-  display: grid;
-  gap: var(--space-4);
-}
-@media (min-width: 900px) {
-  .project__text { grid-template-columns: 5fr 7fr; gap: var(--space-8); }
-}
-.project__meta { color: var(--color-fg-muted); margin-bottom: var(--space-3); }
-.project__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 500;
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--track-heading);
-  color: var(--color-fg-default);
-  text-wrap: balance;
-}
-.project__body { max-width: 38rem; }
-.project__body > * + * { margin-top: var(--space-4); }
-/* Reads on its own, per the highlight test. */
-.project__statement {
-  font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
-  line-height: var(--line-height-snug);
-  color: var(--color-fg-default);
-  text-wrap: balance;
-}
-.project__link { font-weight: 500; text-decoration: underline; text-underline-offset: 0.25em; }
-
-/* Same 2px paper seam between stacked images as inside a strip. */
+.scene__media--left { object-position: 30% center; }  /* keeps the people in a phone's crop */
+.scene--stage .scene__media { height: clamp(24rem, 78vh, 48rem); object-position: 68% top; }
+.scene-pair, .scene-strip { display: grid; gap: 2px; }
+.scene-pair .scene__media { height: clamp(20rem, 54vh, 36rem); }
+.scene-strip { grid-template-columns: repeat(3, 1fr); }
+.scene-strip .scene__media { height: auto; aspect-ratio: 3 / 4; max-height: clamp(14rem, 44vh, 32rem); }
+@media (min-width: 47.5rem) { .scene-pair { grid-template-columns: 1fr 1fr; } }
+.scene__caption { padding-block: .9rem 2rem; color: var(--ink-soft); }
 .project > .scene + .scene,
 .project > .scene + [class^="scene-"],
 .project > [class^="scene-"] + .scene,
 .project > .scene-pair + .scene-pair { margin-top: 2px; }
 
-/* Jump list under the opening paragraph, so nobody has to scroll through the
-   pavilions to find out that Sherlocked is on the page. */
-.project-index {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-5);
-}
-.project-index a {
-  display: inline-block;
-  padding-block: var(--space-2);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 1px;
+.project__text { padding-block: 2.25rem 4rem; display: grid; gap: 1.25rem; }
+@media (min-width: 60rem) { .project__text { grid-template-columns: 5fr 7fr; gap: 4rem; padding-block: 3rem 5.5rem; } }
+.project__meta { color: var(--ink-soft); }
+.project__meta + h2, .project__meta + h3 { margin-top: .4rem; }
+.project__body { max-width: 38rem; }
+.project__body > * + * { margin-top: 1.1rem; }
+.project__label { color: var(--ink-soft); }
+.project__statement { font: 600 clamp(1.625rem, 3vw, 2.375rem)/1.14 var(--display); font-synthesis: none; letter-spacing: -.01em; text-wrap: balance; }
+
+.index { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.5rem; }
+.index a { display: inline-block; padding-block: .5rem; }
+
+.case { display: grid; gap: 2rem; align-items: center; }
+.case + .case { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.case img { width: 100%; }
+.case p + p { margin-top: 1.1rem; }
+.case h2 { margin-block: .4rem 1rem; }
+.case__condition { margin-top: 1.75rem; }
+.case__condition .project__statement { font-size: clamp(1.375rem, 2.1vw, 1.75rem); margin-top: .2rem; }
+@media (min-width: 60rem) { .case { grid-template-columns: 1fr 1fr; gap: 4rem; } .case--reverse img { order: 2; } }
+
+/* ---------- Press ---------- */
+.press { display: grid; gap: 0 3rem; margin-top: 2rem; }
+@media (min-width: 40rem) { .press { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 60rem) { .press { grid-template-columns: repeat(3, 1fr); } }
+.press__item { display: flex; flex-direction: column; gap: 1.25rem; padding-block: 1.1rem 2.25rem; border-top: 1px solid var(--ink); text-decoration: none; }
+.press__item h3 { font-size: 1.5rem; line-height: 1.18; text-wrap: pretty; }
+.press__item p { margin-top: auto; color: var(--ink-soft); font-size: 1.0625rem; line-height: 1.4; }
+a.press__item:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.press__item--static { border-top-style: dashed; }
+
+/* ---------- About ---------- */
+.prose .serif { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.18; margin-block: 2.25rem; }
+.prose .serif:first-child { margin-top: 0; }
+.more { margin-top: 2.5rem; border-top: 1px solid var(--ink); padding-top: 1rem; }
+.more summary { cursor: pointer; font-weight: 500; padding-block: .5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.more summary:hover { color: var(--red); }
+.more[open] summary { margin-bottom: 1.25rem; }
+.about { display: grid; gap: 3rem 4rem; }
+.about__tintype { max-width: 20rem; filter: sepia(.3) contrast(1.05); }
+@media (min-width: 60rem) { .about { grid-template-columns: 7fr 5fr; } .about__tintype { justify-self: end; position: sticky; top: 7rem; } }
+
+/* ---------- Closing: the bloom from the foot of the back cover ---------- */
+.close { position: relative; margin-top: var(--gap); padding-bottom: clamp(10rem, 24vw, 15rem); }
+.close > .wrap { position: relative; z-index: 2; }
+.close p { max-width: 34rem; }
+.close h2 + p { margin-top: 1rem; }
+.close .actions, .close .brief { max-width: none; }
+.close::after { content: ""; position: absolute; right: max(var(--pad), calc((100% - var(--width)) / 2)); bottom: 0; width: clamp(15rem, 36vw, 30rem); aspect-ratio: 957 / 592; background: url(images/cover/violet.webp) bottom / 100% 100% no-repeat; pointer-events: none; }
+.foot { margin-top: clamp(3.5rem, 7vw, 6rem); color: var(--ink-soft); font-size: 1.0625rem; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .5rem; }
+.foot a { display: inline-block; padding-block: .4rem; }
+@media (min-width: 60rem) {
+  .close { padding-bottom: 3rem; }
+  .close:not(.close--wide) .wrap > * { max-width: 40rem; }
+  .close--wide { padding-bottom: 3rem; }
+  .foot > * { max-width: 40rem; }
 }
 
-/* Bands of more than one image, still edge to edge. The 2px seam is the paper
-   ground showing through, not a border.
+/* ---------- Motion: ink meets water ----------
+   A bloom starts as a black dot and its colour travels outward, as it does on
+   filter paper. It is the only thing on the site that moves by itself. The
+   resting state is the finished bloom, so with reduced motion, or in a browser
+   without support, everything is simply there. */
+@property --front { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@keyframes develop { from { --front: 0%; } to { --front: 100%; } }
+@keyframes ink {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(.6); }
+  25%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-   .scene-strip stays three across at every width on purpose. A texture band
-   reads as a row of material samples, so it survives being small in a way a
-   single photograph would not; collapsing it to one column would turn it back
-   into three more full-bleed scenes and lose the change of rhythm. */
-.scene-pair,
-.scene-strip { display: grid; gap: 2px; }
-.scene-pair .scene__media { height: clamp(20rem, 54vh, 36rem); }
-.scene-strip { grid-template-columns: repeat(3, 1fr); }
-/* Proportional, not a fixed height. Three columns of a fixed 44vh on a phone
-   would be 130px wide by 371px tall, a sliver. The ratio keeps the crop sane
-   at any width; max-height stops the band dominating a wide screen. */
-.scene-strip .scene__media {
-  height: auto;
-  aspect-ratio: 3 / 4;
-  max-height: clamp(14rem, 44vh, 32rem);
-}
-@media (min-width: 760px) {
-  .scene-pair { grid-template-columns: 1fr 1fr; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bloom img, .mark img {
+    -webkit-mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), #000 calc(var(--front) * .82), transparent var(--front));
+    mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), #000 calc(var(--front) * .82), transparent var(--front));
+  }
+  .bloom img { animation: develop 3.4s cubic-bezier(.16, .7, .25, 1) var(--wait, .25s) both; }
+  .bloom::after { content: ""; position: absolute; left: var(--cx); top: var(--cy); width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); filter: blur(1px); animation: ink 1.5s ease-out var(--wait, .25s) both; }
+  .cover__art .bloom--green { --wait: .75s; }
+  .cover__art .bloom--gold { --wait: 1.25s; }
+  .thread__reveal { stroke-dasharray: 1; animation: draw 3.8s cubic-bezier(.45, .05, .3, 1) .4s both; }
 
-/* Smaller work entries (no image yet) */
-.workitem {
-  border-top: 1px solid var(--color-border-default);
-  padding: var(--space-5) 0;
-}
-.workitem__title {
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  font-weight: 500;
-  color: var(--color-fg-default);
-  margin-bottom: var(--space-1);
-}
-.workitem__meta {
-  color: var(--color-fg-muted);
-  margin-bottom: var(--space-2);
+  /* The six marks develop as they are scrolled to. */
+  .mark--up { --cy: 82%; }
+  .mark--down { --cy: 30%; }
+  @supports (animation-timeline: view()) {
+    .mark img { animation: develop linear both; animation-timeline: view(); animation-range: entry 35% cover 48%; }
+  }
 }
 
-/* ========== ABOUT: LONGER VERSION ========== */
-.about-more {
-  margin-top: var(--space-7);
-  border-top: 1px solid var(--color-border-default);
-  padding-top: var(--space-5);
-}
-.about-more > summary {
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  list-style: none;
-}
-.about-more > summary::-webkit-details-marker { display: none; }
-.about-more > summary::after {
-  content: " \2193";
-}
-.about-more[open] > summary::after {
-  content: " \2191";
-}
-.about-more > summary:hover { color: var(--color-accent-hover); }
-.about-more__body { margin-top: var(--space-5); }
-
-/* ========== UTILITY ========== */
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.mx-auto { margin-inline: auto; }
-.mt-2 { margin-top: var(--space-2); }
-.mt-3 { margin-top: var(--space-3); }
-.mt-4 { margin-top: var(--space-4); }
-.mt-5 { margin-top: var(--space-5); }
-.mt-6 { margin-top: var(--space-6); }
-.mt-7 { margin-top: var(--space-7); }
-.mt-8 { margin-top: var(--space-8); }
-.mb-3 { margin-bottom: var(--space-3); }
-.mb-4 { margin-bottom: var(--space-4); }
-.mb-5 { margin-bottom: var(--space-5); }
-.mb-6 { margin-bottom: var(--space-6); }
-.mb-7 { margin-bottom: var(--space-7); }
-.mb-8 { margin-bottom: var(--space-8); }
-.pt-0 { padding-top: 0; }
+/* ---------- Small spacing helpers ---------- */
+.section--tight { margin-top: clamp(3rem, 6vw, 5.5rem); }
+.section--list { margin-top: 2rem; }
+.section--inner { margin-top: clamp(3.5rem, 6vw, 5rem); }
+.section--note { margin-top: 2.5rem; }
+.lede--wide { max-width: 48rem; }
+@media (min-width: 60rem) { .duo--book { grid-template-columns: 5fr 7fr; } }

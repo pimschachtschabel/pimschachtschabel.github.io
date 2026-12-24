@@ -57,9 +57,7 @@ punchline that means nothing on its own. What came out of it:
   with "speaker", and do not use "experience designer" as the lead title.
 - **Image forward for speaking.** A stage photo sits in the home hero.
 - **One signature talk** (Designing Wonder). The other two are "Also available".
-- The home page no longer carries the thesis section, the three pillar cards or
-  a standalone 6 Principles band. Their CSS (`.thesis__*`, `.pillar-card`) is
-  unused but still in `styles.css`.
+- The home page no longer carries the thesis section or the pillar cards.
 
 ### Voice
 
@@ -74,116 +72,78 @@ punchline that means nothing on its own. What came out of it:
 
 | File | Contents |
 |---|---|
-| `index.html` | Hero with stage photo, credentials, speaking block, Selected Work, book block (6 Principles + Bain endorsement), contact |
-| `speaking.html` | Stage hero, first-person intro, one signature talk, two more talks, formats, photos, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
-| `work.html` | Full-bleed photo hero, intro with a jump list, then four `.project` blocks: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion, Dinner in 2050. Four or five images each. Sherlocked and Wild Dining still in the old `.case` rows, then Also, clients, CTA |
+| `index.html` | The cover as hero with a stage photo, speaking, clients, work, quote, book, the six principle marks, two blurbs, contact |
+| `speaking.html` | Title, stage photo, intro, one signature talk, two more talks, formats, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
+| `work.html` | Title, full-bleed photo, intro with a jump list, then four `.project` blocks: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion, Dinner in 2050. Four or five images each. Sherlocked and Wild Dining in small `.case` rows, then Also, clients, CTA |
 | `philippine-pavilion.html`, `netherlands-pavilion.html` | The full photo sets (11 and 13 images), linked from their block on `work.html` |
-| `about.html` | ~360 words plus the full narrative inside `<details class="about-more">` |
+| `about.html` | ~360 words plus the full narrative inside `<details class="more">` |
 | `book.html` | Opens on title and cover, 6 Principles, three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
-| `press.html` | 18 entries in two grids, newest first: 3 Podcasts, then 15 under Press. No category tags; TV and Radio are named in the meta line. The reveal delays cycle `reveal` / `--d1` / `--d2` across the 3-column grid, so inserting a card means re-staggering every card after it |
+| `press.html` | 18 entries in two lists, newest first: 3 Podcasts, then 15 under Press. No category tags; TV and Radio are named in the meta line. A dashed top line marks an entry with no traceable original |
 | `styles.css` | The whole design system. Single file. |
-| `main.js` | Two independent IIFEs: reveal fallback, pointer-lit grid |
-| `mockups/` | Local only, listed in `.git/info/exclude`. Home page in the book style, plus the generated chromatography blooms |
+| `images/cover/` | The cover artwork (three blooms, thread, violet bloom) and the six generated principle marks |
+| `main.js` | Only gives the sticky header its paper background after scrolling |
+| `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup in the book style |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
 
 ---
 
-## Design system: "Blueprint"
+## Design system: "The book"
 
-Drafting paper, ink, and a drafting-blue accent, with green kept as structure
-rather than decoration. All tokens live in `:root` in `styles.css`. Use the
-semantic token, never a raw hex value.
+The site is set like the cover of *Architecting Curiosity* (December 2026,
+replacing "Blueprint"). Source of truth is the print PDF Pim supplied,
+`Architecing-Curiosity-Cover-Final.pdf`; the blooms and thread in
+`images/cover/` are the actual artwork lifted from it.
 
 ```
---color-bg-default   #EFF0EC   drafting paper
---color-bg-subtle    #E5E7E1
---color-bg-emphasis  #16241D   dark bands
---color-fg-default   #1B2621   13.63:1 on paper
---color-fg-muted     #566157   5.66:1 on paper, 5.20:1 on subtle
---color-accent       #1F4ED8   5.84:1 on paper, clears AA on both light grounds
---color-accent-on-dark #9DB8FF 8.23:1 on bg-emphasis
---color-structure    #2F4A3C   the green, structural only
+--paper     #FBF9F4   sampled from the cover
+--ink       #000      19.96:1 on paper
+--ink-soft  #4A4843   8.68:1 on paper
+--red       #C72700   the cover's ampersand and quote marks, 5.37:1 on paper
+--line      #D8D4CA   hairlines only
 ```
 
-**Contrast ratios in the comments are measured, not estimated.** If you change a
-colour, recompute the ratio against every ground it sits on and update the
-comment. Targets are WCAG AA: 4.5:1 for small text, 3:1 for large. The accent
-was chosen specifically so it needs no scoped exceptions.
+**Contrast ratios are measured, not estimated.** Recompute if a colour changes.
+Targets are WCAG AA.
 
-Fonts: Space Grotesk (display), Inter (body), Space Mono (mono labels), via
-Google Fonts.
-
-Spacing is a base-8 scale, `--space-1` (4px) through `--space-9` (96px). Note
-that `--section-padding-y` lands **doubled** at every seam between sections,
-because both sides pad. It is deliberately 3rem, not 6rem; 6rem read as 192px
-of dead space.
-
-### Signature devices
-
-- `.band--grid` draws a faint blue drafting grid, masked at the edges.
-- `.thread` is the hand-drawn curl that self-draws on scroll.
-- `.frame` puts registration corners at -5px on figures.
-- `.anno` is the drafting-annotation label style.
-- `.scene` is a full-bleed photograph. It sits **outside** `.container` and
-  declares no `padding-inline`; that is what makes it reach both edges. Do not
-  reach for `100vw`, which overflows by the width of the scrollbar.
-- `.project` wraps one project's scenes, with the copy in `.project__text` on
-  the paper **below** the photograph. Do not put copy back on the photographs:
-  the scrim it needed was 88% opaque over half the frame. Only a page hero
-  (`.scene--hero`) carries text, with `.scene--short` for a one-line title.
-- One left edge for the whole site. `.container` has no padding of its own,
-  because the section around it already pads. Anything outside a section
-  (nav, `.project__text`, `.scene__caption`) uses
-  `max-width: calc(var(--max-width-content) + 2 * var(--padding-page))`.
-- `.thread` stands in the outer margin, is hidden below 64rem, and in `.hero`
-  below 87.9rem, where it ran through text or behind the photograph.
-- `.scene__media--top` anchors a cover crop to the top. A full-bleed slot is
-  wider than the 3:2 photographs, so a centred crop shaves top and bottom.
-  Needed where the subject sits high, as the glowing sphere does on
-  `work_nl_night`, which was being decapitated.
-- A page whose first element is a `.scene--hero` must also carry
-  `.nav--over-media` on its `<nav>`, or the default dark nav text lands on the
-  photograph. Over a bright sky it measured 3.18:1.
-- `.heading-display--split em` drops the second clause of a two-part headline to
-  its own line in accent. Same device as `.thesis__statement em`.
+- **Colour only comes from the blooms and the photographs.** Red is for hover,
+  the current page, quote marks and the ampersand. No tinted bands, no dark
+  bands, no coloured buttons.
+- **Type.** The cover uses Ivy Presto Headline and Freight Sans, both on Adobe
+  Fonts. They are first in the font stacks, so adding Pim's Adobe Fonts kit to
+  each `<head>` switches the site over. Until then DM Serif Display and Cabin
+  load from Google Fonts. DM Serif has one weight, hence `font-synthesis: none`.
+- **Quotes** are set in the sans between two red marks, as on the back cover.
+  CSS adds the marks, so the HTML must carry none.
+- **One bloom per page**, behind the title: home has the whole cover, Speaking
+  pink, Work green, About green, Press gold. The violet one closes every page.
+- The tracked capitals are only for the three role lines on the home page and
+  the book's subtitle, where the cover uses them. Not for labels.
+- `.cover` on the home page is sized in em of the title, so title, blooms and
+  thread keep the cover's proportions. Blooms must not overlap each other.
+- `.scene` is a full-bleed photograph. It sits **outside** `.wrap`; do not reach
+  for `100vw`. No copy on photographs, ever. It sits above the blooms so
+  nothing tints the work.
+- `.scene__media--top` and `--left` anchor the crop where the subject is off
+  centre (the Netherlands sphere, the family on the work hero on phones).
+- One left edge: everything uses `.wrap`.
+- `styles.css?v=2` in every `<head>`: raise the number when the CSS changes in a
+  way old HTML or a cached stylesheet would break.
 
 ---
 
-## Motion: the focus pull
+## Motion: ink meets water
 
-Content resolves from blur as it enters the viewport. Two paths, and the resting
-state is always sharp, so no-JS and reduced-motion never strand content.
+A bloom starts as a black dot and its colour travels outward. Pim loves this
+one; keep it, and keep it the only thing that moves by itself. The resting state
+is the finished bloom, so no-JS, reduced motion and old browsers lose nothing.
 
-1. **Native:** `animation-timeline: view()` with `animation-range`.
-2. **Fallback:** `main.js` adds `.js-reveal` to the body and runs an
-   `IntersectionObserver`, but **only** when the native timeline is unsupported.
-
-### Landmines, all of which have already cost real time
-
-- **`overflow: hidden` creates a scroll container,** and every `view()` timeline
-  inside it then resolves against a box that never scrolls. Elements freeze
-  mid-blur wherever they sit. This broke `.band--grid` once. There is a comment
-  in the CSS warning against reinstating it. Heed it.
-- **`.reveal--media` is a modifier that requires `.reveal`.** On its own it sets
-  an animation name with no timeline and does nothing.
-- **Never nest `.reveal` inside `.reveal`.** Both animate, so blur and opacity
-  compound. Put it on one element only.
-- **Do not put a top-level `return` in `main.js`.** It killed everything after
-  it. That is why the file is independent IIFEs.
-
----
-
-## CSS gotchas specific to this file
-
-- `.anno` is easily overridden. Any rule that declares a full type stack after
-  it wins on source order at equal specificity, leaving `.anno` contributing
-  only its leader marks in the wrong colour. This silently broke four classes.
-  Component rules should declare only what they actually vary.
-- `.band--grid > *` and `.thread` are both specificity (0,1,0). The child rule
-  came later and won, dropping the absolutely positioned thread into normal
-  flow and producing an 864px empty block. Hence `:not(.thread)`.
-- Breakpoint-aware values belong in tokens. A hard-coded `8rem` top offset ate
-  19% of a 667px phone screen.
+- `--front` is a registered property driving a radial mask. `--cx` / `--cy` mark
+  where the ink was dropped, `--wait` staggers the three on the home page.
+- The thread is `images/cover/thread.svg`, revealed through a mask path that
+  follows its route, because a stroke cannot vary in width like a brush.
+- The six principle marks develop on scroll with `animation-timeline: view()`.
+- **`overflow: hidden` on an ancestor freezes every `view()` timeline inside
+  it.** The body uses `overflow-x: clip` for that reason.
 
 ---
 
@@ -221,9 +181,9 @@ only route; copy the page plus `styles.css`, `main.js` and `images/` to a temp
 folder outside `Documents` first. Chrome headless on macOS clamps the window
 to a ~500px minimum, so a `--window-size=390` render is a cropped 500px
 layout, not real overflow; verify by checking whether 400 and 500 come back
-pixel-identical. And a tall static capture catches the focus pull mid-blur, so
-append `.reveal, .reveal--media { opacity:1 !important; filter:none
-!important; animation:none !important; }` to the **copy** before capturing.
+pixel-identical. And a static capture catches the blooms half developed, so
+append `*, *::after { animation:none !important }` to the **copy** before
+capturing.
 
 Then validate structurally as well, and be explicit about what you could not
 check.
@@ -231,7 +191,6 @@ check.
 - Well-formed markup, exactly one `<h1>` per page, no duplicate `id`s
 - Every `<img>` resolves and carries `alt`, `width`, `height`
 - No dead links or anchors; no undefined classes
-- No nested `.reveal`; no orphan `.reveal--media`
 - No em-dashes in body copy
 
 ---
@@ -244,7 +203,7 @@ check.
 - **Copy still needs Pim's own voice.** The December pass removed the AI tells
   but was still written by an AI. Next round goes to Adam for review.
 - **Sherlocked and Wild Dining have no full-bleed assets.** Their images are
-  still 500px wide, so those two cases stay in the old `.case` rows after
+  still 500px wide, so those two cases stay in small `.case` rows after
   seventeen full-bleed photographs. That seam is now the worst thing on the
   page and gets worse with every image added above it. The page stays mixed
   until photographs of those two arrive at 2000px or wider on the long edge.
@@ -269,8 +228,8 @@ check.
 - Em-dashes in body copy are cleared. The ones
   in `<title>` tags are a separate device and should stay.
 - **Lynn Borton's role** is bare; **Victor van Doorn's title** never confirmed.
-- **No 1200x630 social share image.** `og:image` currently points at content
-  photos.
+- **Share image:** `images/share.jpg` (1200x630) is used by the book page. Other
+  pages still point at content photos.
 - `Pim.html` and `Elise.html` are unlinked orphans with invalid markup.
 - Press entries have no archive links.
 - Still wanted: speaker reel, client logos, headline numbers, stage photography,
