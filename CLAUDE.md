@@ -56,7 +56,9 @@ punchline that means nothing on its own. What came out of it:
 - **Architect first.** Pim is a practising designer who also speaks. Do not lead
   with "speaker", and do not use "experience designer" as the lead title.
 - **Image forward for speaking.** A stage photo sits in the home hero.
-- **One signature talk** (Designing Wonder). The other two are "Also available".
+- **One signature talk** (Designing Wonder). Creativity Beyond AI, the MINDPARK
+  2026 keynote, is highlighted next to it at Pim's request. The other two are
+  "Also available".
 - The home page no longer carries the thesis section or the pillar cards.
 
 ### Voice
@@ -73,7 +75,7 @@ punchline that means nothing on its own. What came out of it:
 | File | Contents |
 |---|---|
 | `index.html` | Cover hero with stage photo, one sentence and the booking button; film beside "What I speak about"; speaking quote; Netherlands Pavilion full width; more work; clients; press; book; two blurbs; `#book-pim` close |
-| `speaking.html` | Title, stage photo, intro, one signature talk, two more talks, formats, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
+| `speaking.html` | Title, stage photo (a `<picture>`: a close-up of Pim smiling, a tall crop of the same photo on phones. Pim wants the face clear in the opener, also on the first screen), intro, one signature talk, `#creativity-beyond-ai` (the MINDPARK 2026 keynote: text built from Pim's own slides, three photos), two more talks, formats, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
 | `work.html` | One photo per project, two for Sherlocked: Philippine Pavilion, Sherlocked, Netherlands Pavilion, Wild Dining (`.side`), then UAE Pavilion and Dinner in 2050 side by side (`.twin`), Also, clients, `#book-pim` close. `<main class="work">` scopes its smaller photo sizes |
 | `philippine-pavilion.html`, `netherlands-pavilion.html`, `uae-pavilion.html` | The full photo sets (11, 13 and 6 images), linked from their block on `work.html` |
 | `about.html` | ~360 words plus the full narrative inside `<details class="more">` |
@@ -83,6 +85,7 @@ punchline that means nothing on its own. What came out of it:
 | `images/cover/` | The cover artwork (three blooms, thread, violet bloom), `title.svg` (the cover's own lettering, used as the home H1) and the six generated principle marks |
 | `images/film_beyond_certainty.mp4` | Pim's own 23 second subtitled film, compressed. A stand-in until there is stage footage |
 | `main.js` | Gives the sticky header its paper background after scrolling, and swaps the film's native controls for one large play button |
+| `images/speaking_mindpark_*` | Cropped from Pim's `~/Downloads/MINDPARK_2026` (141 photos, 11 to 13 December 2026). The crops leave out the organiser's corner logo; the event is named in the text and alt |
 | `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup, and `v2/` with the ten changes built on 24 December 2026 |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
 
@@ -128,7 +131,7 @@ Targets are WCAG AA.
 - **Header:** Book Pim is a button outside the page list, on every page. It goes
   to that page's own booking block where there is one, else to Speaking.
 - One left edge: everything uses `.wrap`.
-- `styles.css?v=3` in every `<head>`: raise the number when the CSS changes in a
+- `styles.css?v=4` in every `<head>`: raise the number when the CSS changes in a
   way old HTML or a cached stylesheet would break.
 
 ---
@@ -222,15 +225,15 @@ check.
   cases. The Calatrava attribution and the "Ministry of Presidential Affairs
   with the Salama bint Hamdan Al Nahyan Foundation" client line come from
   Tellart's own project index, not from Pim.
-- **Unused images:** `work_hero.webp`, `sherlocked.jpg`, `wilddining.jpg`,
+- **Unused images:** `speaking_itw.jpg`, `speaking_ddw.webp`, `work_hero.webp`, `sherlocked.jpg`, `wilddining.jpg`,
   `book-cover.jpg`, `speaking_ddw.jpg`, `cover/dot.webp`.
 - **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.
-- **MindPark Shenzhen** not yet listed on the speaking page.
 - Em-dashes in body copy are cleared. The ones
   in `<title>` tags are a separate device and should stay.
 - **Lynn Borton's role** is bare; **Victor van Doorn's title** never confirmed.
-- **Share image:** `images/share.jpg` (1200x630) is used by the book page. Other
-  pages still point at content photos.
+- **Share image:** `images/share.jpg` (1200x630) is used by the book page and
+  `images/share_speaking.jpg` by home and Speaking. Other pages still point at
+  content photos.
 - `Pim.html` and `Elise.html` are unlinked orphans with invalid markup.
 - Press entries have no archive links.
 - Still wanted: speaker reel, client logos, headline numbers, stage photography,

@@ -122,6 +122,7 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
   .hero__say .actions { margin-top: 1.1rem; }
   .hero__photo { order: 3; margin-top: 1.75rem; }
 }
+@media (min-width: 26rem) and (max-width: 33rem) { .hero__say .actions { margin-top: 2rem; } }  /* clears the end of the thread */
 @media (max-width: 22.5rem) { .hero__lead { font-size: 1.125rem; max-width: 8.4em; } }
 @media (min-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); grid-template-rows: auto 1fr; gap: 0 2.5rem; }
@@ -257,12 +258,17 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 /* A full-bleed slot is wider than 3:2, so a centred crop shaves top and
    bottom. For subjects that sit high in the frame. */
 .scene__media--top { object-position: center top; }
-.scene--stage .scene__media { height: clamp(24rem, 78vh, 48rem); object-position: 68% top; }
+/* Never cropped at the sides, which would cut the words on the slide. */
+.scene__media--whole { height: auto; max-height: 92vh; }
+.scene--stage .scene__media { height: clamp(24rem, 78vh, 48rem); object-position: right top; }
 .scene-pair, .scene-strip { display: grid; gap: 2px; }
 .scene-pair .scene__media { height: clamp(20rem, 54vh, 36rem); }
 .scene-strip { grid-template-columns: repeat(3, 1fr); }
 .scene-strip .scene__media { height: auto; aspect-ratio: 3 / 4; max-height: clamp(14rem, 44vh, 32rem); }
 @media (min-width: 47.5rem) { .scene-pair { grid-template-columns: 1fr 1fr; } }
+/* Two photos shown whole at one height: the columns follow their proportions. */
+.scene-pair--whole .scene__media { height: auto; }
+@media (min-width: 47.5rem) { .scene-pair--whole { grid-template-columns: 1.909fr 1.5625fr; } }
 .scene__caption { padding-block: .9rem 2rem; color: var(--ink-soft); }
 .project > .scene + .scene,
 .project > .scene + [class^="scene-"],
