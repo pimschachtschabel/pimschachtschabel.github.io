@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..600;1,400..600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&amp;display=swap&amp;text=%26" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a href="#content" class="skip">Skip to content</a>
@@ -38,9 +38,9 @@
           <li><a href="book.html">Book</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="press.html">Press</a></li>
-          <li><a class="top__book" href="speaking.html#get-in-touch">Book Pim</a></li>
         </ul>
       </nav>
+      <a class="btn btn--top" href="#book-pim">Book Pim</a>
     </div>
   </header>
 
@@ -48,8 +48,6 @@
 
     <section class="hero wrap">
       <div class="cover">
-        <!-- The cover's own blooms and thread. The mask path is the route the
-             thread is drawn along; the thread itself is thread.svg. -->
         <div class="cover__art" aria-hidden="true">
           <span class="bloom bloom--pink" aria-hidden="true"><img src="images/cover/pink.webp" alt="" width="512" height="573"></span>
           <span class="bloom bloom--green" aria-hidden="true"><img src="images/cover/green.webp" alt="" width="490" height="567"></span>
@@ -59,94 +57,74 @@
             <image href="images/cover/thread.svg" width="940" height="1987" mask="url(#thread-mask)"/>
           </svg>
         </div>
-        <h1 class="cover__title">Architecting Curiosity</h1>
+
+        <h1 class="cover__title"><img src="images/cover/title.svg" alt="Architecting Curiosity" width="1000" height="351" fetchpriority="high"></h1>
         <p class="cover__role">Architect<br>Keynote speaker<br>Author</p>
       </div>
-      <div class="hero__side">
-        <img class="hero__photo" src="images/speaking_ddw.webp" alt="Pim Schachtschabel speaking on stage at Dutch Design Week" width="1825" height="1216" fetchpriority="high">
-        <p>I&rsquo;m Pim Schachtschabel. I trained as an architect, and for twelve years I have built rooms that make people lean in: World Expo pavilions, Amsterdam&rsquo;s #1 escape room, a dinner on a moving train. I speak about how to design for curiosity, in a building, a team or a life.</p>
-      <p class="actions"><a class="btn" href="speaking.html#get-in-touch">Book Pim to speak</a> <a class="link" href="work.html">See the work</a></p>
+      <img class="hero__photo" src="images/speaking_ddw.webp" alt="Pim Schachtschabel speaking on stage at Dutch Design Week" width="1825" height="1216" fetchpriority="high">
+      <div class="hero__say">
+        <p class="hero__lead">I speak about how to design for curiosity, in a building, a team or a life.</p>
+        <p class="actions"><a class="btn" href="#book-pim">Book Pim to speak</a> <a class="link" href="#selected-work">See the work</a></p>
       </div>
     </section>
 
-    <section class="section duo wrap" id="speaking">
-      <div>
-        <h2>I speak about designing for curiosity</h2>
-        <p>How do you set up a room, a team or a working day so that people get curious in it? I answer with what I learned building escape rooms and World Expo pavilions, and with the six practices from my book.</p>
-        <div class="talk">
-          <p class="soft">Signature keynote</p>
-          <h3>Designing Wonder</h3>
-          <p>The 6 Principles That Make People Come Alive</p>
+    <section class="section wrap" id="speaking">
+      <div class="talks">
+        <div class="film">
+      <video src="images/film_beyond_certainty.mp4" poster="images/film_beyond_certainty.jpg" preload="none" playsinline controls width="960" height="540" aria-label="Pim Schachtschabel talking about curiosity, with subtitles"></video>
+      <button type="button" class="film__play" hidden aria-label="Play the film, 23 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
         </div>
+        <div>
+      <h2>What I speak about</h2>
+      <p>I trained as an architect, and for twelve years I have built rooms that make people lean in: World Expo pavilions, Amsterdam&rsquo;s #1 escape room, a dinner on a moving train.</p>
+      <p>How do you set up a room, a team or a working day so that people get curious in it? My talks answer that.</p>
+      <div class="talk"><p class="soft">Signature keynote</p><h3>Designing Wonder</h3><p>The 6 Principles That Make People Come Alive</p></div>
       <p class="actions"><a class="link" href="speaking.html">See the talks</a></p>
+        </div>
       </div>
-      <img class="duo__bleed" src="images/speaking_obsession_room.webp" alt="A full room watching Pim Schachtschabel on stage at Obsession Dialogues" width="1080" height="720" loading="lazy">
-    </section>
-
-    <section class="section wrap" aria-label="Selected clients">
-      <ul class="clients">
-        <li>World Expo 2025</li><li>Google</li><li>Rijksmuseum</li><li>Heinz</li><li>ABN-AMRO</li><li>Adyen</li><li>The Social Hub</li>
-      </ul>
-    </section>
-
-    <section class="section wrap" id="selected-work">
-      <h2>Selected work</h2>
-      <div class="pieces">
-        <a class="piece piece--large" href="work.html#philippine-pavilion">
-          <img src="images/work_expo_pavilion.webp" alt="The woven facade of the Philippine Pavilion lit at night, World Expo 2025 Osaka" width="2000" height="1334" loading="lazy">
-          <h3>World Expo 2025 Osaka</h3>
-          <p>Guest experience direction for the Netherlands and Philippine Pavilions.</p>
-        </a>
-        <a class="piece" href="work.html#sherlocked">
-          <img src="images/sherlocked.jpg" alt="A Sherlocked escape room set" width="500" height="333" loading="lazy">
-          <h3>Sherlocked</h3>
-          <p>Co-founded the #1 escape room in Amsterdam, built around mystery, revelation, and play.</p>
-        </a>
-        <a class="piece" href="work.html#wild-dining">
-          <img src="images/wilddining.jpg" alt="A Wild Dining table set in an unexpected location" width="500" height="333" loading="lazy">
-          <h3>Wild Dining</h3>
-          <p>The dinner ritual relocated to places it does not belong, including a moving train.</p>
-        </a>
-      </div>
-      <p class="actions"><a class="link" href="work.html">See all work</a></p>
-    </section>
-
-    <section class="section wrap">
-      <figure class="quote quote--large">
-        <blockquote>One of the best experience designers I know. His attention to beautiful detail, gift for creating intricate and engaging narratives, and designing inherently personal experiences is second to none.</blockquote>
+      <figure class="quote quote--large section--inner">
+        <blockquote>One of the best experience designers I know. Intentional and thoughtful... and also wonderfully engaging in the classroom.</blockquote>
         <figcaption><strong>Andrew Lacanienta</strong><br>Professor, Department of Experience Industry Management<br>California Polytechnic State University, San Luis Obispo</figcaption>
       </figure>
     </section>
 
-    <section class="section wrap" id="book">
-      <div class="duo duo--book">
-        <img class="book-cover" src="images/book_front.webp" alt="The cover of Architecting Curiosity by Pim Schachtschabel and Anthony Rocco" width="1200" height="1702" loading="lazy">
-        <div>
-          <h2>Architecting Curiosity</h2>
-          <p class="book-sub">Designing a Life of Wonder</p>
-          <p>The book, by Pim Schachtschabel <span class="amp">&amp;</span> Anthony Rocco. Six practices for a curious life, drawn from more than 75 research conversations and twelve years of building immersive experiences. Coming soon.</p>
-      <p class="actions"><a class="link" href="book.html">Explore the book</a></p>
-        </div>
+    <section class="section moment">
+      <div class="scene"><img class="scene__media" src="images/work_nl_orbs.webp" alt="Three visitors holding glowing spheres in the dark at the Netherlands Pavilion, World Expo 2025 Osaka" width="2000" height="1334" loading="lazy"></div>
+      <div class="wrap moment__text">
+        <h2>Netherlands Pavilion, World Expo 2025 Osaka</h2>
+        <div><p class="lede">Every visitor is handed a glowing sphere at the door and carries it the whole way through. Hold it up to a niche and the niche answers.</p>
+        <p class="actions"><a class="link" href="netherlands-pavilion.html">See the pavilion</a></p></div>
       </div>
     </section>
 
-    <section class="section wrap" aria-label="The 6 Principles">
-      <div class="stages">
-        <section class="stage">
-          <h3>Sowing</h3>
-          <div class="principle"><span class="mark" aria-hidden="true"><img src="images/cover/observing.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Observing</h4><p>Using all your senses to notice what is around you in the moment</p></div>
-          <div class="principle"><span class="mark mark--up" aria-hidden="true"><img src="images/cover/suspending.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Suspending</h4><p>Temporarily being open to the possibility of something new</p></div>
-        </section>
-        <section class="stage">
-          <h3>Growing</h3>
-          <div class="principle"><span class="mark" aria-hidden="true"><img src="images/cover/apprenticing.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Apprenticing</h4><p>Using your beginner&rsquo;s eyes, mind, and heart to learn by doing</p></div>
-          <div class="principle"><span class="mark mark--up" aria-hidden="true"><img src="images/cover/ritualizing.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Ritualizing</h4><p>Intentionally exploring a sequence of activities</p></div>
-        </section>
-        <section class="stage">
-          <h3>Letting go</h3>
-          <div class="principle"><span class="mark" aria-hidden="true"><img src="images/cover/gracing.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Gracing</h4><p>Acting with beauty, love, humor, and ease</p></div>
-          <div class="principle"><span class="mark mark--down" aria-hidden="true"><img src="images/cover/flowing.webp" alt="" width="720" height="720" loading="lazy"></span><h4>Flowing</h4><p>Moving smoothly and continuously from moment to moment</p></div>
-        </section>
+    <section class="section section--tight wrap" id="selected-work">
+      <h2>More work</h2>
+      <div class="pieces">
+        <a class="piece piece--large" href="work.html#philippine-pavilion"><img src="images/work_expo_pavilion.webp" alt="The woven facade of the Philippine Pavilion lit at night, World Expo 2025 Osaka" width="2000" height="1334" loading="lazy"><h3>Philippine Pavilion</h3><p>Guest experience direction for World Expo 2025 Osaka.</p></a>
+        <a class="piece" href="work.html#sherlocked"><img src="images/work_sherlocked_vault.webp" alt="A player reaching into a safe between green laser beams in The Vault at Sherlocked, Amsterdam" width="2200" height="1467" loading="lazy"><h3>Sherlocked</h3><p>Co-founded the #1 escape room in Amsterdam, built around mystery, revelation, and play.</p></a>
+        <a class="piece" href="work.html#wild-dining"><img src="images/work_wilddining.webp" alt="Two guests at a candlelit table in a dark hall during a Wild Dining event" width="1500" height="1000" loading="lazy"><h3>Wild Dining</h3><p>The dinner ritual relocated to places it does not belong, including a moving train.</p></a>
+      </div>
+      <p class="actions"><a class="link" href="work.html">See all work</a></p>
+    </section>
+
+    <section class="section wrap" aria-label="Selected clients"><ul class="clients"><li>World Expo 2025</li><li>Google</li><li>Rijksmuseum</li><li>Heinz</li><li>ABN-AMRO</li><li>Adyen</li><li>The Social Hub</li></ul></section>
+
+    <section class="section section--tight wrap">
+      <h2>In the press</h2>
+      <ul class="papers">
+        <li><a href="https://vogue.sg/tellart-future-of-food-artificial-intelligence/" target="_blank" rel="noopener noreferrer"><strong>Vogue Singapore</strong><span>In the face of the climate crisis, Tellart reimagines the future of food with artificial intelligence</span></a></li>
+        <li><a href="https://web.archive.org/web/20260314170733/https://frameweb.com/article/wilddineren-gives-diners-a-one-off-culinary-night-out" target="_blank" rel="noopener noreferrer"><strong>Frame</strong><span>Wilddineren gives diners a one-off culinary night out</span></a></li>
+        <li><a href="https://www.nrc.nl/nieuws/2016/05/25/de-meeste-escape-rooms-per-vierkante-meter-1622155-a113633" target="_blank" rel="noopener noreferrer"><strong>nrc.next</strong><span lang="nl">De meeste escape rooms per vierkante meter</span></a></li>
+        <li><a href="https://www.orartswatch.org/designing-a-sense-of-wonder-omsis-journey-of-presence/" target="_blank" rel="noopener noreferrer"><strong>Oregon ArtsWatch</strong><span>Designing a sense of wonder: OMSI&rsquo;s &lsquo;Journey of Presence&rsquo;</span></a></li>
+      </ul>
+      <p class="actions"><a class="link" href="press.html">See all press and podcasts</a></p>
+    </section>
+
+    <section class="section wrap" id="book">
+      <div class="duo duo--book"><img class="book-cover" src="images/book_front.webp" alt="The cover of Architecting Curiosity by Pim Schachtschabel and Anthony Rocco" width="1200" height="1702" loading="lazy">
+        <div><h2>The book</h2><p class="book-sub">Designing a Life of Wonder</p>
+        <p><em>Architecting Curiosity</em>, by Pim Schachtschabel <span class="amp">&amp;</span> Anthony Rocco. Six practices for a curious life, drawn from more than 75 research conversations and twelve years of building immersive experiences. Coming soon.</p>
+        <p class="actions"><a class="link" href="book.html">Explore the book</a> <a class="link" href="book.html#principles">See the six principles</a></p></div>
       </div>
     </section>
 
@@ -159,28 +137,34 @@
         <blockquote>I have learned from the seriousness and wonder with which [Pim and Anthony] approach life. &hellip; They don&rsquo;t simply explain curiosity. They invite us to practice it.</blockquote>
         <figcaption><strong>Barnet Bain</strong><br>Author of <em>The Book of Doing &amp; Being</em><br>Producer of the Oscar-winning film <em>What Dreams May Come</em></figcaption>
       </figure>
-    </section>
+        </section>
+
   </main>
 
   <!-- The last call and the footer share the bloom from the foot of the back cover -->
-  <div class="close">
-    <section class="wrap">
-      <h2>Let&rsquo;s stay in touch</h2>
-      <p>Best way to reach me is via LinkedIn. You can also read my writing on Substack, or follow along on Instagram.</p>
-      <p class="actions"><a class="btn" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a> <a class="link" href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a> <a class="link" href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-    </section>
-    <footer class="foot wrap">
-      <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li>
-        <li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      </ul>
-    </footer>
+  <div class="close close--book" id="book-pim">
+      <section class="wrap">
+        <div class="ask">
+      <div>
+        <h2>Book me to speak</h2>
+        <p>I am based in Amsterdam and speak all over the world. Send me a message with these three things and I can tell you which talk fits.</p>
+        <ul class="ask__list">
+          <li><strong>When and where</strong> The date, the city, and whether it is on stage or online.</li>
+          <li><strong>Who is in the room</strong> Roughly how many people, what they do, and what you hope they walk away with.</li>
+          <li><strong>What you have in mind</strong> A keynote, a workshop, or an experience designed for the event.</li>
+        </ul>
+        <p class="actions"><a class="btn" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a></p>
+      </div>
+      <img src="images/speaking_obsession_room.webp" alt="A full room watching Pim Schachtschabel on stage at Obsession Dialogues" width="1080" height="720" loading="lazy">
+        </div>
+      </section>
+      <footer class="foot wrap">
+        <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
+        <ul><li><a href="index.html">Home</a></li><li><a href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Substack</a></li><li><a href="https://www.instagram.com/pimschachtschabel/" target="_blank" rel="noopener noreferrer">Instagram</a></li></ul>
+      </footer>
   </div>
 
-  <script src="main.js?v=2" defer></script>
+  <script src="main.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

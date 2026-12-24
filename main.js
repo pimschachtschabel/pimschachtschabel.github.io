@@ -16,3 +16,21 @@
   }, { passive: true });
   sync();
 })();
+
+// The film on the home page: a large play button over the still. The video
+// has the browser's own controls, so it also plays without this script.
+(function () {
+  'use strict';
+  var film = document.querySelector('.film');
+  if (!film) return;
+  var video = film.querySelector('video');
+  var play = film.querySelector('.film__play');
+  video.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', function () {
+    play.hidden = true;
+    video.controls = true;
+    video.play();
+    video.focus();
+  });
+})();

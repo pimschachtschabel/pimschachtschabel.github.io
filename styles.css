@@ -63,22 +63,30 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 
 /* ---------- Top ---------- */
 .top { position: relative; z-index: 10; }
-.top__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1.25rem; }
+.top__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.75rem; padding-block: 1.25rem; }
+.top nav { margin-left: auto; }
+.btn--top { padding: .45rem 1.1rem; }
 .top__name { font: 600 1.375rem/1 var(--display); font-synthesis: none; text-decoration: none; }
 .top__links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 .top__links a { display: inline-block; padding-block: .5rem; text-decoration: none; }
-.top__links a:hover, .top__links [aria-current], .top__links .top__book { text-decoration: underline; text-underline-offset: .35em; }
+.top__links a:hover, .top__links [aria-current] { text-decoration: underline; text-underline-offset: .35em; }
 .top__links [aria-current] { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-.top__links .top__book { font-weight: 600; }
 @media (min-width: 48rem) {
   .top { position: sticky; top: 0; transition: background .3s; }
   .top.is-stuck { background: var(--paper); }
   .top.is-stuck .top__inner { padding-block: .75rem; }
 }
 @media (max-width: 47.99rem) {
-  .top nav { width: 100%; }
+  .top__inner { row-gap: .25rem; padding-block: 1rem .5rem; }
+  .btn--top { order: 2; margin-left: auto; }
+  .top nav { order: 3; width: 100%; margin: 0; }
   .top__links { gap: 0; justify-content: space-between; }
   .top__links a { font-size: 1rem; }
+}
+@media (max-width: 22.5rem) {
+  .top__inner { column-gap: .75rem; }
+  .top__name { font-size: 1.1875rem; }
+  .btn--top { padding: .4rem .65rem; font-size: 1rem; }
 }
 
 /* ---------- Blooms ----------
@@ -92,25 +100,63 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 
 /* ---------- Home: the cover ----------
    Sized in em of the title, so title, blooms and thread keep the cover's
-   proportions at every width. */
-.hero { display: grid; gap: 2.5rem; }
-.cover { position: relative; font-size: min(17vw, 7.9rem); min-height: 7.55em; padding-top: 1.32em; }
-.cover__title { position: relative; z-index: 2; font-size: 1em; line-height: .9; letter-spacing: -.02em; text-wrap: initial; }
-.cover__role { position: relative; z-index: 2; margin-top: .95rem; font: 500 clamp(.9375rem, 1.45vw, 1.3125rem)/1.42 var(--text); letter-spacing: .08em; text-transform: uppercase; }
-.cover__art { position: absolute; left: 1.9em; top: -.32em; width: 3.63em; aspect-ratio: 940 / 1987; }
+   proportions at every width. The title is the lettering from the cover file
+   itself (images/cover/title.svg), so it needs no font. */
+.hero { display: grid; }
+.cover { position: relative; font-size: min(17vw, 7rem); padding-top: .62em; }
+.cover__title { position: relative; z-index: 2; font-size: 1em; line-height: .9; }
+.cover__title img { width: 5.28em; max-width: none; margin-left: -.02em; }
+.cover__role { position: relative; z-index: 2; margin-top: .7rem; font: 500 clamp(.9375rem, 1.45vw, 1.3125rem)/1.42 var(--text); letter-spacing: .08em; text-transform: uppercase; }
+.cover__art { position: absolute; left: 2.58em; top: -.26em; width: 2.9em; aspect-ratio: 940 / 1987; }
 .cover__art .bloom--pink  { left: -.5%; top: 6%; width: 54.5%; }
 .cover__art .bloom--green { left: 1.1%; top: 34.6%; width: 52.1%; }
 .cover__art .bloom--gold  { left: 4.3%; top: 63.1%; width: 41%; }
 .thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hero__side p { max-width: 34rem; }
-.hero__photo { width: 100%; }
-.hero__side .hero__photo + p { margin-top: 1.5rem; }
+.hero__photo { width: 100%; position: relative; z-index: 3; }
+.hero__lead { font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.4; max-width: 24em; text-wrap: balance; }
+/* Stacked: the sentence and the button come before the photograph and run
+   beside the lower blooms, so booking is on a phone's first screen. */
+@media (max-width: 59.99rem) {
+  .hero__say { order: 2; position: relative; z-index: 2; margin-top: 1.25rem; }
+  .hero__lead { max-width: 9.4em; }
+  .hero__say .actions { margin-top: 1.1rem; }
+  .hero__photo { order: 3; margin-top: 1.75rem; }
+}
+@media (max-width: 22.5rem) { .hero__lead { font-size: 1.125rem; max-width: 8.4em; } }
 @media (min-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 2.5rem; }
-  .cover { font-size: min(8.5vw, 7.75rem); }
-  .hero__side { padding-top: 2.5rem; position: relative; z-index: 3; }
+  .hero { grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); grid-template-rows: auto 1fr; gap: 0 2.5rem; }
+  .cover { grid-row: 1 / 3; font-size: min(8.5vw, 7.75rem); min-height: 7.55em; padding-top: 1.32em; }
+  .cover__role { margin-top: .95rem; }
+  .cover__art { left: 1.9em; top: -.32em; width: 3.63em; }
+  .hero__photo { margin-top: 5.25rem; }
+  .hero__say { padding-top: 1.75rem; }
   .hero + .section { margin-top: 4rem; }
 }
+
+/* ---------- Home: the film, the one big photograph, the press ---------- */
+.talks { display: grid; gap: 2.5rem; }
+.talks > div > * + * { margin-top: 1.25rem; }
+.talks .film > * { margin: 0; }
+.talks > div > .talk, .talks > div > .actions { margin-top: 1.75rem; }
+@media (min-width: 60rem) { .talks { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: center; } }
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
+.film__play { position: absolute; left: 1.25rem; bottom: 1.25rem; width: 4.5rem; height: 4.5rem; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: color .2s; }
+.film__play[hidden] { display: none; }
+.film__play:hover { color: var(--red); }
+.film__play svg { width: 2rem; fill: currentColor; }
+
+.moment .scene__media { height: clamp(22rem, 92vh, 60rem); object-position: 45% 70%; }
+@media (max-width: 47.99rem) { .moment .scene__media { height: auto; aspect-ratio: 1; object-position: 76% center; } }
+.moment__text { display: grid; gap: 1.25rem; padding-top: 2rem; }
+@media (min-width: 60rem) { .moment__text { grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 2.75rem; } }
+
+.papers { margin-top: 1.75rem; }
+.papers a { display: grid; gap: .2rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--line); text-decoration: none; }
+.papers strong { font: 600 clamp(1.5rem, 2.6vw, 2.125rem)/1.15 var(--display); font-synthesis: none; }
+.papers span { color: var(--ink-soft); }
+.papers a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+@media (min-width: 48rem) { .papers a { grid-template-columns: 5fr 7fr; align-items: baseline; } }
 
 /* ---------- Every other page: a title across one bloom ---------- */
 .opening { position: relative; padding-block: clamp(4rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5.5rem); }
@@ -118,6 +164,7 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 .opening h1 { max-width: 12em; }
 .opening .lede { margin-top: 1.5rem; }
 .opening .bloom { width: clamp(13rem, 27vw, 24rem); left: clamp(38%, 34vw, 44%); top: 50%; translate: 0 -52%; }
+@media (max-width: 22.5rem) { .opening .bloom { width: 11rem; } }
 .opening .bloom--gold { width: clamp(9rem, 18vw, 16rem); left: 47%; }
 .opening .bloom--small { width: clamp(9rem, 17vw, 15rem); }
 .opening--split { display: grid; gap: 2.5rem; align-items: center; }
@@ -125,7 +172,7 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
    photograph: stacked on a phone it otherwise lands on the portrait. */
 .opening--split > * { position: relative; }
 .opening--split > img { z-index: 2; }
-.opening--split .bloom { left: 52%; width: clamp(10rem, 25vw, 22rem); }
+.opening--split .bloom { left: 52%; width: clamp(9rem, 25vw, 22rem); }
 @media (min-width: 60rem) { .opening--split { grid-template-columns: 7fr 5fr; gap: 4rem; } }
 
 /* ---------- Speaking ---------- */
@@ -135,8 +182,6 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 @media (min-width: 60rem) {
   .duo { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; }
   .duo--even { grid-template-columns: 1fr 1fr; align-items: start; }
-  /* Runs off the right-hand edge of the page. */
-  .duo__bleed { width: calc(100% + var(--pad) + max(0px, (100vw - var(--width)) / 2 - var(--pad))); max-width: none; }
 }
 .talk { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
 .talk p { max-width: 36rem; }
@@ -189,6 +234,8 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 .book-sub { font: 500 1.125rem/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; margin-top: 1rem; }
 .book-by { margin-top: 1rem; }
 
+.intro { display: grid; gap: 1.25rem; }
+@media (min-width: 60rem) { .intro { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; } }
 .stages { display: grid; gap: 3rem; margin-top: 3rem; }
 .stage { display: grid; gap: 1.5rem 1.25rem; grid-template-columns: 1fr 1fr; align-content: start; }
 .stage > h3 { grid-column: 1 / -1; padding-bottom: .75rem; border-bottom: 1px solid var(--ink); }
@@ -210,7 +257,6 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 /* A full-bleed slot is wider than 3:2, so a centred crop shaves top and
    bottom. For subjects that sit high in the frame. */
 .scene__media--top { object-position: center top; }
-.scene__media--left { object-position: 30% center; }  /* keeps the people in a phone's crop */
 .scene--stage .scene__media { height: clamp(24rem, 78vh, 48rem); object-position: 68% top; }
 .scene-pair, .scene-strip { display: grid; gap: 2px; }
 .scene-pair .scene__media { height: clamp(20rem, 54vh, 36rem); }
@@ -232,17 +278,30 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 .project__label { color: var(--ink-soft); }
 .project__statement { font: 600 clamp(1.625rem, 3vw, 2.375rem)/1.14 var(--display); font-synthesis: none; letter-spacing: -.01em; text-wrap: balance; }
 
-.index { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.5rem; }
+/* The Work page: one photograph per project, smaller than on the pavilion
+   pages, with the statement beside the text. */
+.opening--work { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.index { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 2rem; position: relative; z-index: 2; }
 .index a { display: inline-block; padding-block: .5rem; }
-
-.case { display: grid; gap: 2rem; align-items: center; }
-.case + .case { margin-top: clamp(3.5rem, 7vw, 6rem); }
-.case img { width: 100%; }
-.case p + p { margin-top: 1.1rem; }
-.case h2 { margin-block: .4rem 1rem; }
-.case__condition { margin-top: 1.75rem; }
-.case__condition .project__statement { font-size: clamp(1.375rem, 2.1vw, 1.75rem); margin-top: .2rem; }
-@media (min-width: 60rem) { .case { grid-template-columns: 1fr 1fr; gap: 4rem; } .case--reverse img { order: 2; } }
+.work .scene__media { height: clamp(16rem, 72vh, 46rem); }
+.work #netherlands-pavilion .scene__media { object-position: 50% 26%; }
+.work .project__text { padding-block: 2rem 3.5rem; }
+.work .project__statement { margin-top: 1.25rem; font-size: clamp(1.375rem, 2.1vw, 1.75rem); color: var(--ink-soft); }
+.scene-two { display: grid; gap: 2px; }
+@media (min-width: 47.5rem) { .scene-two { grid-template-columns: 2fr 1fr; } }
+@media (max-width: 47.49rem) { .work .scene__media { height: auto; aspect-ratio: 3 / 2; } }
+@media (max-width: 22.5rem) { .opening--work h1 { font-size: 2.5rem; } }
+.side { display: grid; gap: 2rem; align-items: center; }
+.side img, .twin img { width: 100%; }
+.side h2, .twin h2 { margin-block: .4rem 1rem; }
+.side p + p, .twin p + p { margin-top: 1.1rem; }
+.twin { display: grid; gap: 3.5rem 4rem; }
+.twin img { aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.25rem; }
+@media (min-width: 60rem) {
+  .work .project__text { padding-block: 2.5rem 5rem; }
+  .side { grid-template-columns: 7fr 5fr; gap: 4rem; }
+  .twin { grid-template-columns: 1fr 1fr; }
+}
 
 /* ---------- Press ---------- */
 .press { display: grid; gap: 0 3rem; margin-top: 2rem; }
@@ -261,8 +320,8 @@ a.press__item:hover h3 { text-decoration: underline; text-decoration-thickness: 
 .more summary { cursor: pointer; font-weight: 500; padding-block: .5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .more summary:hover { color: var(--red); }
 .more[open] summary { margin-bottom: 1.25rem; }
-.about { display: grid; gap: 3rem 4rem; }
-.about__tintype { max-width: 20rem; filter: sepia(.3) contrast(1.05); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 4rem; }
+.about__tintype { max-width: min(100%, 20rem); filter: sepia(.3) contrast(1.05); }
 @media (min-width: 60rem) { .about { grid-template-columns: 7fr 5fr; } .about__tintype { justify-self: end; position: sticky; top: 7rem; } }
 
 /* ---------- Closing: the bloom from the foot of the back cover ---------- */
@@ -271,7 +330,13 @@ a.press__item:hover h3 { text-decoration: underline; text-decoration-thickness: 
 .close p { max-width: 34rem; }
 .close h2 + p { margin-top: 1rem; }
 .close .actions, .close .brief { max-width: none; }
-.close::after { content: ""; position: absolute; right: max(var(--pad), calc((100% - var(--width)) / 2)); bottom: 0; width: clamp(15rem, 36vw, 30rem); aspect-ratio: 957 / 592; background: url(images/cover/violet.webp) bottom / 100% 100% no-repeat; pointer-events: none; }
+.close::after { content: ""; position: absolute; right: max(var(--pad), calc((100% - var(--width)) / 2)); bottom: 0; width: clamp(15rem, 36vw, 30rem); aspect-ratio: 957 / 592; background: url(images/cover/violet.webp?v=2) bottom / 100% 100% no-repeat; pointer-events: none; }
+.ask { display: grid; gap: 2.5rem; }
+.ask > img { width: 100%; }
+.ask__list { margin-top: 1.5rem; }
+.ask__list li { max-width: 34rem; }
+.ask__list li + li { margin-top: .9rem; }
+.ask__list strong { display: block; }
 .foot { margin-top: clamp(3.5rem, 7vw, 6rem); color: var(--ink-soft); font-size: 1.0625rem; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .5rem; }
 .foot a { display: inline-block; padding-block: .4rem; }
@@ -279,6 +344,9 @@ a.press__item:hover h3 { text-decoration: underline; text-decoration-thickness: 
   .close { padding-bottom: 3rem; }
   .close:not(.close--wide) .wrap > * { max-width: 40rem; }
   .close--wide { padding-bottom: 3rem; }
+  .close--book { padding-bottom: 11rem; }
+  .close:not(.close--wide) .wrap > .ask { max-width: none; }
+  .ask { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
   .foot > * { max-width: 40rem; }
 }
 
@@ -321,5 +389,4 @@ a.press__item:hover h3 { text-decoration: underline; text-decoration-thickness: 
 .section--list { margin-top: 2rem; }
 .section--inner { margin-top: clamp(3.5rem, 6vw, 5rem); }
 .section--note { margin-top: 2.5rem; }
-.lede--wide { max-width: 48rem; }
 @media (min-width: 60rem) { .duo--book { grid-template-columns: 5fr 7fr; } }

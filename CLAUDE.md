@@ -72,17 +72,18 @@ punchline that means nothing on its own. What came out of it:
 
 | File | Contents |
 |---|---|
-| `index.html` | The cover as hero with a stage photo, speaking, clients, work, quote, book, the six principle marks, two blurbs, contact |
+| `index.html` | Cover hero with stage photo, one sentence and the booking button; film beside "What I speak about"; speaking quote; Netherlands Pavilion full width; more work; clients; press; book; two blurbs; `#book-pim` close |
 | `speaking.html` | Title, stage photo, intro, one signature talk, two more talks, formats, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
-| `work.html` | Title, full-bleed photo, intro with a jump list, then four `.project` blocks: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion, Dinner in 2050. Four or five images each. Sherlocked and Wild Dining in small `.case` rows, then Also, clients, CTA |
-| `philippine-pavilion.html`, `netherlands-pavilion.html` | The full photo sets (11 and 13 images), linked from their block on `work.html` |
+| `work.html` | One photo per project, two for Sherlocked: Philippine Pavilion, Sherlocked, Netherlands Pavilion, Wild Dining (`.side`), then UAE Pavilion and Dinner in 2050 side by side (`.twin`), Also, clients, `#book-pim` close. `<main class="work">` scopes its smaller photo sizes |
+| `philippine-pavilion.html`, `netherlands-pavilion.html`, `uae-pavilion.html` | The full photo sets (11, 13 and 6 images), linked from their block on `work.html` |
 | `about.html` | ~360 words plus the full narrative inside `<details class="more">` |
-| `book.html` | Opens on title and cover, 6 Principles, three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
+| `book.html` | Opens on title and cover, `#principles` (the six principles live here only, not on home), three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
 | `press.html` | 18 entries in two lists, newest first: 3 Podcasts, then 15 under Press. No category tags; TV and Radio are named in the meta line. A dashed top line marks an entry with no traceable original |
 | `styles.css` | The whole design system. Single file. |
-| `images/cover/` | The cover artwork (three blooms, thread, violet bloom) and the six generated principle marks |
-| `main.js` | Only gives the sticky header its paper background after scrolling |
-| `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup in the book style |
+| `images/cover/` | The cover artwork (three blooms, thread, violet bloom), `title.svg` (the cover's own lettering, used as the home H1) and the six generated principle marks |
+| `images/film_beyond_certainty.mp4` | Pim's own 23 second subtitled film, compressed. A stand-in until there is stage footage |
+| `main.js` | Gives the sticky header its paper background after scrolling, and swaps the film's native controls for one large play button |
+| `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup, and `v2/` with the ten changes built on 24 December 2026 |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
 
 ---
@@ -123,10 +124,11 @@ Targets are WCAG AA.
 - `.scene` is a full-bleed photograph. It sits **outside** `.wrap`; do not reach
   for `100vw`. No copy on photographs, ever. It sits above the blooms so
   nothing tints the work.
-- `.scene__media--top` and `--left` anchor the crop where the subject is off
-  centre (the Netherlands sphere, the family on the work hero on phones).
+- `.scene__media--top` anchors the crop where the subject sits high in the frame.
+- **Header:** Book Pim is a button outside the page list, on every page. It goes
+  to that page's own booking block where there is one, else to Speaking.
 - One left edge: everything uses `.wrap`.
-- `styles.css?v=2` in every `<head>`: raise the number when the CSS changes in a
+- `styles.css?v=3` in every `<head>`: raise the number when the CSS changes in a
   way old HTML or a cached stylesheet would break.
 
 ---
@@ -202,11 +204,10 @@ check.
   architect". Pim to confirm registration, or the label changes.
 - **Copy still needs Pim's own voice.** The December pass removed the AI tells
   but was still written by an AI. Next round goes to Adam for review.
-- **Sherlocked and Wild Dining have no full-bleed assets.** Their images are
-  still 500px wide, so those two cases stay in small `.case` rows after
-  seventeen full-bleed photographs. That seam is now the worst thing on the
-  page and gets worse with every image added above it. The page stays mixed
-  until photographs of those two arrive at 2000px or wider on the long edge.
+- **Booking email.** The buttons go to LinkedIn until Pim supplies a public
+  address. The mockup has a ready `mailto:` with the three questions filled in.
+- **Wanted for home:** stage footage or a reel to replace the film, and a quote
+  from an event organiser to replace the classroom one.
 - **The UAE photographs are Expo 2020, not COP28.** Pim asked for "the UAE
   pavilion in Dubai for COP28", which is two Tellart projects run together.
   The six `TW-UAE-*` files in `~/Downloads/UAE_pavilion` show the Calatrava
@@ -221,8 +222,8 @@ check.
   cases. The Calatrava attribution and the "Ministry of Presidential Affairs
   with the Salama bint Hamdan Al Nahyan Foundation" client line come from
   Tellart's own project index, not from Pim.
-- **`images/work_uae_unity.webp` is unused** since the UAE block was cut to
-  five images. Kept in case Pim wants it back.
+- **Unused images:** `work_hero.webp`, `sherlocked.jpg`, `wilddining.jpg`,
+  `book-cover.jpg`, `speaking_ddw.jpg`, `cover/dot.webp`.
 - **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.
 - **MindPark Shenzhen** not yet listed on the speaking page.
 - Em-dashes in body copy are cleared. The ones
