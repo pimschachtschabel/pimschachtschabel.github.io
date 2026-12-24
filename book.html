@@ -30,7 +30,7 @@
   <!-- ========== NAV ========== -->
   <nav class="nav" aria-label="Main">
     <div class="nav__inner">
-      <a class="nav__logo" href="index.html">Pim Schachtschabel</a>
+      <a class="nav__logo" href="index.html"><svg class="thread--mark" viewBox="0 0 60 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 26 C10 26 11 6 20 6 C29 6 29 26 38 26 C47 26 48 7 57 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pim Schachtschabel</span></a>
       <ul class="nav__links">
         <li><a class="nav__link" href="speaking.html">Speaking</a></li>
         <li><a class="nav__link" href="work.html">Work</a></li>
@@ -57,28 +57,23 @@
 
   <main id="content">
 
-    <!-- Lead quote -->
-    <section class="section section--page-top text-center" style="padding-bottom:var(--space-7);">
-      <div class="container" style="max-width:43.75rem;">
-        <div class="reveal">
-          <p class="text-quote">"This book doesn't ask you to think differently. It asks you to be differently — to observe more carefully, open more bravely, and hold your life with the kind of attention that turns the ordinary into something sacred."</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider"><span class="thread thread--inline" aria-hidden="true"><svg viewBox="0 0 90 50" focusable="false"><path pathLength="1" d="M2 40 C14 40 16 10 30 10 C44 10 44 40 58 40 C72 40 74 12 88 14"/></svg></span></div>
-
     <!-- Title & cover -->
-    <section class="section text-center band--grid">
+    <section class="hero band--grid">
       <div class="thread" aria-hidden="true"><svg viewBox="0 0 100 900" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M58 0 C58 22 80 30 82 50 C84 68 64 76 56 64 C50 54 66 44 82 56 C96 66 92 104 88 134 C82 184 34 198 32 250 C30 302 88 316 86 370 C84 420 36 438 38 490 C40 546 94 558 88 612 C83 660 34 674 36 728 C38 782 90 792 86 848 C84 876 72 888 70 900"/></svg></div>
-      <div class="reveal">
-        <h1 class="book-title">Architecting Curiosity</h1>
-        <p class="text-caption text-caption--muted mt-2">Designing a Life of Wonder</p>
-        <p class="book-byline mt-2">By Pim Schachtschabel &amp; Anthony Rocco</p>
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1 class="book-title">Architecting Curiosity</h1>
+          <p class="text-caption text-caption--muted">Designing a Life of Wonder</p>
+          <p class="book-byline">By Pim Schachtschabel &amp; Anthony Rocco</p>
+          <p class="text-body text-body--large">Coming soon. I share progress and early chapters on Substack.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://substack.com/@pimschachtschabel" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+          </div>
+        </div>
+        <figure class="frame">
+          <img src="images/book-cover.jpg" alt="The cover of Architecting Curiosity by Pim Schachtschabel and Anthony Rocco" class="book-cover__image" width="2000" height="1498" loading="eager" fetchpriority="high">
+        </figure>
       </div>
-      <figure class="frame book-cover reveal reveal--media">
-        <img src="images/book-cover.jpg" alt="The cover of Architecting Curiosity by Pim Schachtschabel and Anthony Rocco" width="2000" height="1498" loading="lazy">
-      </figure>
     </section>
 
     <!-- Core Promise -->
@@ -147,11 +142,25 @@
         <div class="reveal">
           <p class="anno mb-5">Advance praise</p>
         </div>
-        <figure class="endorsement reveal reveal--d1">
+        <figure class="endorsement reveal mb-8">
+          <blockquote class="endorsement__quote">It may be that curiosity is the one tool that we need most to get humanity past its current crisis. If so, we will be needing Pim and Anthony to usher us through; this book is the how-to book for our most essential and most human skill; required reading for the challenges to come.</blockquote>
+          <figcaption class="endorsement__by">
+            <p class="attribution__name">Abraham Burickson</p>
+            <p class="attribution__role">Cofounder &amp; artistic director of Odyssey Works<br>Author of <em>Experience Design: A Participatory Manifesto</em></p>
+          </figcaption>
+        </figure>
+        <figure class="endorsement reveal mb-8">
           <blockquote class="endorsement__quote">Pim and Anthony are my friends, and I have learned from the seriousness and wonder with which they approach life. In <em>Architecting Curiosity</em>, they understand that curiosity begins before the question, with the quality of attention we bring to the world. That alone is a mindblower. At a time when AI can generate answers almost instantly, the human capacity to notice, question, and remain open to what we do not know has never been more important. Thoughtful, practical, and 100% human, they encourage us to notice more, assume less, and make space for discovery. They don't simply explain curiosity. They invite us to practice it.</blockquote>
           <figcaption class="endorsement__by">
             <p class="attribution__name">Barnet Bain</p>
-            <p class="attribution__role">Producer, <em>What Dreams May Come</em> &middot; Author, <em>How to Be a Friend</em></p>
+            <p class="attribution__role">Author of <em>The Book of Doing &amp; Being</em><br>Producer of the Oscar-winning film <em>What Dreams May Come</em></p>
+          </figcaption>
+        </figure>
+        <figure class="endorsement reveal">
+          <blockquote class="endorsement__quote">This book invites us to become one with our openness and realize there is so much we don't know that we can discover as we get curious about the nature of reality. Pim and Anthony guide us to discover the beauty of being that's available to each of us at any time, at any moment, in any part of our world. A life of wonder is a wonderful ride to discover the wondrousness of who and what we are. Let this book become one of the wheels on our car that takes us intimately into life here and now.</blockquote>
+          <figcaption class="endorsement__by">
+            <p class="attribution__name">Eugene Cash</p>
+            <p class="attribution__role">Senior teacher, Spirit Rock Meditation Center, CA</p>
           </figcaption>
         </figure>
       </div>

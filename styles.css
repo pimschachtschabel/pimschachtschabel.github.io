@@ -66,8 +66,8 @@
 
   /* Layout */
   --max-width-content: 75rem;  /* 1200px */
-  --max-width-narrow: 42.5rem; /* 680px */
-  --max-width-medium: 50rem;   /* 800px */
+  --max-width-narrow: 37rem;   /* 592px, text column */
+  --max-width-medium: 44rem;   /* 704px */
   --max-width-prose: 45rem;    /* 720px */
   --padding-page: var(--space-3);  /* 16px default, overridden at breakpoints */
   /* Both sides of every section pad, so this value lands DOUBLED at each
@@ -151,10 +151,12 @@ a:hover { color: var(--color-accent-hover); }
 }
 
 /* ========== LAYOUT UTILITIES ========== */
+/* No padding here: every .container sits in a section that already carries
+   the page padding. Padding both put the containers 48px inside the hero and
+   the scenes on a wide screen, so no two left edges on the site agreed. */
 .container {
   max-width: var(--max-width-content);
   margin-inline: auto;
-  padding-inline: var(--padding-page);
 }
 .container--narrow { max-width: var(--max-width-narrow); }
 .container--medium { max-width: var(--max-width-medium); }
@@ -322,7 +324,9 @@ a:hover { color: var(--color-accent-hover); }
   border-bottom-color: var(--color-border-default);
 }
 .nav__inner {
-  max-width: var(--max-width-content);
+  /* The nav has no section around it, so its padding is added on top of the
+     content width. This is what lines the logo up with every headline. */
+  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
   margin-inline: auto;
   padding: var(--space-3) var(--padding-page);
   display: flex;
@@ -358,8 +362,9 @@ a:hover { color: var(--color-accent-hover); }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  padding-bottom: var(--space-1);
+  /* Equal top and bottom, or the underline lifts the words above the logo
+     and the button beside them. */
+  border-block: 2px solid transparent;
   transition: color var(--duration-normal), border-color var(--duration-normal);
   min-height: 2.75rem;
   display: inline-flex;
@@ -530,7 +535,8 @@ a:hover { color: var(--color-accent-hover); }
   position: absolute;
   top: 0;
   bottom: 0;
-  right: max(var(--space-3), calc((100% - var(--max-width-content)) / 2));
+  /* Stands in the outer margin where there is one. */
+  right: max(var(--space-2), calc((100% - var(--max-width-content)) / 2 - 7rem));
   width: 6rem;
   z-index: 1;
   pointer-events: none;
@@ -544,8 +550,17 @@ a:hover { color: var(--color-accent-hover); }
 }
 .bg-emphasis .thread path { stroke: var(--color-accent-on-dark); }
 
-@media (max-width: 48rem) {
-  .thread { right: 0; width: 4.5rem; opacity: 0.45; }
+/* Below this there is no margin left for it to stand in, and it ran straight
+   through the opening paragraph on phones. The inline curls still appear. */
+@media (max-width: 64rem) {
+  .thread:not(.thread--inline) { display: none; }
+}
+/* Until there is a margin, a hero with a photograph on the right only shows the
+   thread in fragments around it, and on other opening bands it would start
+   underneath the nav. */
+@media (max-width: 87.9rem) {
+  .hero > .thread { display: none; }
+  .section--page-top > .thread { top: 5.5rem; }
 }
 
 /* Drawn by scrolling: following the page draws the line of inquiry. Same
@@ -633,6 +648,9 @@ a:hover { color: var(--color-accent-hover); }
   background: currentColor;
 }
 .bg-emphasis .anno { color: var(--color-accent-on-dark); }
+/* The leader mark is positioned against the element's box. In a centred block
+   that box is full width, which stranded the mark at the far left. */
+.text-center .anno { display: inline-block; }
 
 /* Registration corners, as on a drawing sheet. */
 .frame {
@@ -868,7 +886,6 @@ a:hover { color: var(--color-accent-hover); }
   padding: var(--space-5);
   background: var(--color-bg-default);
   border: 1px solid var(--color-border-default);
-  border-radius: 1rem;
   color: inherit;
   text-decoration: none;
   transition: transform var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast);
@@ -886,15 +903,6 @@ a.press-card:focus-visible {
   border-style: dashed;
   background: transparent;
 }
-.press-card__tag {
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.press-card--static .press-card__tag { color: var(--color-fg-muted); }
 .press-card__title {
   font-family: var(--font-display);
   font-size: 1.375rem;
@@ -979,10 +987,12 @@ a.press-card:focus-visible .press-card__arrow {
 .speaking-hero { position: relative; overflow: hidden; }
 .speaking-hero__image {
   width: 100%;
-  height: 26.25rem;
+  /* The face sits in the top fifth of this photograph, so the crop is anchored
+     to the top and the frame is tall enough to clear the nav above it. */
+  height: clamp(28rem, 76vh, 46rem);
   object-fit: cover;
-  object-position: center 30%;
-  filter: brightness(0.6);
+  object-position: 68% top; /* on a phone the crop is sideways: keep the speaker in it */
+  filter: brightness(0.82);
 }
 .speaking-hero__overlay {
   position: absolute;
@@ -992,7 +1002,7 @@ a.press-card:focus-visible .press-card__arrow {
   padding: var(--space-7) var(--padding-page);
   /* Top scrim keeps the overlaid nav legible; bottom gradient carries the headline. */
   background:
-    linear-gradient(to bottom, rgba(29, 42, 36, 0.6) 0%, rgba(29, 42, 36, 0) 24%),
+    linear-gradient(to bottom, rgba(29, 42, 36, 0.82) 0%, rgba(29, 42, 36, 0.68) 9%, rgba(29, 42, 36, 0) 26%),
     linear-gradient(to top, rgba(51, 74, 64, 0.9) 0%, rgba(51, 74, 64, 0.15) 60%, transparent 100%);
 }
 .speaking-hero__text { max-width: 43.75rem; }
@@ -1029,6 +1039,16 @@ a.press-card:focus-visible .press-card__arrow {
   font-style: italic;
   margin-top: var(--space-3);
 }
+
+/* ========== BOOKING ========== */
+.brief {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-5) var(--space-6);
+}
+.brief li { border-top: 1px solid var(--color-border-default); padding-top: var(--space-3); }
+.brief strong { display: block; font-weight: 600; color: var(--color-fg-default); }
 
 /* ========== TESTIMONIALS ========== */
 .testimonial {
@@ -1083,9 +1103,9 @@ a.press-card:focus-visible .press-card__arrow {
 /* The cover sits where the portrait used to. It is a product shot on its own
    warm backdrop, so the registration corners matter here: they read it as a
    placed photograph rather than as a page background that clashes. */
-.book-cover {
-  width: min(36rem, 100%);
-  margin: var(--space-7) auto 0;
+.book-cover__image { width: 100%; height: auto; }
+@media (min-width: 768px) {
+  .book-cover__image { width: clamp(22rem, 46vw, 40rem); }
 }
 
 
@@ -1221,6 +1241,7 @@ a.press-card:focus-visible .press-card__arrow {
 
 /* ========== CASE STUDIES (WORK PAGE) ========== */
 .case {
+  scroll-margin-top: 4rem;
   border-top: 1px solid var(--color-border-default);
   padding: var(--space-8) 0;
 }
@@ -1270,7 +1291,7 @@ a.press-card:focus-visible .press-card__arrow {
    the gap the images left over, so it takes roughly three times the usual
    section padding and the lead sits up near display size. Scenes carry no
    padding, so unlike .section this value does not double at the seam. */
-.section--breath { padding-block: clamp(4rem, 16vh, 9rem); }
+.section--breath { padding-block: clamp(3.5rem, 11vh, 7rem); }
 .lead {
   font-family: var(--font-body);
   font-size: clamp(1.25rem, 2.4vw, 1.75rem);
@@ -1308,49 +1329,12 @@ a.press-card:focus-visible .press-card__arrow {
    cover crop shaves the top and bottom. Use this where the subject sits high
    in the frame (the pavilion sphere), so the crop eats the foreground instead. */
 .scene__media--top { object-position: center top; }
-/* The hero sits under the fixed nav, so its top scrim has to carry the nav's
-   text, not just the headline. The base scrim's 0.55 is not enough: over a
-   bright sky the nav measured 3.18:1. At the 0.74 stop, worst case (pure
-   white beneath the scrim) the nav's rgb(--rgb-fg-on-emphasis / 0.92)
-   measures 5.32:1. A page using this hero must also carry .nav--over-media,
-   or the default dark nav text lands straight on the photograph. */
-.scene--hero .scene__overlay {
-  background:
-    linear-gradient(to bottom,
-      rgba(22, 36, 29, 0.82) 0%,
-      rgba(22, 36, 29, 0.74) 12%,
-      rgba(22, 36, 29, 0) 32%),
-    linear-gradient(to top,
-      rgba(22, 36, 29, 0.94) 0%,
-      rgba(22, 36, 29, 0.88) 40%,
-      rgba(22, 36, 29, 0.42) 66%,
-      rgba(22, 36, 29, 0) 88%);
-}
-
-/* Default treatment: the caption sits under the image on the paper ground,
-   so the photograph itself is never covered. The scrim below is the
-   exception, used only where a line has to land inside the space.
-
-   This is a wrapper, and the .anno goes on a <p> inside it. Putting both on
-   one element looks fine on desktop and breaks on a phone: this rule's
-   padding shorthand replaces .anno's `padding-left: 1.75rem`, which is the
-   room its leader mark occupies, so at the mobile --padding-page of 16px the
-   18px mark lands on top of the first word. */
-.scene__caption {
-  max-width: var(--max-width-content);
-  margin-inline: auto;
-  padding: var(--space-3) var(--padding-page) 0;
-}
-
-/* --- Overlaid text ---------------------------------------------------
-   Only for scenes whose lower third is already dark. The scrim makes the
-   contrast deterministic instead of dependent on the photograph. Measured
-   at the 0.88 stop against the worst case, pure white beneath the scrim:
-     --color-fg-on-emphasis         9.63:1
-     --color-accent-on-dark         5.70:1
-     --color-fg-on-emphasis-muted   5.30:1
-   All clear AA. Keep overlaid text inside the bottom 40% of the frame, or
-   recompute these three before moving the stops. */
+/* The hero is the only scene with text on the photograph, so it is the only one
+   with a scrim. The top half carries the nav: at the 0.74 stop, worst case
+   (pure white beneath) the nav's rgb(--rgb-fg-on-emphasis / 0.92) measures
+   5.32:1. The bottom half carries the headline: at the 0.72 stop, same worst
+   case, --color-fg-on-emphasis measures 5.52:1. A page using this hero must
+   also carry .nav--over-media. */
 .scene__overlay {
   position: absolute;
   inset: 0;
@@ -1359,13 +1343,42 @@ a.press-card:focus-visible .press-card__arrow {
   padding-block: var(--space-7);
   padding-inline: var(--padding-page);
   background:
-    linear-gradient(to bottom, rgba(22, 36, 29, 0.55) 0%, rgba(22, 36, 29, 0) 18%),
+    linear-gradient(to bottom,
+      rgba(22, 36, 29, 0.82) 0%,
+      rgba(22, 36, 29, 0.74) 12%,
+      rgba(22, 36, 29, 0) 32%),
     linear-gradient(to top,
-      rgba(22, 36, 29, 0.94) 0%,
-      rgba(22, 36, 29, 0.88) 40%,
-      rgba(22, 36, 29, 0.42) 66%,
-      rgba(22, 36, 29, 0) 88%);
+      rgba(22, 36, 29, 0.82) 0%,
+      rgba(22, 36, 29, 0.72) 34%,
+      rgba(22, 36, 29, 0.28) 56%,
+      rgba(22, 36, 29, 0) 76%);
 }
+/* One line of headline needs a shorter scrim. */
+.scene--short .scene__overlay {
+  background:
+    linear-gradient(to bottom,
+      rgba(22, 36, 29, 0.82) 0%,
+      rgba(22, 36, 29, 0.74) 12%,
+      rgba(22, 36, 29, 0) 26%),
+    linear-gradient(to top,
+      rgba(22, 36, 29, 0.82) 0%,
+      rgba(22, 36, 29, 0.72) 18%,
+      rgba(22, 36, 29, 0) 42%);
+}
+/* Default treatment: the caption sits under the image on the paper ground,
+   so the photograph itself is never covered.
+
+   This is a wrapper, and the .anno goes on a <p> inside it. Putting both on
+   one element looks fine on desktop and breaks on a phone: this rule's
+   padding shorthand replaces .anno's `padding-left: 1.75rem`, which is the
+   room its leader mark occupies, so at the mobile --padding-page of 16px the
+   18px mark lands on top of the first word. */
+.scene__caption {
+  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
+  margin-inline: auto;
+  padding: var(--space-3) var(--padding-page) var(--space-5);
+}
+
 .scene__inner {
   width: 100%;
   max-width: var(--max-width-content);
@@ -1373,47 +1386,64 @@ a.press-card:focus-visible .press-card__arrow {
 }
 .scene__text { max-width: 40rem; }
 .scene__text .heading-display { color: var(--color-fg-on-emphasis); }
-.scene__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  font-weight: 500;
-  line-height: var(--line-height-snug);
-  color: var(--color-fg-on-emphasis);
+/* ========== PROJECTS (WORK PAGES) ==========
+   One project is a .project wrapping its scenes. The copy sits on the paper
+   below the photograph. It used to sit on top, under a scrim that was 88%
+   opaque over half the frame, which hid the work it was describing. */
+.project { scroll-margin-top: 4.75rem; }
+.project__text {
+  max-width: calc(var(--max-width-content) + 2 * var(--padding-page));
+  margin-inline: auto;
+  padding: var(--space-6) var(--padding-page) var(--space-8);
+  display: grid;
+  gap: var(--space-4);
 }
-/* The one highlighted line in a scene. Reads on its own, per the highlight
-   test, so it is never a punchline to a setup line above it. */
-.scene__statement {
+@media (min-width: 900px) {
+  .project__text { grid-template-columns: 5fr 7fr; gap: var(--space-8); }
+}
+.project__meta { color: var(--color-fg-muted); margin-bottom: var(--space-3); }
+.project__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--track-heading);
+  color: var(--color-fg-default);
+  text-wrap: balance;
+}
+.project__body { max-width: 38rem; }
+.project__body > * + * { margin-top: var(--space-4); }
+/* Reads on its own, per the highlight test. */
+.project__statement {
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 2.6vw, 1.75rem);
   line-height: var(--line-height-snug);
-  color: var(--color-accent-on-dark);
+  color: var(--color-fg-default);
+  text-wrap: balance;
 }
-/* Varies only the colour. Declaring a type stack here would beat .anno on
-   source order and strip its leader marks, which has broken four classes. */
-.scene__overlay .anno { color: var(--color-fg-on-emphasis-muted); }
-/* Colour for the same reason as the .anno rule above. The size is the other
-   change: 16px body copy reads as a footnote against a near-full-screen
-   photograph, where it has no surrounding page to give it scale. The measured
-   5.30:1 above is the small-text figure, so going larger only adds margin. */
-.scene__text .text-body {
-  color: var(--color-fg-on-emphasis-muted);
-  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
-  line-height: 1.65;
-  max-width: 36rem;
-}
-.scene__text .text-body + .text-body { margin-top: var(--space-4); }
+.project__link { font-weight: 500; text-decoration: underline; text-underline-offset: 0.25em; }
 
-/* A scene carrying a paragraph needs a taller safe zone than a one-line
-   statement. Same 0.88 stop, so the three measured ratios above still hold;
-   only the area the stop covers changes. */
-.scene--copy .scene__overlay {
-  background:
-    linear-gradient(to bottom, rgba(22, 36, 29, 0.55) 0%, rgba(22, 36, 29, 0) 18%),
-    linear-gradient(to top,
-      rgba(22, 36, 29, 0.95) 0%,
-      rgba(22, 36, 29, 0.88) 54%,
-      rgba(22, 36, 29, 0.42) 76%,
-      rgba(22, 36, 29, 0) 94%);
+/* Same 2px paper seam between stacked images as inside a strip. */
+.project > .scene + .scene,
+.project > .scene + [class^="scene-"],
+.project > [class^="scene-"] + .scene,
+.project > .scene-pair + .scene-pair { margin-top: 2px; }
+
+/* Jump list under the opening paragraph, so nobody has to scroll through the
+   pavilions to find out that Sherlocked is on the page. */
+.project-index {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-5);
+}
+.project-index a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
 }
 
 /* Bands of more than one image, still edge to edge. The 2px seam is the paper

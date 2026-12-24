@@ -74,14 +74,16 @@ punchline that means nothing on its own. What came out of it:
 
 | File | Contents |
 |---|---|
-| `index.html` | Hero with stage photo, credentials, speaking block, Selected Work, book block (6 Principles + Bain endorsement), Elsewhere |
-| `speaking.html` | Stage hero, first-person intro, one signature talk, two more talks, formats, photos, testimonials, contact |
-| `work.html` | Full-bleed photo hero, then four `.scene` sequences: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion and Dinner in 2050. Sherlocked and Wild Dining still in the old `.case` rows, then Also, clients, CTA |
+| `index.html` | Hero with stage photo, credentials, speaking block, Selected Work, book block (6 Principles + Bain endorsement), contact |
+| `speaking.html` | Stage hero, first-person intro, one signature talk, two more talks, formats, photos, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
+| `work.html` | Full-bleed photo hero, intro with a jump list, then four `.project` blocks: Philippine Pavilion, Netherlands Pavilion, UAE Pavilion, Dinner in 2050. Four or five images each. Sherlocked and Wild Dining still in the old `.case` rows, then Also, clients, CTA |
+| `philippine-pavilion.html`, `netherlands-pavilion.html` | The full photo sets (11 and 13 images), linked from their block on `work.html` |
 | `about.html` | ~360 words plus the full narrative inside `<details class="about-more">` |
-| `book.html` | Cover, 6 Principles, full Barnet Bain endorsement |
-| `press.html` | 18 entries in two grids, newest first: 3 Podcasts, then 15 under Press. The reveal delays cycle `reveal` / `--d1` / `--d2` across the 3-column grid, so inserting a card means re-staggering every card after it |
+| `book.html` | Opens on title and cover, 6 Principles, three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
+| `press.html` | 18 entries in two grids, newest first: 3 Podcasts, then 15 under Press. No category tags; TV and Radio are named in the meta line. The reveal delays cycle `reveal` / `--d1` / `--d2` across the 3-column grid, so inserting a card means re-staggering every card after it |
 | `styles.css` | The whole design system. Single file. |
 | `main.js` | Two independent IIFEs: reveal fallback, pointer-lit grid |
+| `mockups/` | Local only, listed in `.git/info/exclude`. Home page in the book style, plus the generated chromatography blooms |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
 
 ---
@@ -119,16 +121,22 @@ of dead space.
 ### Signature devices
 
 - `.band--grid` draws a faint blue drafting grid, masked at the edges.
-- `.thread` is the hand-drawn curl that self-draws on scroll. Anchored to the
-  content column, not the viewport.
+- `.thread` is the hand-drawn curl that self-draws on scroll.
 - `.frame` puts registration corners at -5px on figures.
 - `.anno` is the drafting-annotation label style.
-- `.scene` is the full-bleed panel on the work page: the photograph is the
-  section, not an illustration beside it. Scenes sit **outside** `.container`
-  and declare no `padding-inline`; that is what makes them reach both edges.
-  Do not reach for `100vw`, which overflows by the width of the scrollbar.
-  `.scene__caption` is a layout wrapper only, and the `.anno` goes on a `<p>`
-  inside it. Both on one element silently eats the leader mark's space.
+- `.scene` is a full-bleed photograph. It sits **outside** `.container` and
+  declares no `padding-inline`; that is what makes it reach both edges. Do not
+  reach for `100vw`, which overflows by the width of the scrollbar.
+- `.project` wraps one project's scenes, with the copy in `.project__text` on
+  the paper **below** the photograph. Do not put copy back on the photographs:
+  the scrim it needed was 88% opaque over half the frame. Only a page hero
+  (`.scene--hero`) carries text, with `.scene--short` for a one-line title.
+- One left edge for the whole site. `.container` has no padding of its own,
+  because the section around it already pads. Anything outside a section
+  (nav, `.project__text`, `.scene__caption`) uses
+  `max-width: calc(var(--max-width-content) + 2 * var(--padding-page))`.
+- `.thread` stands in the outer margin, is hidden below 64rem, and in `.hero`
+  below 87.9rem, where it ran through text or behind the photograph.
 - `.scene__media--top` anchors a cover crop to the top. A full-bleed slot is
   wider than the 3:2 photographs, so a centred crop shaves top and bottom.
   Needed where the subject sits high, as the glowing sphere does on
@@ -237,7 +245,7 @@ check.
   but was still written by an AI. Next round goes to Adam for review.
 - **Sherlocked and Wild Dining have no full-bleed assets.** Their images are
   still 500px wide, so those two cases stay in the old `.case` rows after
-  thirty-one full-bleed photographs. That seam is now the worst thing on the
+  seventeen full-bleed photographs. That seam is now the worst thing on the
   page and gets worse with every image added above it. The page stays mixed
   until photographs of those two arrive at 2000px or wider on the long edge.
 - **The UAE photographs are Expo 2020, not COP28.** Pim asked for "the UAE
@@ -254,17 +262,11 @@ check.
   cases. The Calatrava attribution and the "Ministry of Presidential Affairs
   with the Salama bint Hamdan Al Nahyan Foundation" client line come from
   Tellart's own project index, not from Pim.
-- **`work.html` now carries 5.2MB of images** across 32 `.scene__media` tags.
-  Everything below the hero is `loading="lazy"`, so it streams, but this is
-  the page to watch if anything else gets added.
+- **`images/work_uae_unity.webp` is unused** since the UAE block was cut to
+  five images. Kept in case Pim wants it back.
 - **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.
-- **Book lead quote on `book.html`** is in quotation marks with no attribution
-  and still has an em-dash and a reversal. Source unknown, so left untouched.
 - **MindPark Shenzhen** not yet listed on the speaking page.
-- **Barnet Bain's credit line unverified.** Shown as "Producer, *What Dreams May
-  Come*", but barnetbain.com only says "film credits include" without naming the
-  role. Confirm before leaning on it.
-- Em-dashes in body copy are cleared except the book lead quote above. The ones
+- Em-dashes in body copy are cleared. The ones
   in `<title>` tags are a separate device and should stay.
 - **Lynn Borton's role** is bare; **Victor van Doorn's title** never confirmed.
 - **No 1200x630 social share image.** `og:image` currently points at content

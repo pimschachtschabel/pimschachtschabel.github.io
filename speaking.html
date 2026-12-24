@@ -30,7 +30,7 @@
   <!-- ========== NAV ========== -->
   <nav class="nav nav--over-media" aria-label="Main">
     <div class="nav__inner">
-      <a class="nav__logo" href="index.html">Pim Schachtschabel</a>
+      <a class="nav__logo" href="index.html"><svg class="thread--mark" viewBox="0 0 60 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 26 C10 26 11 6 20 6 C29 6 29 26 38 26 C47 26 48 7 57 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pim Schachtschabel</span></a>
       <ul class="nav__links">
         <li><a class="nav__link nav__link--active" href="speaking.html" aria-current="page">Speaking</a></li>
         <li><a class="nav__link" href="work.html">Work</a></li>
@@ -61,9 +61,10 @@
     <section class="speaking-hero">
       <img src="images/speaking_itw.jpg" alt="Pim Schachtschabel speaking on stage at Immersive Tech Week" class="speaking-hero__image" width="2000" height="1335" loading="eager" fetchpriority="high">
       <div class="speaking-hero__overlay">
-        <div class="speaking-hero__text">
-          <p class="text-label text-label--light mb-3">Speaking &amp; Workshops</p>
-          <h1 class="heading-display">I speak about designing for curiosity.</h1>
+        <div class="scene__inner">
+          <div class="speaking-hero__text">
+            <h1 class="heading-display">I speak about designing for curiosity.</h1>
+          </div>
         </div>
       </div>
     </section>
@@ -100,7 +101,7 @@
     <!-- Stage image -->
     <section style="padding:0 var(--padding-page) var(--space-8);">
       <div class="container" style="max-width:56.25rem;">
-        <figure class="frame reveal reveal--media"><img src="images/speaking_ddw.webp" alt="Pim Schachtschabel speaking at Dutch Design Week" width="1825" height="1216" loading="lazy"></figure>
+        <figure class="frame reveal reveal--media"><img src="images/speaking_obsession_stage.webp" alt="Pim Schachtschabel in conversation on stage at Obsession Dialogues" width="1080" height="720" loading="lazy"></figure>
       </div>
     </section>
 
@@ -146,7 +147,8 @@
 
     <!-- Panel image -->
     <section style="padding:var(--space-8) var(--padding-page);">
-      <div class="container" style="max-width:56.25rem;">
+      <!-- The file is 600px wide. The frame takes the same width, so its corners sit on the photograph. -->
+      <div class="container" style="max-width:37.5rem;">
         <figure class="frame reveal reveal--media"><img src="images/panel_itw.jpg" alt="Pim Schachtschabel on a panel at Immersive Tech Week" width="600" height="400" loading="lazy"></figure>
       </div>
     </section>
@@ -190,12 +192,17 @@
     </section>
 
     <!-- CTA -->
-    <section class="section text-center" id="get-in-touch">
-      <div class="container" style="max-width:36rem;">
+    <section class="section" id="get-in-touch">
+      <div class="container container--narrow">
         <div class="reveal">
-          <h2 class="heading-section mb-3">Let's design something together</h2>
-          <p class="text-body mx-auto mb-6">Based in Amsterdam. Speaking globally. Send me a note on LinkedIn with the shape of your event: audience, date, and what you hope people walk away with.</p>
-          <a class="btn btn--primary" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Get in touch on LinkedIn</a>
+          <h2 class="heading-section mb-3">Book me to speak</h2>
+          <p class="text-body">I am based in Amsterdam and speak all over the world. Send me a message with these three things and I can tell you which talk fits.</p>
+          <ul class="brief">
+            <li class="text-body"><strong>When and where</strong> The date, the city, and whether it is on stage or online.</li>
+            <li class="text-body"><strong>Who is in the room</strong> Roughly how many people, what they do, and what you hope they walk away with.</li>
+            <li class="text-body"><strong>What you have in mind</strong> A keynote, a workshop, or an experience designed for the event.</li>
+          </ul>
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
         </div>
       </div>
     </section>
