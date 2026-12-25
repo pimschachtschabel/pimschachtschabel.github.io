@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..600;1,400..600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a href="#content" class="skip">Skip to content</a>
@@ -33,7 +33,7 @@
       <nav aria-label="Main">
         <ul class="top__links">
           <li><a href="speaking.html">Speaking</a></li>
-          <li><a href="work.html">Work</a></li>
+          <li><a href="work.html" aria-current="true">Work</a></li>
           <li><a href="book.html">Book</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="press.html">Press</a></li>
@@ -48,10 +48,11 @@
     <section class="opening wrap">
       <span class="bloom bloom--green bloom--small" aria-hidden="true"><img src="images/cover/green.webp" alt="" width="490" height="567"></span>
       <h1>UAE Pavilion</h1>
+      <ul class="index"><li><a href="work.html">All work</a></li></ul>
     </section>
 
     <div class="scene">
-        <img src="images/work_uae_unity.webp" alt="Visitors walking through rings of projected light between sculpted dunes inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1262" fetchpriority="high">
+        <img src="images/work_uae_unity.webp" srcset="images/work_uae_unity-1200.webp 1200w, images/work_uae_unity.webp 1772w" sizes="100vw" alt="Visitors walking through rings of projected light between sculpted dunes inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1262" fetchpriority="high">
       </div>
 
     <section class="project">
@@ -66,26 +67,26 @@
         </div>
       </div>
       <div class="scene">
-        <img src="images/work_uae_pavilion.webp" alt="Visitors photographing the winged roof of the UAE Pavilion from the shaded ground outside, World Expo 2020 Dubai" class="scene__media" width="1772" height="1497" loading="lazy">
+        <img src="images/work_uae_pavilion.webp" srcset="images/work_uae_pavilion-1200.webp 1200w, images/work_uae_pavilion.webp 1772w" sizes="100vw" alt="Visitors photographing the winged roof of the UAE Pavilion from the shaded ground outside, World Expo 2020 Dubai" class="scene__media" width="1772" height="1497" loading="lazy">
       </div>
       <div class="scene-pair">
       <div class="scene">
-        <img src="images/work_uae_dunes.webp" alt="Visitors reaching toward a glowing animal projected onto a sculpted dune inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1490" loading="lazy">
+        <img src="images/work_uae_dunes.webp" srcset="images/work_uae_dunes-1200.webp 1200w, images/work_uae_dunes.webp 1772w" sizes="(min-width: 60rem) 50vw, 100vw" alt="Visitors reaching toward a glowing animal projected onto a sculpted dune inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1490" loading="lazy">
       </div>
       <div class="scene">
-        <img src="images/work_uae_zayed.webp" alt="Tall portrait screens standing among the sculpted dunes inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1131" loading="lazy">
+        <img src="images/work_uae_zayed.webp" srcset="images/work_uae_zayed-1200.webp 1200w, images/work_uae_zayed.webp 1772w" sizes="100vw" alt="Tall portrait screens standing among the sculpted dunes inside the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1131" loading="lazy">
       </div>
       </div>
       <div class="project__text wrap">
-        <p class="project__label">The condition designed</p>
-        <p class="project__statement">A room that asks for a hand before it asks for attention.</p>
+        <p class="project__label">The idea</p>
+        <p class="project__statement">The first thing you do is touch a dune.</p>
       </div>
       <div class="scene-pair">
       <div class="scene">
-        <img src="images/work_uae_rose.webp" alt="Visitors in the bright white upper gallery of the UAE Pavilion, with angled screens and a faceted sculpture, World Expo 2020 Dubai" class="scene__media" width="1772" height="1454" loading="lazy">
+        <img src="images/work_uae_rose.webp" srcset="images/work_uae_rose-1200.webp 1200w, images/work_uae_rose.webp 1772w" sizes="(min-width: 60rem) 50vw, 100vw" alt="Visitors in the bright white upper gallery of the UAE Pavilion, with angled screens and a faceted sculpture, World Expo 2020 Dubai" class="scene__media" width="1772" height="1454" loading="lazy">
       </div>
       <div class="scene">
-        <img src="images/work_uae_majlis.webp" alt="A visitor at a carved stone console in the majlis seating area of the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1580" loading="lazy">
+        <img src="images/work_uae_majlis.webp" srcset="images/work_uae_majlis-1200.webp 1200w, images/work_uae_majlis.webp 1772w" sizes="100vw" alt="A visitor at a carved stone console in the majlis seating area of the UAE Pavilion, World Expo 2020 Dubai" class="scene__media" width="1772" height="1580" loading="lazy">
       </div>
       </div>
     </section>
@@ -95,7 +96,9 @@
   <div class="close">
     <section class="wrap">
       <h2>More work</h2>
-      <p class="actions"><a class="btn" href="philippine-pavilion.html">Philippine Pavilion</a> <a class="link" href="netherlands-pavilion.html">Netherlands Pavilion</a> <a class="link" href="work.html">All projects</a></p>
+      <p class="actions"><a class="link" href="philippine-pavilion.html">Philippine Pavilion</a> <a class="link" href="netherlands-pavilion.html">Netherlands Pavilion</a> <a class="link" href="work.html">All projects</a></p>
+      <p class="close__ask">I give talks about how work like this is designed.</p>
+      <p class="actions"><a class="btn" href="speaking.html#get-in-touch">Book Pim to speak</a> <a class="link" href="speaking.html">See the talks</a></p>
     </section>
     <footer class="foot wrap">
       <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
@@ -108,6 +111,6 @@
     </footer>
   </div>
 
-  <script src="main.js?v=3" defer></script>
+  <script src="main.js?v=4" defer></script>
 </body>
 </html>

@@ -56,9 +56,12 @@ punchline that means nothing on its own. What came out of it:
 - **Architect first.** Pim is a practising designer who also speaks. Do not lead
   with "speaker", and do not use "experience designer" as the lead title.
 - **Image forward for speaking.** A stage photo sits in the home hero.
-- **One signature talk** (Designing Wonder). Creativity Beyond AI, the MINDPARK
-  2026 keynote, is highlighted next to it at Pim's request. The other two are
-  "Also available".
+- **Lead talk is Creativity Beyond AI**, the MINDPARK 2026 keynote: it is the
+  one with a date, a venue and stage photographs (Pim's call, 25 December
+  2026). Designing Wonder follows it and no longer carries a "signature" label.
+  The other two are "Also available".
+- **"Six practices" everywhere**, including the Designing Wonder subtitle. Not
+  "6 Principles".
 - The home page no longer carries the thesis section or the pillar cards.
 
 ### Voice
@@ -66,6 +69,10 @@ punchline that means nothing on its own. What came out of it:
 - Plain, concrete, practitioner. Short words over clever ones.
 - Claims tied to real work (Sherlocked, Wild Dining, Expo 2025 pavilions, Tellart).
 - Never use em-dashes. Commas, colons or a full stop instead.
+- Contractions (I'm, I've, you'll). No clever closing line that repeats the
+  paragraph above it, and no "lean in".
+- The six are **practices** everywhere, except in the talk subtitle "The 6
+  Principles That Make People Come Alive".
 - No exclamation marks, no "unlock", "unleash", "journey", "magic".
 
 ---
@@ -75,16 +82,16 @@ punchline that means nothing on its own. What came out of it:
 | File | Contents |
 |---|---|
 | `index.html` | Cover hero with stage photo, one sentence and the booking button; film beside "What I speak about"; speaking quote; Netherlands Pavilion full width; more work; clients; press; book; two blurbs; `#book-pim` close |
-| `speaking.html` | Title, stage photo (a `<picture>`: a close-up of Pim smiling, a tall crop of the same photo on phones. Pim wants the face clear in the opener, also on the first screen), intro, one signature talk, `#creativity-beyond-ai` (the MINDPARK 2026 keynote: text built from Pim's own slides, three photos), two more talks, formats, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
+| `speaking.html` | `.opening--stage`: title and booking button beside the stage photo with its caption (a `<picture>`: a close-up of Pim smiling, cropped to him beside the title, a tall crop edge to edge on phones. Pim wants the face clear in the opener, also on the first screen), intro, `#creativity-beyond-ai` (the lead talk, the MINDPARK 2026 keynote: text built from Pim's own slides, three photos), `#designing-wonder`, two more talks, formats, a "Book this talk" button under each of the first two, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
 | `work.html` | One photo per project, two for Sherlocked: Philippine Pavilion, Sherlocked, Netherlands Pavilion, Wild Dining (`.side`), then UAE Pavilion and Dinner in 2050 side by side (`.twin`), Also, clients, `#book-pim` close. `<main class="work">` scopes its smaller photo sizes |
 | `philippine-pavilion.html`, `netherlands-pavilion.html`, `uae-pavilion.html` | The full photo sets (11, 13 and 6 images), linked from their block on `work.html` |
-| `about.html` | ~360 words plus the full narrative inside `<details class="more">` |
-| `book.html` | Opens on title and cover, `#principles` (the six principles live here only, not on home), three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
+| `about.html` | ~380 words, one version. The longer retelling was cut on 24 December 2026 |
+| `book.html` | Opens on title and cover, `#principles` (the six practices live here only, not on home), three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
 | `press.html` | 18 entries in two lists, newest first: 3 Podcasts, then 15 under Press. No category tags; TV and Radio are named in the meta line. A dashed top line marks an entry with no traceable original |
 | `styles.css` | The whole design system. Single file. |
 | `images/cover/` | The cover artwork (three blooms, thread, violet bloom), `title.svg` (the cover's own lettering, used as the home H1) and the six generated principle marks |
 | `images/film_beyond_certainty.mp4` | Pim's own 23 second subtitled film, compressed. A stand-in until there is stage footage |
-| `main.js` | Gives the sticky header its paper background after scrolling, and swaps the film's native controls for one large play button |
+| `main.js` | Gives the sticky header its paper background after scrolling, adds `is-away` once the page has moved 320px (on phones the header is not sticky, so the CSS then fixes the Book Pim button to the bottom corner), and swaps the film's native controls for one large play button |
 | `images/speaking_mindpark_*` | Cropped from Pim's `~/Downloads/MINDPARK_2026` (141 photos, 11 to 13 December 2026). The crops leave out the organiser's corner logo; the event is named in the text and alt |
 | `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup, and `v2/` with the ten changes built on 24 December 2026 |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
@@ -131,7 +138,10 @@ Targets are WCAG AA.
 - **Header:** Book Pim is a button outside the page list, on every page. It goes
   to that page's own booking block where there is one, else to Speaking.
 - One left edge: everything uses `.wrap`.
-- `styles.css?v=4` in every `<head>`: raise the number when the CSS changes in a
+- **Photographs 1700px and wider have a `-1200.webp` sibling** and a `srcset`
+  with `sizes`, so phones do not fetch the 2000px file. A new wide photograph
+  needs the same. The cover artwork is exempt.
+- `styles.css?v=5` in every `<head>`: raise the number when the CSS changes in a
   way old HTML or a cached stylesheet would break.
 
 ---
@@ -205,10 +215,14 @@ check.
 - **"Architect" as a title.** It is a protected title in the Netherlands
   (Architectenregister). The hero label uses it; body copy says "trained as an
   architect". Pim to confirm registration, or the label changes.
+- **Real stories still to come from Pim** (asked 24 December 2026): the train
+  toilet dinner, a Sherlocked moment, a song from an Interview Ritual, what a
+  niche does when the sphere is held up to it, and whether the flower line on
+  About is Pim's own.
 - **Copy still needs Pim's own voice.** The December pass removed the AI tells
   but was still written by an AI. Next round goes to Adam for review.
-- **Booking email.** The buttons go to LinkedIn until Pim supplies a public
-  address. The mockup has a ready `mailto:` with the three questions filled in.
+- **Booking email.** The buttons go to LinkedIn, labelled "Find me on
+  LinkedIn", until Pim supplies a public address. The mockup has a ready `mailto:` with the three questions filled in.
 - **Wanted for home:** stage footage or a reel to replace the film, and a quote
   from an event organiser to replace the classroom one.
 - **The UAE photographs are Expo 2020, not COP28.** Pim asked for "the UAE
@@ -225,6 +239,14 @@ check.
   cases. The Calatrava attribution and the "Ministry of Presidential Affairs
   with the Salama bint Hamdan Al Nahyan Foundation" client line come from
   Tellart's own project index, not from Pim.
+- **From the 24 December critique** (`.impeccable/critique/`, 21/32), still
+  open because they need Pim: a visible list of stages spoken at with year and
+  audience; quotes from event organisers; stage footage; a current portrait;
+  who the second man in the tintype is; a source for "#1 escape room in
+  Amsterdam"; a book date and a subscribe link.
+- **Cut on 25 December, Pim may want back:** the "flower doesn't have to try to
+  be a flower" line on About, and the talk subtitle "How to Make Magic in
+  Everyday Experiences" (now "...Worth a Second Look").
 - **Unused images:** `speaking_itw.jpg`, `speaking_ddw.webp`, `work_hero.webp`, `sherlocked.jpg`, `wilddining.jpg`,
   `book-cover.jpg`, `speaking_ddw.jpg`, `cover/dot.webp`.
 - **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.

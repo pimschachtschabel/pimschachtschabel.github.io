@@ -1,5 +1,7 @@
 // Gives the sticky header its paper background once the page has moved, so
-// the blooms can run up behind it at the top.
+// the blooms can run up behind it at the top. On a phone the header is not
+// sticky: is-away tells the CSS it has scrolled off, so the booking button can
+// move to the corner of the screen.
 (function () {
   'use strict';
   var top = document.querySelector('.top');
@@ -7,6 +9,7 @@
   var queued = false;
   var sync = function () {
     top.classList.toggle('is-stuck', window.scrollY > 40);
+    top.classList.toggle('is-away', window.scrollY > 320);
     queued = false;
   };
   window.addEventListener('scroll', function () {
