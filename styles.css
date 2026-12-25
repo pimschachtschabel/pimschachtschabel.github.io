@@ -91,7 +91,6 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
   .top.is-away:not(.is-asking) .btn--top { position: fixed; right: var(--pad); bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); z-index: 2; padding: .65rem 1.3rem; }
   html { scroll-padding-bottom: 5.5rem; }
 }
-}
 @media (max-width: 22.5rem) {
   .top__inner { column-gap: .75rem; }
   .top__name { font-size: 1.1875rem; }
