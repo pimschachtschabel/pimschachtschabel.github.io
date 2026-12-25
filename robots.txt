@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Pim.html
+Disallow: /Elise.html
+
+Sitemap: https://pimschachtschabel.github.io/sitemap.xml

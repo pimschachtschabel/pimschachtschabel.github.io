@@ -91,9 +91,10 @@ punchline that means nothing on its own. What came out of it:
 | `styles.css` | The whole design system. Single file. |
 | `images/cover/` | The cover artwork (three blooms, thread, violet bloom), `title.svg` (the cover's own lettering, used as the home H1) and the six generated principle marks |
 | `images/film_beyond_certainty.mp4` | Pim's own 23 second subtitled film, compressed. A stand-in until there is stage footage |
-| `main.js` | Gives the sticky header its paper background after scrolling, adds `is-away` once the page has moved 320px (on phones the header is not sticky, so the CSS then fixes the Book Pim button to the bottom corner), and swaps the film's native controls for one large play button |
+| `main.js` | Gives the sticky header its paper background after scrolling, adds `is-away` once the header has scrolled off and `is-asking` while a booking block is on screen (see the phone strip below), holds the one booking email address, and swaps the film's native controls for one large play button |
 | `images/speaking_mindpark_*` | Cropped from Pim's `~/Downloads/MINDPARK_2026` (141 photos, 11 to 13 December 2026). The crops leave out the organiser's corner logo; the event is named in the text and alt |
 | `mockups/` | Local only, listed in `.git/info/exclude`. The first home page mockup, and `v2/` with the ten changes built on 24 December 2026 |
+| `404.html`, `robots.txt`, `sitemap.xml` | The 404 page uses root-relative paths (`/styles.css`), because a missing address can be at any depth. A new page goes in the sitemap |
 | `Pim.html`, `Elise.html` | Orphans. Unlinked, invalid markup. Delete or fix; do not extend. |
 
 ---
@@ -135,13 +136,26 @@ Targets are WCAG AA.
   for `100vw`. No copy on photographs, ever. It sits above the blooms so
   nothing tints the work.
 - `.scene__media--top` anchors the crop where the subject sits high in the frame.
-- **Header:** Book Pim is a button outside the page list, on every page. It goes
-  to that page's own booking block where there is one, else to Speaking.
+- **Header:** Book Pim is a button outside the page list, on every page. It
+  goes to `#book-pim`, which every page has.
+- **One closing block on all nine pages:** `<div class="close close--wide"
+  id="book-pim">` with "Book me to speak", the three questions as `.brief`, one
+  button and a note. Home and Work wrap it in `.ask` with the room photograph
+  beside it and use `close--book` for the taller foot. Do not write a page-specific ending; put anything else
+  (More work on the pavilions, Substack on Book) in a section before it.
+- **Booking email lives in one place:** `BOOKING_EMAIL` at the top of the second
+  block in `main.js`. Empty, the buttons stay LinkedIn. Filled in, every
+  `[data-book]` button becomes a `mailto:` with the three questions in the body,
+  and the two `[data-talk]` buttons on Speaking carry their talk in the subject.
+- **Phone strip:** under 48rem, once the header has scrolled away, `.top::after`
+  draws a paper strip along the foot of the screen with the name, and the Book
+  Pim button sits in it. `main.js` adds `is-asking` while `#book-pim` or a
+  booking button in `<main>` is on screen, and the strip goes.
 - One left edge: everything uses `.wrap`.
 - **Photographs 1700px and wider have a `-1200.webp` sibling** and a `srcset`
   with `sizes`, so phones do not fetch the 2000px file. A new wide photograph
   needs the same. The cover artwork is exempt.
-- `styles.css?v=5` in every `<head>`: raise the number when the CSS changes in a
+- `styles.css?v=6` in every `<head>`: raise the number when the CSS changes in a
   way old HTML or a cached stylesheet would break.
 
 ---
@@ -156,7 +170,11 @@ is the finished bloom, so no-JS, reduced motion and old browsers lose nothing.
   where the ink was dropped, `--wait` staggers the three on the home page.
 - The thread is `images/cover/thread.svg`, revealed through a mask path that
   follows its route, because a stroke cannot vary in width like a brush.
-- The six principle marks develop on scroll with `animation-timeline: view()`.
+- The six principle marks develop on scroll with `animation-timeline: view()`,
+  The violet bloom that closes every page (`.close::after`) develops once,
+  over 3.4s, when the footer comes into view: `main.js` holds it with
+  `is-waiting` and releases it with `is-seen` (Pim's request, 25 December
+  2026).
 - **`overflow: hidden` on an ancestor freezes every `view()` timeline inside
   it.** The body uses `overflow-x: clip` for that reason.
 
@@ -247,8 +265,9 @@ check.
 - **Cut on 25 December, Pim may want back:** the "flower doesn't have to try to
   be a flower" line on About, and the talk subtitle "How to Make Magic in
   Everyday Experiences" (now "...Worth a Second Look").
-- **Unused images:** `speaking_itw.jpg`, `speaking_ddw.webp`, `work_hero.webp`, `sherlocked.jpg`, `wilddining.jpg`,
-  `book-cover.jpg`, `speaking_ddw.jpg`, `cover/dot.webp`.
+- **Unused images:** `speaking_ddw.webp`, `sherlocked.jpg`, `wilddining.jpg`,
+  `book-cover.jpg` (only the local mockups use them).
+- **The footer keeps "Architect of Curiosity"** (Pim's call, 25 December 2026).
 - **Phase 2, waiting on assets:** a newer portrait, more thread, client logos.
 - Em-dashes in body copy are cleared. The ones
   in `<title>` tags are a separate device and should stay.

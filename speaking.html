@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..600;1,400..600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a href="#content" class="skip">Skip to content</a>
@@ -39,7 +39,7 @@
           <li><a href="press.html">Press</a></li>
         </ul>
       </nav>
-      <a class="btn btn--top" href="#get-in-touch">Book Pim</a>
+      <a class="btn btn--top" href="#book-pim">Book Pim</a>
     </div>
   </header>
 
@@ -80,7 +80,7 @@
           <p>In this talk I look at AI that way, using immersive work people walk through with their whole body, such as the UAE Pavilion at World Expo 2020. AI can give you 300 answers. Deciding what &ldquo;best&rdquo; means is the craft, and the authorship.</p>
           <p>I gave this talk in December 2026 at MINDPARK, the creative conference that TOPYS started in 2017, and joined the panel of the same name.</p>
           <p class="talk__for">Ideal for: design and technology conferences, creative agencies, innovation teams</p>
-          <p class="actions"><a class="btn" href="#get-in-touch">Book this talk</a></p>
+          <p class="actions"><a class="btn" data-talk="Creativity Beyond AI" href="#book-pim">Book this talk</a></p>
         </div>
       </div>
       <div class="scene-pair scene-pair--whole">
@@ -100,7 +100,7 @@
           <p>Curiosity needs time, a good question and permission to not know yet, and most workplaces leave little room for any of them.</p>
           <p>I show how I design for those conditions in rooms I&rsquo;ve built, from an escape room to a World Expo pavilion. Then I walk through the six practices from the book, which do the same job for a team. You&rsquo;ll leave with ways to make room for curiosity at work.</p>
           <p class="talk__for">Ideal for: conferences, design festivals, company all-hands</p>
-          <p class="actions"><a class="btn" href="#get-in-touch">Book this talk</a></p>
+          <p class="actions"><a class="btn" data-talk="Designing Wonder" href="#book-pim">Book this talk</a></p>
         </article>
         <img src="images/speaking_obsession_stage.webp" alt="Pim Schachtschabel in conversation on stage at Obsession Dialogues" width="1080" height="720" loading="lazy">
     </section>
@@ -126,8 +126,8 @@
     <section class="section wrap">
       <h2>Three ways to work together</h2>
       <div class="trio section--list">
-        <div class="talk"><h3>Keynotes</h3><p class="soft">30–60 min</p><p>Talks built on real projects, usually with a short exercise for the audience. For conferences, company events and creative gatherings.</p></div>
-        <div class="talk"><h3>Interactive Workshops</h3><p class="soft">90 min – full day</p><p>Hands-on sessions where a group tries out the six practices through design exercises, sensory experiments and shared rituals.</p></div>
+        <div class="talk"><h3>Keynotes</h3><p class="soft">30 to 60 min</p><p>Talks built on real projects, usually with a short exercise for the audience. For conferences, company events and creative gatherings.</p></div>
+        <div class="talk"><h3>Interactive Workshops</h3><p class="soft">90 min to a full day</p><p>Hands-on sessions where a group tries out the six practices through design exercises, sensory experiments and shared rituals.</p></div>
         <div class="talk"><h3>Facilitation &amp; Experience Design</h3><p class="soft">Custom</p><p>Experiences designed for one specific event, retreat or gathering, from an opening ritual to a full day.</p></div>
       </div>
     </section>
@@ -152,7 +152,7 @@
   </main>
 
   <!-- The last call and the footer share the bloom from the foot of the back cover -->
-  <div class="close close--wide">
+  <div class="close close--wide" id="book-pim">
     <section class="wrap" id="get-in-touch">
       <h2>Book me to speak</h2>
       <p>I&rsquo;m based in Amsterdam and speak all over the world. Send me a message with these three things and I can tell you which talk fits.</p>
@@ -161,7 +161,8 @@
         <li><strong>Who is in the room</strong> Roughly how many people, what they do, and what you hope they walk away with.</li>
         <li><strong>What you have in mind</strong> A keynote, a workshop, or an experience designed for the event.</li>
       </ul>
-      <p class="actions"><a class="btn" href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a> <a class="link" href="#creativity-beyond-ai">Back to the talks</a></p>
+      <p class="actions"><a class="btn" data-book href="https://www.linkedin.com/in/pimschachtschabel" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a> <a class="link" href="#creativity-beyond-ai">Back to the talks</a></p>
+      <p class="close__note soft" data-book-note>Opens my LinkedIn profile in a new tab. Copy the three points into your message.</p>
     </section>
     <footer class="foot wrap">
       <p>Pim Schachtschabel, Architect of Curiosity, Amsterdam</p>
@@ -174,6 +175,6 @@
     </footer>
   </div>
 
-  <script src="main.js?v=4" defer></script>
+  <script src="main.js?v=5" defer></script>
 </body>
 </html>
