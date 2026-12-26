@@ -295,7 +295,7 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 @media (min-width: 47.5rem) { .scene-pair { grid-template-columns: 1fr 1fr; } }
 /* Two photos shown whole at one height: the columns follow their proportions. */
 .scene-pair--whole .scene__media { height: auto; }
-@media (min-width: 47.5rem) { .scene-pair--whole { grid-template-columns: 1.909fr 1.5625fr; } }
+@media (min-width: 47.5rem) { .scene-pair--whole { grid-template-columns: 1.5026fr 1.5625fr; } }
 .scene__caption { padding-block: .9rem 2rem; color: var(--ink-soft); }
 .project > .scene + .scene,
 .project > .scene + [class^="scene-"],

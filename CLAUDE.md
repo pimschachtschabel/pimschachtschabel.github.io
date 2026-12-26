@@ -62,6 +62,9 @@ punchline that means nothing on its own. What came out of it:
   The other two are "Also available".
 - **"Six practices" everywhere**, including the Designing Wonder subtitle. Not
   "6 Principles".
+- **The home hero is the MINDPARK dunes photo** (Pim's call, 26 December 2026):
+  Pim, the audience and the UAE Pavilion slide in one picture, uncropped because
+  the slide has words on it. The arms-wide photo moved to Speaking.
 - The home page no longer carries the thesis section or the pillar cards.
 
 ### Voice
