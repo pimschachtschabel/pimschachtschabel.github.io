@@ -83,7 +83,7 @@ punchline that means nothing on its own. What came out of it:
 |---|---|
 | `index.html` | Cover hero with stage photo, one sentence and the booking button; film beside "What I speak about"; speaking quote; Netherlands Pavilion full width; more work; clients; press; book; two blurbs; `#book-pim` close |
 | `speaking.html` | `.opening--stage`: title and booking button beside the stage photo with its caption (a `<picture>`: a close-up of Pim smiling, cropped to him beside the title, a tall crop edge to edge on phones. Pim wants the face clear in the opener, also on the first screen), intro, `#creativity-beyond-ai` (the lead talk, the MINDPARK 2026 keynote: text built from Pim's own slides, three photos), `#designing-wonder`, two more talks, formats, a "Book this talk" button under each of the first two, testimonials, `#get-in-touch` brief (what to send). LinkedIn only for now: the public booking email goes in last, when Pim supplies it |
-| `work.html` | One photo per project, two for Sherlocked: Philippine Pavilion, Sherlocked, Netherlands Pavilion, Wild Dining (`.side`), then UAE Pavilion and Dinner in 2050 side by side (`.twin`), Also, clients, `#book-pim` close. `<main class="work">` scopes its smaller photo sizes |
+| `work.html` | Title, green bloom and project links, then six projects one at a time, 34 photographs, none twice. Each opens on a full bleed with its title on it (`.bleed--title`), then text beside a photo (`.feature`) or alone (`.words`), then `.cards`. The pavilions and Sherlocked have further full bleeds without text. Then Also, clients, `#book-pim` close |
 | `philippine-pavilion.html`, `netherlands-pavilion.html`, `uae-pavilion.html` | The full photo sets (11, 13 and 6 images), linked from their block on `work.html` |
 | `about.html` | ~380 words, one version. The longer retelling was cut on 24 December 2026 |
 | `book.html` | Opens on title and cover, `#principles` (the six practices live here only, not on home), three full jacket blurbs (Burickson, Bain, Cash), supplied by Pim and set word for word |
@@ -133,8 +133,15 @@ Targets are WCAG AA.
 - `.cover` on the home page is sized in em of the title, so title, blooms and
   thread keep the cover's proportions. Blooms must not overlap each other.
 - `.scene` is a full-bleed photograph. It sits **outside** `.wrap`; do not reach
-  for `100vw`. No copy on photographs, ever. It sits above the blooms so
-  nothing tints the work.
+  for `100vw`. No copy on photographs, except the project titles on the Work
+  page. It sits above the blooms so nothing tints the work.
+- **The Work page is set like a magazine** (Pim's direction, 26 December 2026,
+  after atmos.earth). Full bleeds are required, and **two different projects
+  never sit next to each other**: photographs share a row only within one
+  project. Tried and rejected: photos revealed by a bloom, pinned photos with a
+  sheet sliding over, and wide empty paper around small photos. `--ar` is a
+  photo's proportion, `--w` its share of the row, `.card--wide` takes a full
+  row on phones.
 - `.scene__media--top` anchors the crop where the subject sits high in the frame.
 - **Header:** Book Pim is a button outside the page list, on every page. It
   goes to `#book-pim`, which every page has.
@@ -155,7 +162,7 @@ Targets are WCAG AA.
 - **Photographs 1700px and wider have a `-1200.webp` sibling** and a `srcset`
   with `sizes`, so phones do not fetch the 2000px file. A new wide photograph
   needs the same. The cover artwork is exempt.
-- `styles.css?v=6` in every `<head>`: raise the number when the CSS changes in a
+- `styles.css?v=7` in every `<head>`: raise the number when the CSS changes in a
   way old HTML or a cached stylesheet would break.
 
 ---
@@ -163,7 +170,8 @@ Targets are WCAG AA.
 ## Motion: ink meets water
 
 A bloom starts as a black dot and its colour travels outward. Pim loves this
-one; keep it, and keep it the only thing that moves by itself. The resting state
+one; keep it, and keep it the only thing that moves by itself, apart from the
+two cycling photo cards on the Work page (`.cyc`), which Pim asked for. The resting state
 is the finished bloom, so no-JS, reduced motion and old browsers lose nothing.
 
 - `--front` is a registered property driving a radial mask. `--cx` / `--cy` mark
@@ -237,6 +245,8 @@ check.
   toilet dinner, a Sherlocked moment, a song from an Interview Ritual, what a
   niche does when the sphere is held up to it, and whether the flower line on
   About is Pim's own.
+- **The card labels and captions on the Work page were written by an AI** from
+  the alt texts. Pim to replace or approve them.
 - **Copy still needs Pim's own voice.** The December pass removed the AI tells
   but was still written by an AI. Next round goes to Adam for review.
 - **Booking email.** The buttons go to LinkedIn, labelled "Find me on

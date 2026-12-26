@@ -311,30 +311,82 @@ h4 { font-size: 1.5rem; line-height: 1.15; }
 .project__label { color: var(--ink-soft); }
 .project__statement { font: 600 clamp(1.625rem, 3vw, 2.375rem)/1.14 var(--display); font-synthesis: none; letter-spacing: -.01em; text-wrap: balance; }
 
-/* The Work page: one photograph per project, smaller than on the pavilion
-   pages, with the statement beside the text. */
+/* ---------- The Work page ----------
+   Set like a magazine. Each project opens on a photograph from edge to edge
+   with its title on it (.bleed), then clean text beside a photograph
+   (.feature) or on its own (.words), then photographs in mixed sizes with a
+   label above and one line below (.cards). Two projects never share a row.
+   --ar is a photo's proportion, --w its share of the row. */
 .opening--work { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+@media (max-width: 22.5rem) { .opening--work h1 { font-size: 2.5rem; } }
 .index { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 2rem; position: relative; z-index: 2; }
 .index a { display: inline-block; padding-block: .5rem; }
-.work .scene__media { height: clamp(16rem, 72vh, 46rem); }
-.work #netherlands-pavilion .scene__media { object-position: 50% 26%; }
-.work .project__text { padding-block: 2rem 3.5rem; }
-.work .project__statement { margin-top: 1.25rem; font-size: clamp(1.375rem, 2.1vw, 1.75rem); color: var(--ink-soft); }
-.scene-two { display: grid; gap: 2px; }
-@media (min-width: 47.5rem) { .scene-two { grid-template-columns: 2fr 1fr; } }
-@media (max-width: 47.49rem) { .work .scene__media { height: auto; aspect-ratio: 3 / 2; } }
-@media (max-width: 22.5rem) { .opening--work h1 { font-size: 2.5rem; } }
-.side { display: grid; gap: 2rem; align-items: center; }
-.side img, .twin img { width: 100%; }
-.side h2, .twin h2 { margin-block: .4rem 1rem; }
-.side p + p, .twin p + p { margin-top: 1.1rem; }
-.twin { display: grid; gap: 3.5rem 4rem; }
-.twin img { aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.25rem; }
-@media (min-width: 60rem) {
-  .work .project__text { padding-block: 2.5rem 5rem; }
-  .side { grid-template-columns: 7fr 5fr; gap: 4rem; }
-  .twin { grid-template-columns: 1fr 1fr; }
+.work { --edge: clamp(.75rem, 1.2vw, 1.25rem); --air: clamp(5rem, 11vw, 10rem); }
+.work :is(.bleed, .feature__img, .card__img) img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.card__label { display: block; font-size: .8125rem; line-height: 1.3; letter-spacing: .02em; color: var(--ink-soft); }
+
+/* Above the blooms, like .scene, so no colour ever tints the work. */
+.bleed { position: relative; z-index: 3; height: 100svh; min-height: 30rem; overflow: clip; background: var(--ink); }
+.bleed img { position: absolute; inset: 0; }
+.bleed--title::after { content: ""; position: absolute; inset: 35% 0 0 0; background: linear-gradient(to top, rgb(0 0 0 / .82), rgb(0 0 0 / .5) 45%, rgb(0 0 0 / 0)); pointer-events: none; }
+.bleed__say { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 0 var(--edge) clamp(1.25rem, 2.6vw, 2.25rem); color: var(--paper); }
+.bleed__say .card__label { color: var(--paper); font-size: 1rem; }
+.bleed__say h2 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: .98; margin-top: .4rem; max-width: 12em; }
+.cards + .bleed, .words + .bleed { margin-top: var(--air); }
+
+.cards { display: flex; align-items: center; gap: var(--edge); padding-inline: var(--edge); margin-top: var(--air); }
+.card { flex: var(--w, 1) 1 0; min-width: 0; margin: 0; }
+.card__img { position: relative; margin-top: .5rem; aspect-ratio: var(--ar); overflow: clip; background: var(--line); }
+.card figcaption { display: block; margin-top: .6rem; font: 400 clamp(1.0625rem, 1.35vw, 1.3125rem)/1.18 var(--display); font-synthesis: none; max-width: 16em; }
+.cyc img { position: absolute; inset: 0; }
+
+.show + .show { margin-top: var(--air); }
+.feature { display: grid; grid-template-columns: 1fr 1fr; min-height: min(100svh, 62rem); }
+.feature__img { overflow: clip; background: var(--ink); min-height: 24rem; position: relative; }
+.feature__img img { position: absolute; inset: 0; }
+.feature--flip .feature__img { order: 2; }
+.feature__say { display: grid; align-content: center; justify-items: center; padding: 3rem var(--pad); }
+.feature__say > div { max-width: 31rem; }
+.feature__say > div > * + * { margin-top: 1.1rem; }
+
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: var(--edge); align-items: start; padding: var(--air) var(--edge) 0; }
+.words__statement { font: 400 clamp(1.625rem, 2.7vw, 2.5rem)/1.08 var(--display); font-synthesis: none; letter-spacing: -.01em; max-width: 13em; text-wrap: balance; }
+.words__body { max-width: 31rem; }
+.words__body > * + * { margin-top: 1.1rem; }
+
+.work > .section { margin-top: var(--air); }
+
+@media (max-width: 47.99rem) {
+  .bleed { height: 82svh; }
+  .words, .feature { grid-template-columns: 1fr; }
+  .feature { min-height: 0; }
+  .feature__img { height: 68svh; }
+  .feature--flip .feature__img { order: 0; }
+  .feature__say { justify-items: start; padding: 2rem var(--edge) 0; }
+  .words { padding-top: 2rem; row-gap: 1.25rem; }
+  .words__left:empty { display: none; }
+  .cards { flex-wrap: wrap; align-items: start; row-gap: 2rem; margin-top: 3.5rem; }
+  .card { flex: 1 1 calc(50% - var(--edge)); }
+  .cards > .card--wide { flex-basis: 100%; order: -1; }
+  .cards:has(> :nth-child(4)) > .card:not(.card--wide) { flex-basis: 28%; }
 }
+
+@keyframes arrive { from { scale: 1.16; } to { scale: 1; } }
+@keyframes rise { from { translate: 0 var(--rise, 4rem); opacity: .001; } 30% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+@keyframes flip2 { 0%, 100% { opacity: 0; } 5%, 50% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes flip3 { 0%, 100% { opacity: 0; } 4%, 33% { opacity: 1; } 37% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cyc img:not(:first-child) { opacity: 0; }
+  .cyc--2 img:not(:first-child) { animation: flip2 7s linear calc(var(--i) * 3.5s) infinite; }
+  .cyc--3 img:not(:first-child) { animation: flip3 9s linear calc(var(--i) * 3s) infinite; }
+  @supports (animation-timeline: view()) {
+    .cards > .card { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .cards > .card:nth-child(2n) { --rise: 8rem; }
+    .cards > .card:nth-child(3n) { --rise: 6rem; }
+    .bleed img, .feature__img img, .card__img:not(.cyc) img { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .cyc img:not(:first-child) { display: none; } }
 
 /* ---------- Press ---------- */
 .press { display: grid; gap: 0 3rem; margin-top: 2rem; }
